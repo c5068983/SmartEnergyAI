@@ -1,0 +1,32 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
+
+# Datasets
+data/raw/
+data/processed/
+data/splits/
+
+# Saved AI models
+*.pt
+*.pth
+*.joblib
+*.pkl
+
+# Credentials
+.env
+.env.*
+!.env.example
+
+# Frontend
+node_modules/
+dist/
