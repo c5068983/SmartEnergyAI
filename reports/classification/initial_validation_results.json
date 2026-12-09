@@ -1,0 +1,44 @@
+{
+    "model": "Histogram Gradient Boosting Classifier",
+    "parameters": {
+        "learning_rate": 0.1,
+        "max_iter": 100,
+        "max_leaf_nodes": 31,
+        "max_depth": null,
+        "min_samples_leaf": 20,
+        "l2_regularization": 0.1,
+        "max_bins": 255,
+        "early_stopping": false,
+        "random_state": 42,
+        "verbose": 1
+    },
+    "training_samples": 612000,
+    "validation_samples": 130512,
+    "number_of_features": 10,
+    "training_time_seconds": 2.2130094999884022,
+    "validation_prediction_time_seconds": 0.13190104201203212,
+    "validation_metrics": {
+        "accuracy": 0.6853546034081157,
+        "macro_precision": 0.6829820836941732,
+        "macro_recall": 0.6830298312878123,
+        "macro_f1": 0.6826533955350399,
+        "weighted_f1": 0.684599626675578
+    },
+    "validation_confusion_matrix": [
+        [
+            35292,
+            7967,
+            1923
+        ],
+        [
+            9388,
+            23939,
+            8918
+        ],
+        [
+            3138,
+            9731,
+            30216
+        ]
+    ]
+}
