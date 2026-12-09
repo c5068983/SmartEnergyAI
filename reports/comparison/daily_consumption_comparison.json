@@ -1,0 +1,29 @@
+[
+    {
+        "model":"Baseline",
+        "daily_mae":2.0902292728,
+        "daily_rmse":3.4765822506,
+        "daily_r2":0.7422094345,
+        "mean_actual_kwh":8.7219753265,
+        "mean_predicted_kwh":8.6725254059,
+        "daily_bias":-0.0494483151
+    },
+    {
+        "model":"Random Forest",
+        "daily_mae":2.0462609777,
+        "daily_rmse":3.2521795724,
+        "daily_r2":0.7744146011,
+        "mean_actual_kwh":8.7219753265,
+        "mean_predicted_kwh":8.5043492295,
+        "daily_bias":-0.2176255177
+    },
+    {
+        "model":"CNN",
+        "daily_mae":2.3375658989,
+        "daily_rmse":3.7543814177,
+        "daily_r2":0.6993655562,
+        "mean_actual_kwh":8.7219753265,
+        "mean_predicted_kwh":6.9982247353,
+        "daily_bias":-1.7237502337
+    }
+]
