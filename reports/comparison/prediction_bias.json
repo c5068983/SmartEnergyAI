@@ -1,0 +1,32 @@
+[
+    {
+        "model":"Baseline",
+        "mean_bias_kwh":-0.0010301734,
+        "underestimation_percent":47.962927514,
+        "overestimation_percent":47.9214522716,
+        "exact_prediction_percent":4.1156202144,
+        "total_actual_kwh":22781.796875,
+        "total_predicted_kwh":22652.638671875,
+        "aggregate_bias_percent":-0.5669395328
+    },
+    {
+        "model":"Random Forest",
+        "mean_bias_kwh":-0.0045338647,
+        "underestimation_percent":31.0474093925,
+        "overestimation_percent":68.9525906075,
+        "exact_prediction_percent":0.0,
+        "total_actual_kwh":22781.796875,
+        "total_predicted_kwh":22213.3601874268,
+        "aggregate_bias_percent":-2.4951404307
+    },
+    {
+        "model":"CNN",
+        "mean_bias_kwh":-0.0359114632,
+        "underestimation_percent":46.6867662072,
+        "overestimation_percent":52.9758486473,
+        "exact_prediction_percent":0.3373851455,
+        "total_actual_kwh":22781.796875,
+        "total_predicted_kwh":18279.36328125,
+        "aggregate_bias_percent":-19.7633018494
+    }
+]

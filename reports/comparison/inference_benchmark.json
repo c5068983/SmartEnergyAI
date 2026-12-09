@@ -1,0 +1,35 @@
+[
+    {
+        "model":"Random Forest",
+        "device":"CPU",
+        "requests":300,
+        "mean_latency_ms":13.7746932333,
+        "median_latency_ms":13.469729,
+        "p95_latency_ms":14.5602771004,
+        "min_latency_ms":11.4028329999,
+        "max_latency_ms":53.7409159997,
+        "estimated_requests_per_second":72.5968980262
+    },
+    {
+        "model":"CNN",
+        "device":"CPU",
+        "requests":300,
+        "mean_latency_ms":0.06882765,
+        "median_latency_ms":0.0680415001,
+        "p95_latency_ms":0.0777729008,
+        "min_latency_ms":0.0567500001,
+        "max_latency_ms":0.3204999994,
+        "estimated_requests_per_second":14529.0446443333
+    },
+    {
+        "model":"CNN",
+        "device":"MPS",
+        "requests":300,
+        "mean_latency_ms":0.6982433434,
+        "median_latency_ms":0.6758334998,
+        "p95_latency_ms":0.9074568504,
+        "min_latency_ms":0.4666250006,
+        "max_latency_ms":1.4255829992,
+        "estimated_requests_per_second":1432.1654613847
+    }
+]

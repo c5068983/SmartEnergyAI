@@ -1,0 +1,23 @@
+[
+    {
+        "model":"Baseline",
+        "mae":0.1116307229,
+        "rmse":0.2387400962,
+        "r2":0.0785596967,
+        "mae_improvement_percent":0.0
+    },
+    {
+        "model":"Random Forest",
+        "mae":0.0967836717,
+        "rmse":0.1877307915,
+        "r2":0.4302458699,
+        "mae_improvement_percent":13.3001478443
+    },
+    {
+        "model":"CNN",
+        "mae":0.0879148319,
+        "rmse":0.1945409029,
+        "r2":0.3881593347,
+        "mae_improvement_percent":21.2449497164
+    }
+]
