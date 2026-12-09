@@ -1,0 +1,181 @@
+{
+    "selection_metric": "macro_f1",
+    "best_configuration": "Model 3",
+    "best_parameters": {
+        "learning_rate": 0.05,
+        "max_iter": 300,
+        "max_leaf_nodes": 63,
+        "max_depth": null,
+        "min_samples_leaf": 30,
+        "l2_regularization": 0.5,
+        "max_bins": 255,
+        "early_stopping": false,
+        "random_state": 42,
+        "verbose": 0
+    },
+    "best_validation_metrics": {
+        "model": "Model 3",
+        "learning_rate": 0.05,
+        "max_iter": 300,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 30,
+        "l2_regularization": 0.5,
+        "accuracy": 0.6872011769032733,
+        "macro_precision": 0.6841714713032822,
+        "macro_recall": 0.68482286391851,
+        "macro_f1": 0.6841593025538963,
+        "weighted_f1": 0.6861256134208948,
+        "low_recall": 0.7840069054048072,
+        "medium_recall": 0.5629068528819978,
+        "high_recall": 0.7075548334687246,
+        "training_time_seconds": 8.136062833000324,
+        "prediction_time_seconds": 0.35863324999809265
+    },
+    "all_configurations": [
+        {
+            "model": "Model 1",
+            "learning_rate": 0.1,
+            "max_iter": 100,
+            "max_leaf_nodes": 31,
+            "min_samples_leaf": 20,
+            "l2_regularization": 0.1,
+            "accuracy": 0.6853546034081157,
+            "macro_precision": 0.6829820836941732,
+            "macro_recall": 0.6830298312878123,
+            "macro_f1": 0.6826533955350399,
+            "weighted_f1": 0.684599626675578,
+            "low_recall": 0.7811075206940817,
+            "medium_recall": 0.5666706119067345,
+            "high_recall": 0.7013113612626204,
+            "training_time_seconds": 2.3304255830007605,
+            "prediction_time_seconds": 0.12118591599573847
+        },
+        {
+            "model": "Model 2",
+            "learning_rate": 0.05,
+            "max_iter": 200,
+            "max_leaf_nodes": 31,
+            "min_samples_leaf": 30,
+            "l2_regularization": 0.5,
+            "accuracy": 0.685538494544563,
+            "macro_precision": 0.6829510347001347,
+            "macro_recall": 0.6831755048411624,
+            "macro_f1": 0.6827063020289638,
+            "weighted_f1": 0.6846753141005308,
+            "low_recall": 0.7826346775264486,
+            "medium_recall": 0.5643271393064268,
+            "high_recall": 0.7025646976906116,
+            "training_time_seconds": 4.443260666987044,
+            "prediction_time_seconds": 0.24104720800823998
+        },
+        {
+            "model": "Model 3",
+            "learning_rate": 0.05,
+            "max_iter": 300,
+            "max_leaf_nodes": 63,
+            "min_samples_leaf": 30,
+            "l2_regularization": 0.5,
+            "accuracy": 0.6872011769032733,
+            "macro_precision": 0.6841714713032822,
+            "macro_recall": 0.68482286391851,
+            "macro_f1": 0.6841593025538963,
+            "weighted_f1": 0.6861256134208948,
+            "low_recall": 0.7840069054048072,
+            "medium_recall": 0.5629068528819978,
+            "high_recall": 0.7075548334687246,
+            "training_time_seconds": 8.136062833000324,
+            "prediction_time_seconds": 0.35863324999809265
+        },
+        {
+            "model": "Model 4",
+            "learning_rate": 0.03,
+            "max_iter": 400,
+            "max_leaf_nodes": 63,
+            "min_samples_leaf": 50,
+            "l2_regularization": 1.0,
+            "accuracy": 0.6871628662498468,
+            "macro_precision": 0.6842147469862302,
+            "macro_recall": 0.6847856661362396,
+            "macro_f1": 0.6841501867538908,
+            "weighted_f1": 0.6861127680087701,
+            "low_recall": 0.7842946306051082,
+            "medium_recall": 0.5638537104982838,
+            "high_recall": 0.7062086573053267,
+            "training_time_seconds": 11.27111058299488,
+            "prediction_time_seconds": 0.5334287500008941
+        }
+    ],
+    "validation_confusion_matrices": {
+        "Model 1": [
+            [
+                35292,
+                7967,
+                1923
+            ],
+            [
+                9388,
+                23939,
+                8918
+            ],
+            [
+                3138,
+                9731,
+                30216
+            ]
+        ],
+        "Model 2": [
+            [
+                35361,
+                7904,
+                1917
+            ],
+            [
+                9447,
+                23840,
+                8958
+            ],
+            [
+                3078,
+                9737,
+                30270
+            ]
+        ],
+        "Model 3": [
+            [
+                35423,
+                7779,
+                1980
+            ],
+            [
+                9432,
+                23780,
+                9033
+            ],
+            [
+                3053,
+                9547,
+                30485
+            ]
+        ],
+        "Model 4": [
+            [
+                35436,
+                7762,
+                1984
+            ],
+            [
+                9429,
+                23820,
+                8996
+            ],
+            [
+                3078,
+                9580,
+                30427
+            ]
+        ]
+    },
+    "python_version": "3.14.2 (v3.14.2:df793163d58, Dec  5 2025, 12:18:06) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "scikit_learn_version": "1.10.0",
+    "numpy_version": "2.5.5"
+}
