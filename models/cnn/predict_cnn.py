@@ -13,10 +13,7 @@ MODEL_PATH = (
     / "best_tuned_cnn.pt"
 )
 
-DEVICE = torch.device(
-    "mps" if torch.backends.mps.is_available()
-    else "cpu"
-)
+DEVICE = torch.device("cpu")
 
 
 @lru_cache(maxsize=1)

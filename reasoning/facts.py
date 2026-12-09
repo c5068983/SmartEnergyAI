@@ -1,0 +1,551 @@
+from pathlib import Path
+from functools import lru_cache
+
+import numpy as np
+
+from services.cost_service import estimate_household_cost
+
+
+BASE_DIR = Path(__file__).resolve().parents[1]
+
+TRAIN_DATA = (
+    BASE_DIR
+    / "data"
+    / "splits"
+    / "forecast_windows"
+    / "train_windows.npz"
+)
+
+
+# ==================================================
+# 1. HIGH-CONSUMPTION THRESHOLD
+# ==================================================
+
+@lru_cache(maxsize=1)
+def get_consumption_threshold():
+    """
+    Calculate the high-consumption threshold
+    using training data only.
+    """
+
+    with np.load(TRAIN_DATA) as data:
+
+        consumption = data["y"]
+
+    return float(
+        np.quantile(consumption, 0.90)
+    )
+
+
+# ==================================================
+# 2. GENERATE INITIAL FACTS
+# ==================================================
+
+def generate_facts(
+    cost_result,
+    model="cnn",
+    daily_budget_gbp=None,
+    flexible_appliance_available=False
+):
+    """
+    Convert predicted consumption, tariff information
+    and estimated costs into initial reasoning facts.
+    """
+
+    facts = set()
+
+    evidence = {}
+
+    if model not in cost_result["cost_estimates"]:
+
+        raise ValueError(
+            f"Forecast results unavailable for {model}."
+        )
+
+    estimate = cost_result["cost_estimates"][model]
+
+    intervals = estimate["intervals"]
+
+    if len(intervals) != 48:
+
+        raise ValueError(
+            "Exactly 48 intervals are required."
+        )
+
+    summary = estimate["summary"]
+
+    tariff_type = cost_result["tariff_type"]
+
+    consumption = np.asarray([
+
+        interval["consumption_kwh"]
+
+        for interval in intervals
+
+    ], dtype=np.float64)
+
+    prices = np.asarray([
+
+        interval["price_gbp_per_kwh"]
+
+        for interval in intervals
+
+    ], dtype=np.float64)
+
+    tariff_levels = np.asarray([
+
+        interval["tariff_level"].lower()
+
+        for interval in intervals
+
+    ])
+
+    threshold = get_consumption_threshold()
+
+    predicted_cost = float(
+        summary["total_cost_gbp"]
+    )
+
+
+    # ==================================================
+    # 3. TARIFF TYPE FACTS
+    # ==================================================
+
+    if tariff_type == "Std":
+
+        facts.add("standard_tariff")
+
+    elif tariff_type == "ToU":
+
+        facts.add("time_of_use_tariff")
+
+    else:
+
+        raise ValueError(
+            f"Unknown tariff type: {tariff_type}"
+        )
+
+
+    # ==================================================
+    # 4. PRICE VARIATION FACTS
+    # ==================================================
+
+    minimum_price = float(prices.min())
+
+    maximum_price = float(prices.max())
+
+    has_variation = not np.isclose(
+        minimum_price,
+        maximum_price
+    )
+
+    if has_variation:
+
+        facts.add("variable_tariff")
+
+        facts.add("cheaper_period_exists")
+
+    else:
+
+        facts.add("constant_tariff")
+
+
+    # ==================================================
+    # 5. HIGH-TARIFF FACTS
+    # ==================================================
+
+    high_tariff_mask = (
+        tariff_levels == "high"
+    )
+
+    if high_tariff_mask.any():
+
+        facts.add("high_tariff_exists")
+
+        if np.any(
+            consumption[high_tariff_mask] > 0
+        ):
+
+            facts.add(
+                "high_tariff_consumption_expected"
+            )
+
+
+    # ==================================================
+    # 6. HIGH-CONSUMPTION FACTS
+    # ==================================================
+
+    high_consumption_mask = (
+        consumption >= threshold
+    )
+
+    if high_consumption_mask.any():
+
+        facts.add(
+            "high_consumption_expected"
+        )
+
+    combined_mask = (
+
+        high_consumption_mask
+
+        & high_tariff_mask
+
+    )
+
+    if combined_mask.any():
+
+        facts.add(
+            "high_consumption_during_high_tariff"
+        )
+
+
+    # ==================================================
+    # 7. BUDGET FACTS
+    # ==================================================
+
+    if daily_budget_gbp is not None:
+
+        daily_budget_gbp = float(
+            daily_budget_gbp
+        )
+
+        if (
+            not np.isfinite(daily_budget_gbp)
+            or daily_budget_gbp < 0
+        ):
+
+            raise ValueError(
+                "Daily budget must be finite "
+                "and non-negative."
+            )
+
+        facts.add("daily_budget_defined")
+
+        if predicted_cost > daily_budget_gbp:
+
+            facts.add(
+                "daily_budget_exceeded"
+            )
+
+        else:
+
+            facts.add(
+                "daily_budget_within_limit"
+            )
+
+
+    # ==================================================
+    # 8. FLEXIBLE APPLIANCE FACTS
+    # ==================================================
+
+    if not isinstance(
+        flexible_appliance_available, bool
+    ):
+
+        raise ValueError(
+            "Flexible appliance availability "
+            "must be True or False."
+        )
+
+    if flexible_appliance_available:
+
+        facts.add(
+            "flexible_appliance_available"
+        )
+
+
+    # ==================================================
+    # 9. SUPPORTING NUMERICAL EVIDENCE
+    # ==================================================
+
+    evidence = {
+
+        "tariff_type": tariff_type,
+
+        "consumption_threshold_kwh": threshold,
+
+        "predicted_daily_consumption_kwh": float(
+            consumption.sum()
+        ),
+
+        "predicted_daily_cost_gbp": predicted_cost,
+
+        "daily_budget_gbp": daily_budget_gbp,
+
+        "minimum_price_gbp_per_kwh": minimum_price,
+
+        "maximum_price_gbp_per_kwh": maximum_price,
+
+        "price_difference_gbp_per_kwh": (
+            maximum_price - minimum_price
+        ),
+
+        "high_tariff_intervals": int(
+            high_tariff_mask.sum()
+        ),
+
+        "high_consumption_intervals": int(
+            high_consumption_mask.sum()
+        ),
+
+        "high_consumption_high_tariff_intervals": int(
+            combined_mask.sum()
+        ),
+
+        "high_tariff_consumption_kwh": float(
+            consumption[high_tariff_mask].sum()
+        ),
+
+        "high_tariff_cost_gbp": float(
+            (
+                consumption[high_tariff_mask]
+                * prices[high_tariff_mask]
+            ).sum()
+        ),
+
+        "high_tariff_times": [
+
+            intervals[index]["time"]
+
+            for index in np.flatnonzero(
+                high_tariff_mask
+            )
+
+        ],
+
+        "cheapest_times": [
+
+            intervals[index]["time"]
+
+            for index in np.flatnonzero(
+                np.isclose(prices, minimum_price)
+            )
+
+        ],
+
+        "high_consumption_times": [
+
+            intervals[index]["time"]
+
+            for index in np.flatnonzero(
+                high_consumption_mask
+            )
+
+        ],
+
+        "flexible_appliance_available": (
+            flexible_appliance_available
+        )
+
+    }
+
+
+    # ==================================================
+    # 10. STANDARDISED FACT RESPONSE
+    # ==================================================
+
+    return {
+
+        "household_id": cost_result["household_id"],
+
+        "forecast_date": cost_result["forecast_date"],
+
+        "dataset_split": cost_result["dataset_split"],
+
+        "model": model,
+
+        "initial_facts": sorted(facts),
+
+        "number_of_facts": len(facts),
+
+        "evidence": evidence
+
+    }
+
+
+# ==================================================
+# 11. HOUSEHOLD FACT GENERATION INTERFACE
+# ==================================================
+
+def generate_household_facts(
+    household_id,
+    forecast_date,
+    model="cnn",
+    split="test",
+    daily_budget_gbp=None,
+    flexible_appliance_available=False
+):
+
+    cost_result = estimate_household_cost(
+
+        household_id,
+
+        forecast_date,
+
+        model=model,
+
+        split=split
+
+    )
+
+    return generate_facts(
+
+        cost_result,
+
+        model=model,
+
+        daily_budget_gbp=daily_budget_gbp,
+
+        flexible_appliance_available=(
+            flexible_appliance_available
+        )
+
+    )
+
+
+# ==================================================
+# 12. LOCAL TESTING
+# ==================================================
+
+def test_scenario(
+    title,
+    household_id,
+    forecast_date,
+    model,
+    budget,
+    flexible_appliance
+):
+
+    result = generate_household_facts(
+
+        household_id,
+
+        forecast_date,
+
+        model=model,
+
+        daily_budget_gbp=budget,
+
+        flexible_appliance_available=(
+            flexible_appliance
+        )
+
+    )
+
+    print(f"\n{title}")
+    print("=" * 70)
+
+    print("Household:", result["household_id"])
+
+    print("Date:", result["forecast_date"])
+
+    print("Model:", result["model"])
+
+    evidence = result["evidence"]
+
+    print(
+        "Consumption threshold:",
+        round(
+            evidence["consumption_threshold_kwh"],
+            4
+        ),
+        "kWh"
+    )
+
+    print(
+        "Predicted consumption:",
+        round(
+            evidence["predicted_daily_consumption_kwh"],
+            4
+        ),
+        "kWh"
+    )
+
+    print(
+        f"Predicted daily cost: "
+        f"£{evidence['predicted_daily_cost_gbp']:.4f}"
+    )
+
+    print(
+        "Daily budget:",
+        evidence["daily_budget_gbp"]
+    )
+
+    print(
+        "High-tariff intervals:",
+        evidence["high_tariff_intervals"]
+    )
+
+    print(
+        "High-consumption intervals:",
+        evidence["high_consumption_intervals"]
+    )
+
+    print("\nGENERATED INITIAL FACTS")
+    print("-" * 70)
+
+    for fact in result["initial_facts"]:
+
+        print("-", fact)
+
+    print(
+        "\nTotal facts:",
+        result["number_of_facts"]
+    )
+
+
+if __name__ == "__main__":
+
+    print("SMARTENERGYAI DYNAMIC FACT GENERATION")
+    print("=" * 70)
+
+    test_scenario(
+
+        "SCENARIO 1: CONSTANT ToU TARIFF",
+
+        "MAC000048",
+
+        "2013-11-08",
+
+        "cnn",
+
+        0.50,
+
+        False
+
+    )
+
+    test_scenario(
+
+        "SCENARIO 2: STANDARD TARIFF",
+
+        "MAC000260",
+
+        "2013-11-08",
+
+        "random_forest",
+
+        1.00,
+
+        False
+
+    )
+
+    test_scenario(
+
+        "SCENARIO 3: VARIABLE ToU TARIFF",
+
+        "MAC000048",
+
+        "2013-11-14",
+
+        "random_forest",
+
+        2.00,
+
+        True
+
+    )
+
+    print("\nDynamic fact generation completed.")
