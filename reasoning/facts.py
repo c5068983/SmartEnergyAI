@@ -405,6 +405,156 @@ def generate_household_facts(
 
 
 # ==================================================
+# 11A. CLASSIFICATION-BASED FACT GENERATION
+# ==================================================
+
+def add_classification_facts(
+    fact_result,
+    cost_result,
+    classification_result,
+    model="cnn"
+):
+    """Enrich existing reasoning facts with aligned model predictions."""
+    from models.classification.prepare_classification import create_labels
+
+    # All inputs must describe the same forecast.
+    for key in ("household_id", "forecast_date", "dataset_split"):
+        if not (
+            fact_result[key] == cost_result[key] == classification_result[key]
+        ):
+            raise ValueError(f"Classification alignment error: {key}")
+
+    if fact_result["model"] != model:
+        raise ValueError("Forecast model mismatch.")
+
+    facts = set(fact_result["initial_facts"])
+    evidence = dict(fact_result["evidence"])
+
+    classified_intervals = classification_result["intervals"]
+    forecast_intervals = cost_result["cost_estimates"][model]["intervals"]
+
+    if len(classified_intervals) != 48 or len(forecast_intervals) != 48:
+        raise ValueError("Exactly 48 intervals are required.")
+
+    # Compare categories using the same training-derived boundaries.
+    # These are distinct from the existing 90th-percentile warning threshold.
+    thresholds = classification_result["class_thresholds"]
+    lower = thresholds["lower_threshold_kwh"]
+    upper = thresholds["upper_threshold_kwh"]
+
+    if not (np.isfinite(lower) and np.isfinite(upper) and 0 <= lower < upper):
+        raise ValueError("Invalid classification thresholds.")
+
+    forecast_consumption = np.asarray(
+        [row["consumption_kwh"] for row in forecast_intervals],
+        dtype=np.float32
+    )
+
+    if not np.isfinite(forecast_consumption).all() or np.any(forecast_consumption < 0):
+        raise ValueError("Invalid forecast consumption.")
+
+    forecast_labels = create_labels(forecast_consumption, lower, upper)
+    class_names = ["LOW", "MEDIUM", "HIGH"]
+
+    classification_high_times = []
+    classification_high_tariff_times = []
+    classification_low_high_tariff_times = []
+    high_agreement_times = []
+    high_disagreement_times = []
+    all_disagreement_times = []
+    comparison_intervals = []
+
+    for index, (classified, forecasted) in enumerate(
+        zip(classified_intervals, forecast_intervals)
+    ):
+        if (
+            classified["interval"] != index
+            or forecasted["interval"] != index
+            or classified["time"] != forecasted["time"]
+        ):
+            raise ValueError("Classification interval alignment error.")
+
+        interval_time = classified["time"]
+        classifier_category = classified["category"]
+        if classifier_category not in class_names:
+            raise ValueError("Invalid classification category.")
+
+        regression_category = class_names[int(forecast_labels[index])]
+        is_high_tariff = str(forecasted["tariff_level"]).casefold() == "high"
+        classifier_high = classifier_category == "HIGH"
+        regression_high = regression_category == "HIGH"
+
+        if classifier_high:
+            classification_high_times.append(interval_time)
+        if classifier_high and is_high_tariff:
+            classification_high_tariff_times.append(interval_time)
+        if classifier_category == "LOW" and is_high_tariff:
+            classification_low_high_tariff_times.append(interval_time)
+        if classifier_high and regression_high:
+            high_agreement_times.append(interval_time)
+        if classifier_high != regression_high:
+            high_disagreement_times.append(interval_time)
+        if classifier_category != regression_category:
+            all_disagreement_times.append(interval_time)
+
+        comparison_intervals.append({
+            "interval": index,
+            "time": interval_time,
+            "classification_category": classifier_category,
+            "regression_category": regression_category,
+            "predicted_consumption_kwh": float(forecast_consumption[index]),
+            "classification_probability": float(classified["confidence"]),
+            "tariff_level": forecasted["tariff_level"],
+            "models_agree": classifier_category == regression_category
+        })
+
+    # Derive additional initial facts; no future actual readings are used.
+    for fact, times in (
+        ("relative_high_consumption_predicted", classification_high_times),
+        ("relative_high_during_high_tariff", classification_high_tariff_times),
+        ("relative_low_during_high_tariff", classification_low_high_tariff_times),
+        ("high_category_agreement_exists", high_agreement_times),
+        ("high_category_disagreement_exists", high_disagreement_times)
+    ):
+        if times:
+            facts.add(fact)
+
+    agreement_count = 48 - len(all_disagreement_times)
+
+    evidence["classification"] = {
+        "classification_model": "gradient_boosting",
+        "forecasting_model": model,
+        "class_thresholds": thresholds,
+        "class_distribution": classification_result["class_distribution"],
+        "average_predicted_class_probability": classification_result["summary"][
+            "average_predicted_class_probability"
+        ],
+        "classification_high_intervals": len(classification_high_times),
+        "classification_high_times": classification_high_times,
+        "classification_high_tariff_intervals": len(classification_high_tariff_times),
+        "classification_high_tariff_times": classification_high_tariff_times,
+        "classification_low_high_tariff_intervals": len(classification_low_high_tariff_times),
+        "classification_low_high_tariff_times": classification_low_high_tariff_times,
+        "high_agreement_intervals": len(high_agreement_times),
+        "high_agreement_times": high_agreement_times,
+        "high_disagreement_intervals": len(high_disagreement_times),
+        "high_disagreement_times": high_disagreement_times,
+        "total_agreement_intervals": agreement_count,
+        "total_disagreement_intervals": len(all_disagreement_times),
+        "model_agreement_percent": agreement_count / 48 * 100,
+        "disagreement_times": all_disagreement_times,
+        "interval_comparison": comparison_intervals
+    }
+
+    return {
+        **fact_result,
+        "initial_facts": sorted(facts),
+        "number_of_facts": len(facts),
+        "evidence": evidence
+    }
+
+
+# ==================================================
 # 12. LOCAL TESTING
 # ==================================================
 

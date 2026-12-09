@@ -335,6 +335,131 @@ ENERGY_RULES = (
 
 )
 
+# ==================================================
+# CLASSIFICATION-BASED REASONING RULES
+# ==================================================
+
+ENERGY_RULES += (
+
+    # R16: Relative high-consumption classification
+    Rule(
+        rule_id="R16",
+
+        name="Relative high consumption warning",
+
+        conditions=frozenset({
+            "relative_high_consumption_predicted"
+        }),
+
+        conclusions=frozenset({
+            "relative_consumption_warning"
+        }),
+
+        explanation=(
+            "The Gradient Boosting classifier predicts "
+            "relatively high electricity consumption "
+            "during one or more intervals, based on "
+            "training-derived classification thresholds."
+        )
+    ),
+
+    # R17: Classification combined with tariff knowledge
+    Rule(
+        rule_id="R17",
+
+        name="Classification-based high tariff risk",
+
+        conditions=frozenset({
+            "relative_consumption_warning",
+            "relative_high_during_high_tariff",
+            "high_tariff_exists"
+        }),
+
+        conclusions=frozenset({
+            "classification_based_cost_risk"
+        }),
+
+        explanation=(
+            "Predicted HIGH consumption overlaps with "
+            "expensive electricity tariff periods. "
+            "Reviewing discretionary electricity usage "
+            "during these intervals may be beneficial."
+        )
+    ),
+
+    # R18: Low consumption during high-price periods
+    Rule(
+        rule_id="R18",
+
+        name="Low consumption during high tariffs",
+
+        conditions=frozenset({
+            "relative_low_during_high_tariff",
+            "high_tariff_exists"
+        }),
+
+        conclusions=frozenset({
+            "predicted_low_usage_during_high_tariff"
+        }),
+
+        explanation=(
+            "The classifier predicts LOW consumption "
+            "during some expensive tariff intervals. "
+            "This is a forecast, not confirmation of "
+            "actual consumption or guaranteed savings."
+        )
+    ),
+
+    # R19: Agreement between regression and classification
+    Rule(
+        rule_id="R19",
+
+        name="Multi-model high consumption agreement",
+
+        conditions=frozenset({
+            "high_category_agreement_exists",
+            "relative_consumption_warning"
+        }),
+
+        conclusions=frozenset({
+            "multi_model_high_consumption_agreement"
+        }),
+
+        explanation=(
+            "The numerical forecasting model and "
+            "Gradient Boosting classifier agree on "
+            "HIGH consumption during one or more "
+            "intervals using identical class thresholds. "
+            "Agreement provides supporting evidence "
+            "but does not guarantee correctness."
+        )
+    ),
+
+    # R20: Disagreement between AI models
+    Rule(
+        rule_id="R20",
+
+        name="Multi-model prediction disagreement",
+
+        conditions=frozenset({
+            "high_category_disagreement_exists"
+        }),
+
+        conclusions=frozenset({
+            "multi_model_prediction_uncertainty"
+        }),
+
+        explanation=(
+            "The forecasting and classification models "
+            "disagree on whether consumption is HIGH "
+            "during one or more intervals. Recommendations "
+            "should acknowledge this disagreement and "
+            "avoid presenting predictions as certainty."
+        )
+    )
+
+)
+
 
 # ==================================================
 # COMMON REASONING INTERFACE

@@ -15,8 +15,8 @@
     "training_samples": 612000,
     "validation_samples": 130512,
     "number_of_features": 10,
-    "training_time_seconds": 2.2130094999884022,
-    "validation_prediction_time_seconds": 0.13190104201203212,
+    "training_time_seconds": 5.868463374999919,
+    "validation_prediction_time_seconds": 0.171232708999014,
     "validation_metrics": {
         "accuracy": 0.6853546034081157,
         "macro_precision": 0.6829820836941732,

@@ -28,8 +28,8 @@
         "low_recall": 0.7840069054048072,
         "medium_recall": 0.5629068528819978,
         "high_recall": 0.7075548334687246,
-        "training_time_seconds": 8.136062833000324,
-        "prediction_time_seconds": 0.35863324999809265
+        "training_time_seconds": 29.35409575000085,
+        "prediction_time_seconds": 0.5145927499997924
     },
     "all_configurations": [
         {
@@ -47,8 +47,8 @@
             "low_recall": 0.7811075206940817,
             "medium_recall": 0.5666706119067345,
             "high_recall": 0.7013113612626204,
-            "training_time_seconds": 2.3304255830007605,
-            "prediction_time_seconds": 0.12118591599573847
+            "training_time_seconds": 5.8919502919998195,
+            "prediction_time_seconds": 0.16431066600125632
         },
         {
             "model": "Model 2",
@@ -65,8 +65,8 @@
             "low_recall": 0.7826346775264486,
             "medium_recall": 0.5643271393064268,
             "high_recall": 0.7025646976906116,
-            "training_time_seconds": 4.443260666987044,
-            "prediction_time_seconds": 0.24104720800823998
+            "training_time_seconds": 11.667043999999805,
+            "prediction_time_seconds": 0.33510662499975297
         },
         {
             "model": "Model 3",
@@ -83,8 +83,8 @@
             "low_recall": 0.7840069054048072,
             "medium_recall": 0.5629068528819978,
             "high_recall": 0.7075548334687246,
-            "training_time_seconds": 8.136062833000324,
-            "prediction_time_seconds": 0.35863324999809265
+            "training_time_seconds": 29.35409575000085,
+            "prediction_time_seconds": 0.5145927499997924
         },
         {
             "model": "Model 4",
@@ -101,8 +101,8 @@
             "low_recall": 0.7842946306051082,
             "medium_recall": 0.5638537104982838,
             "high_recall": 0.7062086573053267,
-            "training_time_seconds": 11.27111058299488,
-            "prediction_time_seconds": 0.5334287500008941
+            "training_time_seconds": 41.06037749999996,
+            "prediction_time_seconds": 0.7590982080000686
         }
     ],
     "validation_confusion_matrices": {
@@ -175,7 +175,7 @@
             ]
         ]
     },
-    "python_version": "3.14.2 (v3.14.2:df793163d58, Dec  5 2025, 12:18:06) [Clang 16.0.0 (clang-1600.0.26.6)]",
-    "scikit_learn_version": "1.10.0",
+    "python_version": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "scikit_learn_version": "1.9.1",
     "numpy_version": "2.5.5"
 }
