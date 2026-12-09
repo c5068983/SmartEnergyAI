@@ -27,6 +27,22 @@ data/splits/
 .env.*
 !.env.example
 
+# Certificates and private keys
+certificates/*
+!certificates/.gitkeep
+
+*.key
+*.pfx
+*.p12
+
 # Frontend
 node_modules/
 dist/
+
+# Django database
+db.sqlite3
+db.sqlite3-*
+
+# Django generated files
+staticfiles/
+media/
