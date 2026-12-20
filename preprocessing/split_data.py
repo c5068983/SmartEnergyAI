@@ -38,9 +38,38 @@ test = df[
 ].copy()
 
 # Validate dataset sizes
-assert len(train) == 614400
-assert len(validation) == 132000
-assert len(test) == 129600
+selected_households = pd.read_csv(
+    BASE_DIR / "data/processed/selected_households.csv"
+)
+
+number_of_households = len(selected_households)
+household_ids = set(selected_households["household_id"])
+
+INTERVALS_PER_DAY = 48
+
+train_days = (
+    pd.Timestamp("2013-09-14") - pd.Timestamp("2013-01-01")
+).days
+
+validation_days = (
+    pd.Timestamp("2013-11-08") - pd.Timestamp("2013-09-14")
+).days
+
+test_days = (
+    pd.Timestamp("2014-01-01") - pd.Timestamp("2013-11-08")
+).days
+
+assert len(train) == (
+    number_of_households * train_days * INTERVALS_PER_DAY
+)
+
+assert len(validation) == (
+    number_of_households * validation_days * INTERVALS_PER_DAY
+)
+
+assert len(test) == (
+    number_of_households * test_days * INTERVALS_PER_DAY
+)
 
 assert len(train) + len(validation) + len(test) == len(df)
 
@@ -58,7 +87,9 @@ datasets = {
 
 for name, dataset in datasets.items():
 
-    assert dataset["household_id"].nunique() == 50
+    assert dataset["household_id"].nunique() == number_of_households
+
+    assert set(dataset["household_id"]) == household_ids
 
     output_file = OUTPUT_DIR / f"{name}.parquet"
 

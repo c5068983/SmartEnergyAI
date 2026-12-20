@@ -20,7 +20,11 @@ def load_model():
             f"Model not found: {MODEL_PATH}"
         )
 
-    return joblib.load(MODEL_PATH)
+    model = joblib.load(MODEL_PATH)
+
+    model.set_params(verbose=0)
+
+    return model
 
 
 def predict_consumption(history):

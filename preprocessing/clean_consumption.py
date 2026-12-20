@@ -20,8 +20,13 @@ csv_files = sorted(DATA_DIR.rglob("*.csv"))
 # Load selected households
 selected = pd.read_csv(SELECTION_FILE)
 
-assert len(selected) == 50
-assert selected["household_id"].is_unique
+if selected.empty:
+    raise ValueError("No households have been selected.")
+
+if not selected["household_id"].is_unique:
+    raise ValueError("Duplicate household identifiers detected.")
+
+number_of_households = len(selected)
 
 print("Selected households:", len(selected))
 print("Processing consumption data...", flush=True)
@@ -211,7 +216,14 @@ cleaned = cleaned.sort_values(
 ).reset_index(drop=True)
 
 # Validate the cleaned dataset
-assert len(cleaned) == 876000
+expected_rows = number_of_households * len(timestamps)
+
+assert len(cleaned) == expected_rows, (
+    f"Expected {expected_rows:,} rows, "
+    f"but found {len(cleaned):,}."
+)
+
+assert cleaned["household_id"].nunique() == number_of_households
 
 assert not cleaned.duplicated(
     subset=["household_id", "timestamp"]

@@ -1,32 +1,32 @@
 [
     {
         "model":"Baseline",
-        "peak_threshold_kwh":0.349999994,
-        "peak_intervals":16469,
-        "peak_mae":0.3679995835,
-        "peak_rmse":0.5070875716,
-        "peak_bias":-0.2158762068,
-        "mean_actual_peak":0.6854307652,
-        "mean_predicted_peak":0.4695546329
+        "peak_threshold_kwh":0.4519999921,
+        "peak_intervals":172941,
+        "peak_mae":0.4169718623,
+        "peak_rmse":0.5736845737,
+        "peak_bias":-0.2467767,
+        "mean_actual_peak":0.8569736481,
+        "mean_predicted_peak":0.6101968288
     },
     {
         "model":"Random Forest",
-        "peak_threshold_kwh":0.349999994,
-        "peak_intervals":16469,
-        "peak_mae":0.331339944,
-        "peak_rmse":0.4641002215,
-        "peak_bias":-0.298012234,
-        "mean_actual_peak":0.6854307652,
-        "mean_predicted_peak":0.3874185754
+        "peak_threshold_kwh":0.4519999921,
+        "peak_intervals":172941,
+        "peak_mae":0.3832259587,
+        "peak_rmse":0.5290392455,
+        "peak_bias":-0.3310089453,
+        "mean_actual_peak":0.8569736481,
+        "mean_predicted_peak":0.5259646122
     },
     {
         "model":"CNN",
-        "peak_threshold_kwh":0.349999994,
-        "peak_intervals":16469,
-        "peak_mae":0.3648828566,
-        "peak_rmse":0.5005535995,
-        "peak_bias":-0.3339696229,
-        "mean_actual_peak":0.6854307652,
-        "mean_predicted_peak":0.3514611721
+        "peak_threshold_kwh":0.4519999921,
+        "peak_intervals":172941,
+        "peak_mae":0.4259912968,
+        "peak_rmse":0.5716117274,
+        "peak_bias":-0.3744849563,
+        "mean_actual_peak":0.8569736481,
+        "mean_predicted_peak":0.4824886024
     }
 ]

@@ -105,7 +105,11 @@ merged["cost_gbp"] = (
 )
 
 # Final validation
-assert len(merged) == 876000
+number_of_households = consumption["household_id"].nunique()
+expected_rows = number_of_households * len(tariffs)
+
+assert len(merged) == expected_rows
+assert merged["household_id"].nunique() == number_of_households
 
 assert merged["price_gbp_per_kwh"].notna().all()
 

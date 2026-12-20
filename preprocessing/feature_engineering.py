@@ -59,8 +59,20 @@ df["weekday_cos"] = np.cos(
 )
 
 # Validate dataset
-assert len(df) == 876000
-assert df["household_id"].nunique() == 50
+selected_households = pd.read_csv(
+    DATA_DIR / "selected_households.csv"
+)
+
+expected_households = len(selected_households)
+expected_rows = expected_households * 365 * 48
+
+assert len(df) == expected_rows
+
+assert df["household_id"].nunique() == expected_households
+
+assert set(df["household_id"]) == set(
+    selected_households["household_id"]
+)
 
 assert not df.duplicated(
     ["household_id", "timestamp"]
