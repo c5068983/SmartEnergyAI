@@ -83,6 +83,9 @@ INSTALLED_APPS = [
 
     # Third-party applications
     "rest_framework",
+    "drf_spectacular",
+    "drf_spectacular_sidecar",
+
     # SmartEnergyAI applications
     "apps.accounts.apps.AccountsConfig",
     "apps.energy.apps.EnergyConfig",
@@ -282,6 +285,9 @@ REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": (
         "apps.common.exceptions.api_exception_handler"
     ),
+    "DEFAULT_SCHEMA_CLASS": (
+        "drf_spectacular.openapi.AutoSchema"
+    ),
 }
 
 
@@ -338,4 +344,50 @@ LOGGING = {
             "propagate": False,
         },
     },
+}
+
+# ==================================================
+# OPENAPI AND SWAGGER DOCUMENTATION
+# ==================================================
+
+SPECTACULAR_SETTINGS = {
+
+    "TITLE": "SmartEnergyAI API",
+
+    "DESCRIPTION": (
+        "Intelligent household electricity consumption "
+        "forecasting, classification, cost estimation, "
+        "appliance optimisation and explainable "
+        "Forward Chaining energy recommendations."
+    ),
+
+    "VERSION": "1.0.0",
+
+    "SERVE_INCLUDE_SCHEMA": False,
+
+    "SERVE_PERMISSIONS": [
+        "rest_framework.permissions.IsAuthenticated"
+    ],
+
+    "SWAGGER_UI_DIST": "SIDECAR",
+
+    "SWAGGER_UI_FAVICON_HREF": "SIDECAR",
+
+    "REDOC_DIST": "SIDECAR",
+
+    "SWAGGER_UI_SETTINGS": {
+
+        "deepLinking": True,
+
+        "displayRequestDuration": True,
+
+        "docExpansion": "none"
+    },
+
+    "POSTPROCESSING_HOOKS": [
+
+        "drf_spectacular.hooks.postprocess_schema_enums",
+
+        "backend.api_documentation.add_django_endpoints"
+    ]
 }

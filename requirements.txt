@@ -40,3 +40,5 @@ tzdata==2026.6
 pytest==9.2.0
 pytest-cov==7.1.0
 pytest-django==4.14.0
+drf-spectacular==0.30.0
+drf-spectacular-sidecar==2026.10.1

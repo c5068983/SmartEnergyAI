@@ -1,0 +1,1458 @@
+openapi: 3.0.3
+info:
+  title: SmartEnergyAI API
+  version: 1.0.0
+  description: Intelligent household electricity consumption forecasting, classification,
+    cost estimation, appliance optimisation and explainable Forward Chaining energy
+    recommendations.
+paths:
+  /api/analytics/overview/:
+    get:
+      operationId: analytics_overview_retrieve
+      summary: Retrieve AI performance overview
+      tags:
+      - Analytics
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/analytics/reports/:
+    get:
+      operationId: analytics_reports_retrieve
+      summary: List available evaluation reports
+      tags:
+      - Analytics
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/analytics/reports/{report_id}/:
+    get:
+      operationId: analytics_reports_retrieve_2
+      summary: Retrieve an evaluation report
+      parameters:
+      - in: path
+        name: report_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Analytics
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/auth/preferences/:
+    get:
+      operationId: auth_preferences_retrieve
+      summary: Retrieve user preferences
+      tags:
+      - User Preferences
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+    patch:
+      operationId: auth_preferences_partial_update
+      summary: Update user preferences
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: CSRF token associated with the session.
+        required: true
+      tags:
+      - User Preferences
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUserPreference'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUserPreference'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUserPreference'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/energy/history/:
+    get:
+      operationId: energy_history_retrieve
+      summary: List saved energy results
+      parameters:
+      - in: query
+        name: kind
+        schema:
+          type: string
+          enum:
+          - forecast
+          - recommendation
+      - in: query
+        name: limit
+        schema:
+          type: integer
+          default: 20
+        description: Number of results, maximum 100.
+      - in: query
+        name: offset
+        schema:
+          type: integer
+          default: 0
+      tags:
+      - History
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/energy/history/{history_id}/:
+    get:
+      operationId: energy_history_retrieve_2
+      summary: Retrieve a saved energy result
+      parameters:
+      - in: path
+        name: history_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - History
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+    delete:
+      operationId: energy_history_destroy
+      summary: Delete a saved energy result
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: CSRF token associated with the session.
+        required: true
+      - in: path
+        name: history_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - History
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/energy/households/:
+    get:
+      operationId: energy_households_retrieve
+      summary: List available households
+      parameters:
+      - in: query
+        name: split
+        schema:
+          type: string
+          enum:
+          - test
+          - train
+          - validation
+          default: test
+        description: Historical dataset split.
+      tags:
+      - Households
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/energy/households/{household_id}/actual/:
+    get:
+      operationId: energy_households_actual_retrieve
+      description: Return actual consumption for retrospective evaluation.
+      summary: Retrieve actual consumption for evaluation
+      parameters:
+      - in: query
+        name: forecast_date
+        schema:
+          type: string
+        description: Forecast date in YYYY-MM-DD format.
+        required: true
+      - in: path
+        name: household_id
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: split
+        schema:
+          type: string
+          enum:
+          - test
+          - train
+          - validation
+          default: test
+        description: Historical dataset split.
+      tags:
+      - Households
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/energy/households/{household_id}/appliance/optimise/:
+    post:
+      operationId: energy_households_appliance_optimise_create
+      description: |-
+        Evaluate feasible appliance operating schedules
+        and identify a cheaper electricity tariff period.
+      summary: Optimise appliance operating schedule
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: CSRF token associated with the session.
+        required: true
+      - in: path
+        name: household_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Appliances
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplianceBody'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ApplianceBody'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ApplianceBody'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/energy/households/{household_id}/classification/:
+    get:
+      operationId: energy_households_classification_retrieve
+      description: |-
+        Classify the next 48 half-hour electricity
+        consumption intervals into LOW, MEDIUM and HIGH.
+      summary: Classify consumption into LOW, MEDIUM and HIGH
+      parameters:
+      - in: query
+        name: forecast_date
+        schema:
+          type: string
+        description: Forecast date in YYYY-MM-DD format.
+        required: true
+      - in: path
+        name: household_id
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: split
+        schema:
+          type: string
+          enum:
+          - test
+          - train
+          - validation
+          default: test
+        description: Historical dataset split.
+      tags:
+      - Classification
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/energy/households/{household_id}/cost/:
+    get:
+      operationId: energy_households_cost_retrieve
+      description: |-
+        Estimate electricity consumption costs using
+        predicted consumption and historical tariff prices.
+      summary: Estimate predicted electricity costs
+      parameters:
+      - in: query
+        name: forecast_date
+        schema:
+          type: string
+        description: Forecast date in YYYY-MM-DD format.
+        required: true
+      - in: path
+        name: household_id
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: model
+        schema:
+          type: string
+          enum:
+          - baseline
+          - both
+          - cnn
+          - random_forest
+          default: cnn
+        description: Selected forecasting model.
+      - in: query
+        name: split
+        schema:
+          type: string
+          enum:
+          - test
+          - train
+          - validation
+          default: test
+        description: Historical dataset split.
+      tags:
+      - Tariff and Cost
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/energy/households/{household_id}/dates/:
+    get:
+      operationId: energy_households_dates_retrieve
+      summary: List available forecast dates
+      parameters:
+      - in: path
+        name: household_id
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: split
+        schema:
+          type: string
+          enum:
+          - test
+          - train
+          - validation
+          default: test
+        description: Historical dataset split.
+      tags:
+      - Households
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/energy/households/{household_id}/forecast/:
+    get:
+      operationId: energy_households_forecast_retrieve
+      description: |-
+        Generate a 24-hour electricity consumption forecast
+        using the selected forecasting model.
+      summary: Generate 24-hour consumption forecast
+      parameters:
+      - in: query
+        name: forecast_date
+        schema:
+          type: string
+        description: Forecast date in YYYY-MM-DD format.
+        required: true
+      - in: path
+        name: household_id
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: model
+        schema:
+          type: string
+          enum:
+          - baseline
+          - both
+          - cnn
+          - random_forest
+          default: cnn
+        description: Selected forecasting model.
+      - in: query
+        name: split
+        schema:
+          type: string
+          enum:
+          - test
+          - train
+          - validation
+          default: test
+        description: Historical dataset split.
+      tags:
+      - Forecasting
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/energy/households/{household_id}/forecast/save/:
+    post:
+      operationId: energy_households_forecast_save_create
+      summary: Generate and save consumption forecast
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: CSRF token associated with the session.
+        required: true
+      - in: path
+        name: household_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - History
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForecastBody'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ForecastBody'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ForecastBody'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/energy/households/{household_id}/history/:
+    get:
+      operationId: energy_households_history_retrieve
+      summary: Retrieve historical consumption
+      parameters:
+      - in: query
+        name: forecast_date
+        schema:
+          type: string
+        description: Forecast date in YYYY-MM-DD format.
+        required: true
+      - in: path
+        name: household_id
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: split
+        schema:
+          type: string
+          enum:
+          - test
+          - train
+          - validation
+          default: test
+        description: Historical dataset split.
+      tags:
+      - Households
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/energy/households/{household_id}/recommendations/:
+    post:
+      operationId: energy_households_recommendations_create
+      description: |-
+        Generate explainable energy recommendations using
+        consumption forecasts, classification, tariff prices,
+        appliance optimisation and Forward Chaining.
+      summary: Generate explainable energy recommendations
+      parameters:
+      - in: header
+        name: X-CSRFToken
+        schema:
+          type: string
+        description: CSRF token associated with the session.
+        required: true
+      - in: path
+        name: household_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Recommendations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecommendationBody'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RecommendationBody'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RecommendationBody'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/energy/households/{household_id}/tariff/:
+    get:
+      operationId: energy_households_tariff_retrieve
+      description: |-
+        Return the 48 half-hourly electricity tariff
+        intervals for the selected household and date.
+      summary: Retrieve electricity tariff schedule
+      parameters:
+      - in: query
+        name: forecast_date
+        schema:
+          type: string
+        description: Forecast date in YYYY-MM-DD format.
+        required: true
+      - in: path
+        name: household_id
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: split
+        schema:
+          type: string
+          enum:
+          - test
+          - train
+          - validation
+          default: test
+        description: Historical dataset split.
+      tags:
+      - Tariff and Cost
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '403':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/health/:
+    get:
+      operationId: get_api_health
+      summary: Check API health
+      tags:
+      - System
+      security: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          description: Invalid request
+        '401':
+          description: Authentication required or failed
+        '403':
+          description: Permission or CSRF failure
+  /api/auth/csrf/:
+    get:
+      operationId: get_api_auth_csrf
+      summary: Retrieve CSRF token
+      tags:
+      - Authentication
+      security: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          description: Invalid request
+        '401':
+          description: Authentication required or failed
+        '403':
+          description: Permission or CSRF failure
+  /api/auth/register/:
+    post:
+      operationId: post_api_auth_register
+      summary: Register a user
+      tags:
+      - Authentication
+      security: []
+      responses:
+        '201':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          description: Invalid request
+        '401':
+          description: Authentication required or failed
+        '403':
+          description: Permission or CSRF failure
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - username
+              - email
+              - password
+              properties:
+                username:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+  /api/auth/login/:
+    post:
+      operationId: post_api_auth_login
+      summary: Sign in
+      tags:
+      - Authentication
+      security: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          description: Invalid request
+        '401':
+          description: Authentication required or failed
+        '403':
+          description: Permission or CSRF failure
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - username
+              - password
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+                  format: password
+  /api/auth/logout/:
+    post:
+      operationId: post_api_auth_logout
+      summary: Sign out
+      tags:
+      - Authentication
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          description: Invalid request
+        '401':
+          description: Authentication required or failed
+        '403':
+          description: Permission or CSRF failure
+      parameters:
+      - name: X-CSRFToken
+        in: header
+        required: true
+        schema:
+          type: string
+  /api/auth/me/:
+    get:
+      operationId: get_api_auth_me
+      summary: Retrieve current user
+      tags:
+      - Authentication
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          description: Invalid request
+        '401':
+          description: Authentication required or failed
+        '403':
+          description: Permission or CSRF failure
+components:
+  schemas:
+    ApplianceBody:
+      type: object
+      properties:
+        split:
+          allOf:
+          - $ref: '#/components/schemas/SplitEnum'
+          default: test
+        forecast_date:
+          type: string
+          maxLength: 10
+        appliance:
+          $ref: '#/components/schemas/ApplianceParameters'
+      required:
+      - appliance
+      - forecast_date
+    ApplianceParameters:
+      type: object
+      properties:
+        appliance_name:
+          type: string
+          maxLength: 100
+        energy_kwh:
+          type: number
+          format: double
+        duration_intervals:
+          type: integer
+          maximum: 48
+          minimum: 1
+        original_start:
+          type: integer
+          maximum: 47
+          minimum: 0
+        earliest_start:
+          type: integer
+          maximum: 47
+          minimum: 0
+          default: 0
+        latest_finish:
+          type: integer
+          maximum: 48
+          minimum: 1
+          default: 48
+      required:
+      - appliance_name
+      - duration_intervals
+      - energy_kwh
+      - original_start
+    ErrorResponse:
+      type: object
+      properties:
+        status:
+          type: string
+        message:
+          type: string
+        errors: {}
+      required:
+      - message
+      - status
+    ForecastBody:
+      type: object
+      properties:
+        split:
+          allOf:
+          - $ref: '#/components/schemas/SplitEnum'
+          default: test
+        forecast_date:
+          type: string
+          maxLength: 10
+        model:
+          allOf:
+          - $ref: '#/components/schemas/ForecastBodyModelEnum'
+          default: cnn
+      required:
+      - forecast_date
+    ForecastBodyModelEnum:
+      enum:
+      - baseline
+      - random_forest
+      - cnn
+      - both
+      type: string
+      description: |-
+        * `baseline` - baseline
+        * `random_forest` - random_forest
+        * `cnn` - cnn
+        * `both` - both
+    PatchedUserPreference:
+      type: object
+      properties:
+        preferred_model:
+          $ref: '#/components/schemas/PreferredModelEnum'
+        preferred_household:
+          type: string
+          maxLength: 64
+        preferred_split:
+          $ref: '#/components/schemas/PreferredSplitEnum'
+        daily_budget:
+          type: number
+          format: double
+          nullable: true
+        include_classification:
+          type: boolean
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PreferredModelEnum:
+      enum:
+      - baseline
+      - random_forest
+      - cnn
+      type: string
+      description: |-
+        * `baseline` - Persistence
+        * `random_forest` - Random Forest
+        * `cnn` - CNN
+    PreferredSplitEnum:
+      enum:
+      - train
+      - validation
+      - test
+      type: string
+      description: |-
+        * `train` - Training
+        * `validation` - Validation
+        * `test` - Test
+    RecommendationBody:
+      type: object
+      properties:
+        split:
+          allOf:
+          - $ref: '#/components/schemas/SplitEnum'
+          default: test
+        forecast_date:
+          type: string
+          maxLength: 10
+        model:
+          allOf:
+          - $ref: '#/components/schemas/RecommendationBodyModelEnum'
+          default: cnn
+        daily_budget:
+          type: number
+          format: double
+          nullable: true
+        include_classification:
+          type: boolean
+          default: true
+        flexible_appliance_available:
+          type: boolean
+          default: false
+        appliance:
+          allOf:
+          - $ref: '#/components/schemas/ApplianceParameters'
+          nullable: true
+        save_history:
+          type: boolean
+          default: false
+      required:
+      - forecast_date
+    RecommendationBodyModelEnum:
+      enum:
+      - baseline
+      - random_forest
+      - cnn
+      type: string
+      description: |-
+        * `baseline` - baseline
+        * `random_forest` - random_forest
+        * `cnn` - cnn
+    SplitEnum:
+      enum:
+      - train
+      - validation
+      - test
+      type: string
+      description: |-
+        * `train` - train
+        * `validation` - validation
+        * `test` - test
+    SuccessResponse:
+      type: object
+      properties:
+        status:
+          type: string
+        data:
+          nullable: true
+        message:
+          type: string
+      required:
+      - status
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid

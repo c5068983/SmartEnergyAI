@@ -19,6 +19,11 @@ from django.urls import include, path
 
 from backend.views import health_check
 
+from drf_spectacular.views import (
+    SpectacularAPIView,
+    SpectacularSwaggerView,
+    SpectacularRedocView
+)
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -30,4 +35,26 @@ urlpatterns = [
     path("api/energy/", include("apps.energy.urls")),
 
     path("api/analytics/", include("apps.analytics.urls")),
+
+    path(
+        "api/schema/",
+        SpectacularAPIView.as_view(),
+        name="api-schema"
+    ),
+
+    path(
+        "api/docs/",
+        SpectacularSwaggerView.as_view(
+            url_name="api-schema"
+        ),
+        name="swagger-ui"
+    ),
+
+    path(
+        "api/redoc/",
+        SpectacularRedocView.as_view(
+            url_name="api-schema"
+        ),
+        name="redoc"
+    ),
 ]
