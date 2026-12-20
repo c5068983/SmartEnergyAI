@@ -83,6 +83,10 @@ INSTALLED_APPS = [
 
     # Third-party applications
     "rest_framework",
+    # SmartEnergyAI applications
+    "apps.accounts.apps.AccountsConfig",
+    "apps.energy.apps.EnergyConfig",
+    "apps.analytics.apps.AnalyticsConfig",
 ]
 
 
@@ -266,12 +270,18 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # ==================================================
 
 REST_FRAMEWORK = {
+
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework.authentication.SessionAuthentication",
     ],
+
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
     ],
+
+    "EXCEPTION_HANDLER": (
+        "apps.common.exceptions.api_exception_handler"
+    ),
 }
 
 
@@ -297,3 +307,35 @@ if env_bool("DJANGO_TRUST_PROXY", False):
         "HTTP_X_FORWARDED_PROTO",
         "https",
     )
+
+
+LOGGING = {
+    "version": 1,
+
+    "disable_existing_loggers": False,
+
+    "formatters": {
+        "standard": {
+            "format": (
+                "{asctime} {levelname} "
+                "{name}: {message}"
+            ),
+            "style": "{",
+        },
+    },
+
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "formatter": "standard",
+        },
+    },
+
+    "loggers": {
+        "apps": {
+            "handlers": ["console"],
+            "level": "INFO",
+            "propagate": False,
+        },
+    },
+}
