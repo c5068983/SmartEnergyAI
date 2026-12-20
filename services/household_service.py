@@ -1,11 +1,10 @@
-from pathlib import Path
-from functools import lru_cache
 from datetime import date
+from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 
 from services.forecasting_service import forecast_consumption
-
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 

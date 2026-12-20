@@ -22,6 +22,12 @@ data/splits/
 *.joblib
 *.pkl
 
+# Testing and coverage
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+
 # Credentials
 .env
 .env.*
@@ -30,3 +36,9 @@ data/splits/
 # Frontend
 node_modules/
 dist/
+# Local Django database
+/db.sqlite3
+
+# Generated HTML coverage reports
+/reports/testing/coverage_html/
+/reports/testing/runtime_coverage_html/

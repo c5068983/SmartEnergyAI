@@ -152,17 +152,24 @@ def get_daily_tariff_data(
 
     )
 
-    np.testing.assert_array_equal(
-
-        daily["timestamp"].to_numpy(
-            dtype="datetime64[us]"
-        ),
-
-        expected_timestamps.to_numpy(
-            dtype="datetime64[us]"
-        )
-
+    # Verify exact half-hour timestamp alignment.
+    actual_timestamps = daily["timestamp"].to_numpy(
+        dtype="datetime64[us]"
     )
+
+    expected_values = expected_timestamps.to_numpy(
+        dtype="datetime64[us]"
+    )
+
+    if not np.array_equal(
+            actual_timestamps,
+            expected_values
+    ):
+        raise ValueError(
+            "Invalid tariff timestamp alignment. "
+            "Duplicate, missing or misaligned "
+            "half-hour intervals detected."
+        )
 
     prices = daily[
         "price_gbp_per_kwh"
