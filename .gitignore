@@ -1,44 +1,72 @@
+# ==========================================
 # Python
+# ==========================================
 .venv/
 venv/
 __pycache__/
 *.pyc
 
-# IDE
+# ==========================================
+# IDE and operating system
+# ==========================================
 .idea/
 .vscode/
-
-# macOS
 .DS_Store
 
+# ==========================================
 # Datasets
+# ==========================================
 data/raw/
 data/processed/
 data/splits/
 
+# ==========================================
 # Saved AI models
+# ==========================================
 *.pt
 *.pth
 *.joblib
 *.pkl
 
+# ==========================================
 # Testing and coverage
+# ==========================================
 .coverage
 .coverage.*
 htmlcov/
 .pytest_cache/
 
-# Credentials
+/reports/testing/coverage_html/
+/reports/testing/runtime_coverage_html/
+
+# ==========================================
+# Credentials and environment variables
+# ==========================================
 .env
 .env.*
 !.env.example
 
+# ==========================================
+# Certificates and private keys
+# ==========================================
+certificates/*
+!certificates/.gitkeep
+
+*.key
+*.pem
+*.pfx
+*.p12
+
+# ==========================================
+# Django generated files
+# ==========================================
+db.sqlite3
+db.sqlite3-*
+staticfiles/
+media/
+
+# ==========================================
 # Frontend
+# ==========================================
 node_modules/
 dist/
-# Local Django database
-/db.sqlite3
-
-# Generated HTML coverage reports
-/reports/testing/coverage_html/
-/reports/testing/runtime_coverage_html/
