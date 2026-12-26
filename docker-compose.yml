@@ -1,0 +1,77 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: smartenergyai-backend:local
+
+    env_file:
+      - .env
+
+    environment:
+      DJANGO_ENV: development
+      DJANGO_DEBUG: "False"
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1"
+      DJANGO_TRUST_PROXY: "True"
+      DB_ENGINE: sqlite
+      DB_NAME: runtime/db.sqlite3
+
+    expose:
+      - "8000"
+
+    volumes:
+      - database:/app/runtime
+      - staticfiles:/app/staticfiles
+      - ./data/splits:/app/data/splits:ro
+      - ./models/regression/saved:/app/models/regression/saved:ro
+      - ./models/cnn/saved:/app/models/cnn/saved:ro
+      - ./models/classification/saved:/app/models/classification/saved:ro
+
+    command: >
+      sh -c "
+      python manage.py migrate --noinput &&
+      python manage.py collectstatic --noinput &&
+      exec gunicorn backend.wsgi:application
+      --bind 0.0.0.0:8000
+      --workers 1
+      --timeout 180
+      --access-logfile -
+      --error-logfile -
+      "
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/', timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    image: smartenergyai-frontend:local
+
+    ports:
+      - "127.0.0.1:8080:80"
+
+    volumes:
+      - staticfiles:/var/www/django-static:ro
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+volumes:
+  database:
+  staticfiles:

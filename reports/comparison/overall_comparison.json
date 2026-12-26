@@ -1,23 +1,23 @@
 [
     {
         "model":"Baseline",
-        "mae":0.1364549249,
-        "rmse":0.2802895332,
-        "r2":0.2066461444,
+        "mae":0.1316402256,
+        "rmse":0.2712449727,
+        "r2":0.1664658189,
         "mae_improvement_percent":0.0
     },
     {
         "model":"Random Forest",
-        "mae":0.118810286,
-        "rmse":0.2228566099,
-        "r2":0.4984615999,
-        "mae_improvement_percent":12.9307453837
+        "mae":0.1146872015,
+        "rmse":0.2154454985,
+        "r2":0.4741342802,
+        "mae_improvement_percent":12.8783007121
     },
     {
         "model":"CNN",
-        "mae":0.1087587997,
-        "rmse":0.2309910142,
-        "r2":0.4611804485,
-        "mae_improvement_percent":20.2969040665
+        "mae":0.1040000692,
+        "rmse":0.224320292,
+        "r2":0.4299182296,
+        "mae_improvement_percent":20.9967404049
     }
 ]

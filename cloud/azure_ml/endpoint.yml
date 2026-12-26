@@ -1,0 +1,7 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineEndpoint.schema.json
+
+name: smartenergyai-inference-261221
+
+description: SmartEnergyAI household consumption inference endpoint
+
+auth_mode: key

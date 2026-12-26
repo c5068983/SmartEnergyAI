@@ -47,9 +47,10 @@ models = {
     "Model 1": None,
 
     "Model 2": {
-        "n_estimators": 150,
-        "max_depth": 20,
-        "min_samples_leaf": 3,
+        "n_estimators": 75,
+        "max_depth": 14,
+        "min_samples_leaf": 5,
+        "max_leaf_nodes": 1024,
         "max_features": 0.7,
         "random_state": 42,
         "n_jobs": 2,
@@ -57,9 +58,10 @@ models = {
     },
 
     "Model 3": {
-        "n_estimators": 200,
-        "max_depth": 25,
-        "min_samples_leaf": 2,
+        "n_estimators": 100,
+        "max_depth": 18,
+        "min_samples_leaf": 3,
+        "max_leaf_nodes": 2048,
         "max_features": 0.7,
         "random_state": 42,
         "n_jobs": 2,
@@ -154,11 +156,19 @@ for name, parameters in models.items():
 
     elapsed = time.time() - start_time
 
+    candidate_file = MODEL_DIR / ".rf_candidate.joblib"
+    joblib.dump(model, candidate_file, compress=3)
+    candidate_size_mb = candidate_file.stat().st_size / 1024**2
+    total_nodes = sum(tree.tree_.node_count for tree in model.estimators_)
+
     results.append({
         "model": name,
         "mae": mae,
         "rmse": rmse,
         "r2": r2,
+        "size_mb": candidate_size_mb,
+        "total_nodes": total_nodes,
+        "elapsed_seconds": elapsed,
     })
 
     print("\nVALIDATION RESULTS")
@@ -182,11 +192,7 @@ for name, parameters in models.items():
             MODEL_DIR / "best_random_forest.joblib"
         )
 
-        joblib.dump(
-            model,
-            output_file,
-            compress=3,
-        )
+        candidate_file.replace(output_file)
 
         model_size_mb = (
             output_file.stat().st_size / 1024**2
@@ -199,6 +205,11 @@ for name, parameters in models.items():
     # ==================================================
     # 7. RELEASE MODEL MEMORY
     # ==================================================
+
+    candidate_file.unlink(missing_ok=True)
+
+    print(f"Candidate size: {candidate_size_mb:.2f} MB")
+    print(f"Total tree nodes: {total_nodes:,}")
 
     del predictions
     del model

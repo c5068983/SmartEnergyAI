@@ -1,23 +1,23 @@
 [
     {
         "model":"Baseline",
-        "maximum_mae":0.3371297121,
-        "mean_actual_maximum":0.9135317206,
-        "mean_predicted_maximum":0.9124852419,
-        "maximum_bias":-0.0010464377
+        "maximum_mae":0.340254575,
+        "mean_actual_maximum":0.8979027867,
+        "mean_predicted_maximum":0.8953396082,
+        "maximum_bias":-0.0025631285
     },
     {
         "model":"Random Forest",
-        "maximum_mae":0.5163999736,
-        "mean_actual_maximum":0.9135317206,
-        "mean_predicted_maximum":0.4056240864,
-        "maximum_bias":-0.5079076038
+        "maximum_mae":0.522168439,
+        "mean_actual_maximum":0.8979027867,
+        "mean_predicted_maximum":0.3837371004,
+        "maximum_bias":-0.5141656369
     },
     {
         "model":"CNN",
-        "maximum_mae":0.5574267507,
-        "mean_actual_maximum":0.9135317206,
-        "mean_predicted_maximum":0.3613246977,
-        "maximum_bias":-0.5522069931
+        "maximum_mae":0.5788021088,
+        "mean_actual_maximum":0.8979027867,
+        "mean_predicted_maximum":0.3223317266,
+        "maximum_bias":-0.5755710006
     }
 ]

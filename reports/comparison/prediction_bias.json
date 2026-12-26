@@ -1,32 +1,32 @@
 [
     {
         "model":"Baseline",
-        "mean_bias_kwh":-0.000877919,
-        "underestimation_percent":48.67878811,
-        "overestimation_percent":48.4652637336,
-        "exact_prediction_percent":2.8559481563,
-        "total_actual_kwh":297361.53125,
-        "total_predicted_kwh":296257.125,
-        "aggregate_bias_percent":-0.3713882864
+        "mean_bias_kwh":-0.0011886653,
+        "underestimation_percent":48.9066049984,
+        "overestimation_percent":48.534251145,
+        "exact_prediction_percent":2.5591438566,
+        "total_actual_kwh":100704.71875,
+        "total_predicted_kwh":100177.34375,
+        "aggregate_bias_percent":-0.5236775279
     },
     {
         "model":"Random Forest",
-        "mean_bias_kwh":-0.0039715352,
-        "underestimation_percent":32.2171398227,
-        "overestimation_percent":67.7653712113,
-        "exact_prediction_percent":0.0174889661,
-        "total_actual_kwh":297361.53125,
-        "total_predicted_kwh":292365.5940662907,
-        "aggregate_bias_percent":-1.6800885528
+        "mean_bias_kwh":-0.0044617428,
+        "underestimation_percent":31.7120613798,
+        "overestimation_percent":68.2879386202,
+        "exact_prediction_percent":0.0,
+        "total_actual_kwh":100704.71875,
+        "total_predicted_kwh":98725.1993947781,
+        "aggregate_bias_percent":-1.965662251
     },
     {
         "model":"CNN",
-        "mean_bias_kwh":-0.0459599048,
-        "underestimation_percent":49.4989411226,
-        "overestimation_percent":50.2407117691,
-        "exact_prediction_percent":0.2603471083,
-        "total_actual_kwh":297361.53125,
-        "total_predicted_kwh":239546.921875,
-        "aggregate_bias_percent":-19.4425354004
+        "mean_bias_kwh":-0.0500600301,
+        "underestimation_percent":49.6792617837,
+        "overestimation_percent":50.2835479101,
+        "exact_prediction_percent":0.0371903062,
+        "total_actual_kwh":100704.71875,
+        "total_predicted_kwh":78494.875,
+        "aggregate_bias_percent":-22.0544128418
     }
 ]

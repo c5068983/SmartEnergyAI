@@ -3,1440 +3,1440 @@
         "model":"Baseline",
         "interval":0,
         "time":"00:00",
-        "mae":0.0943929777,
-        "rmse":0.2124644923,
-        "mean_actual":0.1942255944,
-        "mean_predicted":0.1941358,
-        "bias":-0.0000897853
+        "mae":0.0834290832,
+        "rmse":0.1876887127,
+        "mean_actual":0.1548000723,
+        "mean_predicted":0.1542419046,
+        "bias":-0.000558152
     },
     {
         "model":"Baseline",
         "interval":1,
         "time":"00:30",
-        "mae":0.0793685988,
-        "rmse":0.190124982,
-        "mean_actual":0.1645751297,
-        "mean_predicted":0.1643615514,
-        "bias":-0.0002135688
+        "mae":0.0672846437,
+        "rmse":0.158279783,
+        "mean_actual":0.1319554299,
+        "mean_predicted":0.131594941,
+        "bias":-0.0003604888
     },
     {
         "model":"Baseline",
         "interval":2,
         "time":"01:00",
-        "mae":0.0672970191,
-        "rmse":0.1702945011,
-        "mean_actual":0.1439034939,
-        "mean_predicted":0.1433466673,
-        "bias":-0.000556836
+        "mae":0.0562916808,
+        "rmse":0.1406976393,
+        "mean_actual":0.1189076081,
+        "mean_predicted":0.1182807609,
+        "bias":-0.0006268529
     },
     {
         "model":"Baseline",
         "interval":3,
         "time":"01:30",
-        "mae":0.0571914762,
-        "rmse":0.1477773379,
-        "mean_actual":0.1288190484,
-        "mean_predicted":0.1284134835,
-        "bias":-0.0004055786
+        "mae":0.0480001085,
+        "rmse":0.1224147819,
+        "mean_actual":0.1091349125,
+        "mean_predicted":0.1086550951,
+        "bias":-0.0004798225
     },
     {
         "model":"Baseline",
         "interval":4,
         "time":"02:00",
-        "mae":0.0500122495,
-        "rmse":0.1308073111,
-        "mean_actual":0.1211541519,
-        "mean_predicted":0.1207463592,
-        "bias":-0.0004077918
+        "mae":0.0413768254,
+        "rmse":0.1046507426,
+        "mean_actual":0.1022340208,
+        "mean_predicted":0.1018687636,
+        "bias":-0.0003652494
     },
     {
         "model":"Baseline",
         "interval":5,
         "time":"02:30",
-        "mae":0.0455241352,
-        "rmse":0.1188061114,
-        "mean_actual":0.1162716895,
-        "mean_predicted":0.115628846,
-        "bias":-0.0006428435
+        "mae":0.0366590917,
+        "rmse":0.0924704573,
+        "mean_actual":0.0977777764,
+        "mean_predicted":0.097251974,
+        "bias":-0.0005258034
     },
     {
         "model":"Baseline",
         "interval":6,
         "time":"03:00",
-        "mae":0.0452343673,
-        "rmse":0.1267096973,
-        "mean_actual":0.1158369258,
-        "mean_predicted":0.1153527349,
-        "bias":-0.0004841836
+        "mae":0.0350546353,
+        "rmse":0.0881351936,
+        "mean_actual":0.0974375159,
+        "mean_predicted":0.0972148627,
+        "bias":-0.000222655
     },
     {
         "model":"Baseline",
         "interval":7,
         "time":"03:30",
-        "mae":0.044086121,
-        "rmse":0.1210413904,
-        "mean_actual":0.1114395335,
-        "mean_predicted":0.1112170443,
-        "bias":-0.0002224979
+        "mae":0.0346077047,
+        "rmse":0.0869955394,
+        "mean_actual":0.0962706953,
+        "mean_predicted":0.0962074026,
+        "bias":-0.0000632912
     },
     {
         "model":"Baseline",
         "interval":8,
         "time":"04:00",
-        "mae":0.0425557308,
-        "rmse":0.1133053811,
-        "mean_actual":0.1120330468,
-        "mean_predicted":0.1117087826,
-        "bias":-0.0003242645
+        "mae":0.0337202214,
+        "rmse":0.0803625997,
+        "mean_actual":0.0962099954,
+        "mean_predicted":0.0959786847,
+        "bias":-0.0002313102
     },
     {
         "model":"Baseline",
         "interval":9,
         "time":"04:30",
-        "mae":0.0433965325,
-        "rmse":0.1092868859,
-        "mean_actual":0.1121481284,
-        "mean_predicted":0.1119865254,
-        "bias":-0.0001615979
+        "mae":0.0355712399,
+        "rmse":0.0884978195,
+        "mean_actual":0.1010940149,
+        "mean_predicted":0.1010975912,
+        "bias":0.0000035703
     },
     {
         "model":"Baseline",
         "interval":10,
         "time":"05:00",
-        "mae":0.0491857156,
-        "rmse":0.1295783339,
-        "mean_actual":0.1165613085,
-        "mean_predicted":0.1163860783,
-        "bias":-0.0001752203
+        "mae":0.0441177115,
+        "rmse":0.1286941937,
+        "mean_actual":0.1043303087,
+        "mean_predicted":0.1042528376,
+        "bias":-0.0000774641
     },
     {
         "model":"Baseline",
         "interval":11,
         "time":"05:30",
-        "mae":0.0595144816,
-        "rmse":0.1631225956,
-        "mean_actual":0.1300097257,
-        "mean_predicted":0.1298496872,
-        "bias":-0.0001600337
+        "mae":0.0523730405,
+        "rmse":0.1460429726,
+        "mean_actual":0.1227495372,
+        "mean_predicted":0.1228220463,
+        "bias":0.0000724873
     },
     {
         "model":"Baseline",
         "interval":12,
         "time":"06:00",
-        "mae":0.0716119334,
-        "rmse":0.1721355241,
-        "mean_actual":0.1535260379,
-        "mean_predicted":0.1538470984,
-        "bias":0.0003210593
+        "mae":0.0681119785,
+        "rmse":0.1683243104,
+        "mean_actual":0.1570072472,
+        "mean_predicted":0.1575467885,
+        "bias":0.0005395435
     },
     {
         "model":"Baseline",
         "interval":13,
         "time":"06:30",
-        "mae":0.0863273144,
-        "rmse":0.1913471423,
-        "mean_actual":0.1771700531,
-        "mean_predicted":0.177803427,
-        "bias":0.0006333422
+        "mae":0.0820009634,
+        "rmse":0.1826383507,
+        "mean_actual":0.1820787787,
+        "mean_predicted":0.1832514405,
+        "bias":0.001172671
     },
     {
         "model":"Baseline",
         "interval":14,
         "time":"07:00",
-        "mae":0.1084435433,
-        "rmse":0.2307175893,
-        "mean_actual":0.2043695301,
-        "mean_predicted":0.205053851,
-        "bias":0.000684321
+        "mae":0.104113929,
+        "rmse":0.2165811084,
+        "mean_actual":0.2030296475,
+        "mean_predicted":0.2046073973,
+        "bias":0.0015777345
     },
     {
         "model":"Baseline",
         "interval":15,
         "time":"07:30",
-        "mae":0.1297177821,
-        "rmse":0.2726747911,
-        "mean_actual":0.2261441797,
-        "mean_predicted":0.2263569534,
-        "bias":0.0002127675
+        "mae":0.1238657236,
+        "rmse":0.2602468207,
+        "mean_actual":0.2150533348,
+        "mean_predicted":0.2153866738,
+        "bias":0.0003333334
     },
     {
         "model":"Baseline",
         "interval":16,
         "time":"08:00",
-        "mae":0.1429629326,
-        "rmse":0.2841592237,
-        "mean_actual":0.238514185,
-        "mean_predicted":0.2386542559,
-        "bias":0.0001400771
+        "mae":0.1411562264,
+        "rmse":0.2841447501,
+        "mean_actual":0.2267248631,
+        "mean_predicted":0.2271395773,
+        "bias":0.0004146919
     },
     {
         "model":"Baseline",
         "interval":17,
         "time":"08:30",
-        "mae":0.1482405066,
-        "rmse":0.2844562037,
-        "mean_actual":0.2353757322,
-        "mean_predicted":0.2351841629,
-        "bias":-0.0001915901
+        "mae":0.1443319321,
+        "rmse":0.282304786,
+        "mean_actual":0.2206790149,
+        "mean_predicted":0.2203667611,
+        "bias":-0.0003122363
     },
     {
         "model":"Baseline",
         "interval":18,
         "time":"09:00",
-        "mae":0.1571686715,
-        "rmse":0.2992144562,
-        "mean_actual":0.2348132879,
-        "mean_predicted":0.234199062,
-        "bias":-0.0006142253
+        "mae":0.1492587924,
+        "rmse":0.2882908626,
+        "mean_actual":0.2210561484,
+        "mean_predicted":0.2203389555,
+        "bias":-0.0007171916
     },
     {
         "model":"Baseline",
         "interval":19,
         "time":"09:30",
-        "mae":0.1673241109,
-        "rmse":0.3207554662,
-        "mean_actual":0.2378816009,
-        "mean_predicted":0.2371089458,
-        "bias":-0.0007726565
+        "mae":0.1607373059,
+        "rmse":0.3100318236,
+        "mean_actual":0.2277117819,
+        "mean_predicted":0.2268740684,
+        "bias":-0.0008377155
     },
     {
         "model":"Baseline",
         "interval":20,
         "time":"10:00",
-        "mae":0.1681956798,
-        "rmse":0.3214366771,
-        "mean_actual":0.2379199117,
-        "mean_predicted":0.2366682589,
-        "bias":-0.0012516505
+        "mae":0.1631464809,
+        "rmse":0.3141934881,
+        "mean_actual":0.22979182,
+        "mean_predicted":0.2282638699,
+        "bias":-0.0015279673
     },
     {
         "model":"Baseline",
         "interval":21,
         "time":"10:30",
-        "mae":0.1709651202,
-        "rmse":0.3284727933,
-        "mean_actual":0.2379882783,
-        "mean_predicted":0.2359465808,
-        "bias":-0.0020417068
+        "mae":0.1650137305,
+        "rmse":0.326336368,
+        "mean_actual":0.2288166285,
+        "mean_predicted":0.2265865952,
+        "bias":-0.0022300119
     },
     {
         "model":"Baseline",
         "interval":22,
         "time":"11:00",
-        "mae":0.1765556931,
-        "rmse":0.338690885,
-        "mean_actual":0.2395948619,
-        "mean_predicted":0.2380679846,
-        "bias":-0.0015268825
+        "mae":0.1645088047,
+        "rmse":0.3161182506,
+        "mean_actual":0.2240642458,
+        "mean_predicted":0.2229212373,
+        "bias":-0.0011430274
     },
     {
         "model":"Baseline",
         "interval":23,
         "time":"11:30",
-        "mae":0.1747871935,
-        "rmse":0.3323977187,
-        "mean_actual":0.2388361841,
-        "mean_predicted":0.2370629907,
-        "bias":-0.0017731905
+        "mae":0.1649498045,
+        "rmse":0.3143575772,
+        "mean_actual":0.2242553234,
+        "mean_predicted":0.2222495824,
+        "bias":-0.0020057342
     },
     {
         "model":"Baseline",
         "interval":24,
         "time":"12:00",
-        "mae":0.1782692969,
-        "rmse":0.3382157762,
-        "mean_actual":0.2427704185,
-        "mean_predicted":0.2405989617,
-        "bias":-0.0021714426
+        "mae":0.1671287417,
+        "rmse":0.3155666326,
+        "mean_actual":0.2276521623,
+        "mean_predicted":0.2251015902,
+        "bias":-0.0025505789
     },
     {
         "model":"Baseline",
         "interval":25,
         "time":"12:30",
-        "mae":0.1761440039,
-        "rmse":0.3346382233,
-        "mean_actual":0.2428763211,
-        "mean_predicted":0.240257144,
-        "bias":-0.0026191478
+        "mae":0.1726292223,
+        "rmse":0.3328700858,
+        "mean_actual":0.2345315218,
+        "mean_predicted":0.2318664044,
+        "bias":-0.0026651525
     },
     {
         "model":"Baseline",
         "interval":26,
         "time":"13:00",
-        "mae":0.1780139655,
-        "rmse":0.3361157344,
-        "mean_actual":0.2421141267,
-        "mean_predicted":0.2398294657,
-        "bias":-0.0022846567
+        "mae":0.1804101467,
+        "rmse":0.3433778222,
+        "mean_actual":0.2398743778,
+        "mean_predicted":0.2372738421,
+        "bias":-0.0026005625
     },
     {
         "model":"Baseline",
         "interval":27,
         "time":"13:30",
-        "mae":0.1752065867,
-        "rmse":0.3327718329,
-        "mean_actual":0.2412838638,
-        "mean_predicted":0.2390540987,
-        "bias":-0.0022297478
+        "mae":0.1692662537,
+        "rmse":0.3292207247,
+        "mean_actual":0.2333606929,
+        "mean_predicted":0.2311575115,
+        "bias":-0.0022031807
     },
     {
         "model":"Baseline",
         "interval":28,
         "time":"14:00",
-        "mae":0.1685518473,
-        "rmse":0.32428627,
-        "mean_actual":0.2359308898,
-        "mean_predicted":0.2333910167,
-        "bias":-0.0025398561
+        "mae":0.1625341326,
+        "rmse":0.3120494217,
+        "mean_actual":0.2286916524,
+        "mean_predicted":0.2257879525,
+        "bias":-0.0029037115
     },
     {
         "model":"Baseline",
         "interval":29,
         "time":"14:30",
-        "mae":0.1707129031,
-        "rmse":0.3268991118,
-        "mean_actual":0.2387872487,
-        "mean_predicted":0.2362506986,
-        "bias":-0.002536536
+        "mae":0.1673221886,
+        "rmse":0.3208967904,
+        "mean_actual":0.2338943034,
+        "mean_predicted":0.2313140631,
+        "bias":-0.0025802227
     },
     {
         "model":"Baseline",
         "interval":30,
         "time":"15:00",
-        "mae":0.1701887548,
-        "rmse":0.321091043,
-        "mean_actual":0.2472284883,
-        "mean_predicted":0.2448934913,
-        "bias":-0.0023349868
+        "mae":0.1696639657,
+        "rmse":0.3167160543,
+        "mean_actual":0.2407028228,
+        "mean_predicted":0.2381306887,
+        "bias":-0.0025721085
     },
     {
         "model":"Baseline",
         "interval":31,
         "time":"15:30",
-        "mae":0.1799797565,
-        "rmse":0.3342588201,
-        "mean_actual":0.2670496702,
-        "mean_predicted":0.2645331323,
-        "bias":-0.0025165416
+        "mae":0.181958884,
+        "rmse":0.335381669,
+        "mean_actual":0.2636362612,
+        "mean_predicted":0.2608484328,
+        "bias":-0.0027878399
     },
     {
         "model":"Baseline",
         "interval":32,
         "time":"16:00",
-        "mae":0.193421945,
-        "rmse":0.3447435931,
-        "mean_actual":0.297247529,
-        "mean_predicted":0.2951368988,
-        "bias":-0.0021106193
+        "mae":0.1955907345,
+        "rmse":0.3468289658,
+        "mean_actual":0.297449857,
+        "mean_predicted":0.2942663431,
+        "bias":-0.0031834901
     },
     {
         "model":"Baseline",
         "interval":33,
         "time":"16:30",
-        "mae":0.2034956068,
-        "rmse":0.359641101,
-        "mean_actual":0.3260443509,
-        "mean_predicted":0.3247340918,
-        "bias":-0.0013102987
+        "mae":0.2033107132,
+        "rmse":0.354638629,
+        "mean_actual":0.330005765,
+        "mean_predicted":0.3281423748,
+        "bias":-0.001863356
     },
     {
         "model":"Baseline",
         "interval":34,
         "time":"17:00",
-        "mae":0.2129087895,
-        "rmse":0.3743273146,
-        "mean_actual":0.3524726629,
-        "mean_predicted":0.3516933024,
-        "bias":-0.0007793721
+        "mae":0.2071418315,
+        "rmse":0.3588072812,
+        "mean_actual":0.3534503877,
+        "mean_predicted":0.3520043194,
+        "bias":-0.0014460676
     },
     {
         "model":"Baseline",
         "interval":35,
         "time":"17:30",
-        "mae":0.2117464095,
-        "rmse":0.3750562626,
-        "mean_actual":0.3619420826,
-        "mean_predicted":0.3610296845,
-        "bias":-0.0009124278
+        "mae":0.2070708573,
+        "rmse":0.3654255902,
+        "mean_actual":0.3603321612,
+        "mean_predicted":0.3579967618,
+        "bias":-0.0023353891
     },
     {
         "model":"Baseline",
         "interval":36,
         "time":"18:00",
-        "mae":0.2078443915,
-        "rmse":0.3718561673,
-        "mean_actual":0.3701739311,
-        "mean_predicted":0.3688309789,
-        "bias":-0.001343
+        "mae":0.2017388195,
+        "rmse":0.35099763,
+        "mean_actual":0.3683713377,
+        "mean_predicted":0.3656868935,
+        "bias":-0.00268441
     },
     {
         "model":"Baseline",
         "interval":37,
         "time":"18:30",
-        "mae":0.2084919214,
-        "rmse":0.3718547447,
-        "mean_actual":0.377787292,
-        "mean_predicted":0.3766087294,
-        "bias":-0.0011785401
+        "mae":0.2037481219,
+        "rmse":0.3579223339,
+        "mean_actual":0.3808615804,
+        "mean_predicted":0.3779958785,
+        "bias":-0.0028657361
     },
     {
         "model":"Baseline",
         "interval":38,
         "time":"19:00",
-        "mae":0.2024529725,
-        "rmse":0.3601309455,
-        "mean_actual":0.3721209764,
-        "mean_predicted":0.3714336753,
-        "bias":-0.0006873353
+        "mae":0.1996280402,
+        "rmse":0.3500298577,
+        "mean_actual":0.3715215921,
+        "mean_predicted":0.3697137535,
+        "bias":-0.0018078549
     },
     {
         "model":"Baseline",
         "interval":39,
         "time":"19:30",
-        "mae":0.1917817295,
-        "rmse":0.3466203451,
-        "mean_actual":0.3636338413,
-        "mean_predicted":0.3627896011,
-        "bias":-0.0008442784
+        "mae":0.1893978119,
+        "rmse":0.3385857504,
+        "mean_actual":0.3612329364,
+        "mean_predicted":0.3595270216,
+        "bias":-0.0017059396
     },
     {
         "model":"Baseline",
         "interval":40,
         "time":"20:00",
-        "mae":0.1820267439,
-        "rmse":0.3321657357,
-        "mean_actual":0.3525055349,
-        "mean_predicted":0.3522011936,
-        "bias":-0.0003043084
+        "mae":0.18076621,
+        "rmse":0.3261202583,
+        "mean_actual":0.3520850539,
+        "mean_predicted":0.3511065841,
+        "bias":-0.0009784701
     },
     {
         "model":"Baseline",
         "interval":41,
         "time":"20:30",
-        "mae":0.1649308056,
-        "rmse":0.3034911633,
-        "mean_actual":0.3356383741,
-        "mean_predicted":0.3354012668,
-        "bias":-0.0002371123
+        "mae":0.1658910513,
+        "rmse":0.3023182747,
+        "mean_actual":0.3367646635,
+        "mean_predicted":0.3358745873,
+        "bias":-0.0008900791
     },
     {
         "model":"Baseline",
         "interval":42,
         "time":"21:00",
-        "mae":0.1555596888,
-        "rmse":0.289722964,
-        "mean_actual":0.3235578537,
-        "mean_predicted":0.3233212531,
-        "bias":-0.0002366163
+        "mae":0.1555051506,
+        "rmse":0.2850940846,
+        "mean_actual":0.3227242231,
+        "mean_predicted":0.3213967383,
+        "bias":-0.0013274914
     },
     {
         "model":"Baseline",
         "interval":43,
         "time":"21:30",
-        "mae":0.1452036053,
-        "rmse":0.2735776814,
-        "mean_actual":0.309188664,
-        "mean_predicted":0.3088387847,
-        "bias":-0.0003498686
+        "mae":0.1477984488,
+        "rmse":0.2752977039,
+        "mean_actual":0.3068681061,
+        "mean_predicted":0.3056926429,
+        "bias":-0.0011754844
     },
     {
         "model":"Baseline",
         "interval":44,
         "time":"22:00",
-        "mae":0.1358082891,
-        "rmse":0.2560648348,
-        "mean_actual":0.2917833924,
-        "mean_predicted":0.2914924622,
-        "bias":-0.0002909148
+        "mae":0.138925463,
+        "rmse":0.2629415783,
+        "mean_actual":0.2879894078,
+        "mean_predicted":0.2873084545,
+        "bias":-0.0006809477
     },
     {
         "model":"Baseline",
         "interval":45,
         "time":"22:30",
-        "mae":0.1282439828,
-        "rmse":0.2423739331,
-        "mean_actual":0.2647950649,
-        "mean_predicted":0.2641545236,
-        "bias":-0.0006405157
+        "mae":0.128305316,
+        "rmse":0.2399123212,
+        "mean_actual":0.259945482,
+        "mean_predicted":0.2586824596,
+        "bias":-0.0012630098
     },
     {
         "model":"Baseline",
         "interval":46,
         "time":"23:00",
-        "mae":0.1182529479,
-        "rmse":0.2285244361,
-        "mean_actual":0.2331356406,
-        "mean_predicted":0.2323583364,
-        "bias":-0.0007773113
+        "mae":0.1175917983,
+        "rmse":0.230444333,
+        "mean_actual":0.2226761878,
+        "mean_predicted":0.2209309638,
+        "bias":-0.0017452127
     },
     {
         "model":"Baseline",
         "interval":47,
         "time":"23:30",
-        "mae":0.1105400845,
-        "rmse":0.2331499669,
-        "mean_actual":0.2274653316,
-        "mean_predicted":0.2265851945,
-        "bias":-0.0008801466
+        "mae":0.1057255194,
+        "rmse":0.2196906421,
+        "mean_actual":0.1874479055,
+        "mean_predicted":0.185379222,
+        "bias":-0.002068701
     },
     {
         "model":"Random Forest",
         "interval":0,
         "time":"00:00",
-        "mae":0.0694209677,
-        "rmse":0.148495703,
-        "mean_actual":0.1942255944,
-        "mean_predicted":0.187576538,
-        "bias":-0.0066490507
+        "mae":0.0642648392,
+        "rmse":0.1364553852,
+        "mean_actual":0.1548000723,
+        "mean_predicted":0.1475024675,
+        "bias":-0.0072975976
     },
     {
         "model":"Random Forest",
         "interval":1,
         "time":"00:30",
-        "mae":0.0675740581,
-        "rmse":0.147500308,
-        "mean_actual":0.1645751297,
-        "mean_predicted":0.1630194787,
-        "bias":-0.0015556349
+        "mae":0.0575989095,
+        "rmse":0.1197726572,
+        "mean_actual":0.1319554299,
+        "mean_predicted":0.1315244439,
+        "bias":-0.0004309821
     },
     {
         "model":"Random Forest",
         "interval":2,
         "time":"01:00",
-        "mae":0.0622432504,
-        "rmse":0.1453239835,
-        "mean_actual":0.1439034939,
-        "mean_predicted":0.1458127171,
-        "bias":0.0019092179
+        "mae":0.052048454,
+        "rmse":0.1145359283,
+        "mean_actual":0.1189076081,
+        "mean_predicted":0.1192998711,
+        "bias":0.0003922652
     },
     {
         "model":"Random Forest",
         "interval":3,
         "time":"01:30",
-        "mae":0.0550831304,
-        "rmse":0.1260548415,
-        "mean_actual":0.1288190484,
-        "mean_predicted":0.1327122441,
-        "bias":0.003893188
+        "mae":0.0458141003,
+        "rmse":0.0982810419,
+        "mean_actual":0.1091349125,
+        "mean_predicted":0.1120447195,
+        "bias":0.0029098065
     },
     {
         "model":"Random Forest",
         "interval":4,
         "time":"02:00",
-        "mae":0.0494550102,
-        "rmse":0.1101374758,
-        "mean_actual":0.1211541519,
-        "mean_predicted":0.1247778225,
-        "bias":0.0036236651
+        "mae":0.0408499276,
+        "rmse":0.0849199535,
+        "mean_actual":0.1022340208,
+        "mean_predicted":0.1066711396,
+        "bias":0.0044371245
     },
     {
         "model":"Random Forest",
         "interval":5,
         "time":"02:30",
-        "mae":0.0461081359,
-        "rmse":0.1060994837,
-        "mean_actual":0.1162716895,
-        "mean_predicted":0.1186988894,
-        "bias":0.0024272061
+        "mae":0.036913496,
+        "rmse":0.0767856954,
+        "mean_actual":0.0977777764,
+        "mean_predicted":0.102963713,
+        "bias":0.0051859351
     },
     {
         "model":"Random Forest",
         "interval":6,
         "time":"03:00",
-        "mae":0.046102747,
-        "rmse":0.1128691572,
-        "mean_actual":0.1158369258,
-        "mean_predicted":0.1175734222,
-        "bias":0.0017365083
+        "mae":0.0359719774,
+        "rmse":0.074276505,
+        "mean_actual":0.0974375159,
+        "mean_predicted":0.1026836806,
+        "bias":0.0052461601
     },
     {
         "model":"Random Forest",
         "interval":7,
         "time":"03:30",
-        "mae":0.0441136358,
-        "rmse":0.1021641448,
-        "mean_actual":0.1114395335,
-        "mean_predicted":0.1158943261,
-        "bias":0.0044547869
+        "mae":0.035919989,
+        "rmse":0.0746572336,
+        "mean_actual":0.0962706953,
+        "mean_predicted":0.1012814274,
+        "bias":0.0050107359
     },
     {
         "model":"Random Forest",
         "interval":8,
         "time":"04:00",
-        "mae":0.046776675,
-        "rmse":0.1138174888,
-        "mean_actual":0.1120330468,
-        "mean_predicted":0.1187242959,
-        "bias":0.0066912512
+        "mae":0.037453925,
+        "rmse":0.0754008743,
+        "mean_actual":0.0962099954,
+        "mean_predicted":0.1063837993,
+        "bias":0.0101738024
     },
     {
         "model":"Random Forest",
         "interval":9,
         "time":"04:30",
-        "mae":0.0490628305,
-        "rmse":0.107824879,
-        "mean_actual":0.1121481284,
-        "mean_predicted":0.1219285506,
-        "bias":0.0097804221
+        "mae":0.0427385687,
+        "rmse":0.0912294795,
+        "mean_actual":0.1010940149,
+        "mean_predicted":0.1121051758,
+        "bias":0.0110111585
     },
     {
         "model":"Random Forest",
         "interval":10,
         "time":"05:00",
-        "mae":0.0555271403,
-        "rmse":0.1101824261,
-        "mean_actual":0.1165613085,
-        "mean_predicted":0.133537899,
-        "bias":0.0169765985
+        "mae":0.0505652996,
+        "rmse":0.0997347938,
+        "mean_actual":0.1043303087,
+        "mean_predicted":0.124716837,
+        "bias":0.0203865329
     },
     {
         "model":"Random Forest",
         "interval":11,
         "time":"05:30",
-        "mae":0.0684011681,
-        "rmse":0.1358447318,
-        "mean_actual":0.1300097257,
-        "mean_predicted":0.1494203476,
-        "bias":0.0194106172
+        "mae":0.0655477561,
+        "rmse":0.1292687329,
+        "mean_actual":0.1227495372,
+        "mean_predicted":0.1422089687,
+        "bias":0.0194594283
     },
     {
         "model":"Random Forest",
         "interval":12,
         "time":"06:00",
-        "mae":0.0834214283,
-        "rmse":0.155521116,
-        "mean_actual":0.1535260379,
-        "mean_predicted":0.1733314064,
-        "bias":0.0198053636
+        "mae":0.0867325317,
+        "rmse":0.1677233811,
+        "mean_actual":0.1570072472,
+        "mean_predicted":0.174035552,
+        "bias":0.017028303
     },
     {
         "model":"Random Forest",
         "interval":13,
         "time":"06:30",
-        "mae":0.0966426532,
-        "rmse":0.1669462065,
-        "mean_actual":0.1771700531,
-        "mean_predicted":0.1915220469,
-        "bias":0.0143519776
+        "mae":0.0962769224,
+        "rmse":0.16770946,
+        "mean_actual":0.1820787787,
+        "mean_predicted":0.1942644565,
+        "bias":0.0121856939
     },
     {
         "model":"Random Forest",
         "interval":14,
         "time":"07:00",
-        "mae":0.1130353422,
-        "rmse":0.1974633248,
-        "mean_actual":0.2043695301,
-        "mean_predicted":0.2129703555,
-        "bias":0.0086008359
+        "mae":0.1122350828,
+        "rmse":0.1872316158,
+        "mean_actual":0.2030296475,
+        "mean_predicted":0.2163852818,
+        "bias":0.0133556377
     },
     {
         "model":"Random Forest",
         "interval":15,
         "time":"07:30",
-        "mae":0.1213972426,
-        "rmse":0.2194594308,
-        "mean_actual":0.2261441797,
-        "mean_predicted":0.224755926,
-        "bias":-0.0013882722
+        "mae":0.1161207626,
+        "rmse":0.2087804481,
+        "mean_actual":0.2150533348,
+        "mean_predicted":0.2174192171,
+        "bias":0.0023658793
     },
     {
         "model":"Random Forest",
         "interval":16,
         "time":"08:00",
-        "mae":0.1289842307,
-        "rmse":0.2313558796,
-        "mean_actual":0.238514185,
-        "mean_predicted":0.2335709237,
-        "bias":-0.0049432519
+        "mae":0.1269213814,
+        "rmse":0.2293511448,
+        "mean_actual":0.2267248631,
+        "mean_predicted":0.2256961845,
+        "bias":-0.0010286885
     },
     {
         "model":"Random Forest",
         "interval":17,
         "time":"08:30",
-        "mae":0.131450166,
-        "rmse":0.2281754845,
-        "mean_actual":0.2353757322,
-        "mean_predicted":0.2334239639,
-        "bias":-0.0019517755
+        "mae":0.125961721,
+        "rmse":0.2235155519,
+        "mean_actual":0.2206790149,
+        "mean_predicted":0.2225352712,
+        "bias":0.0018562708
     },
     {
         "model":"Random Forest",
         "interval":18,
         "time":"09:00",
-        "mae":0.1355587208,
-        "rmse":0.233477048,
-        "mean_actual":0.2348132879,
-        "mean_predicted":0.2355398183,
-        "bias":0.000726524
+        "mae":0.1299878929,
+        "rmse":0.2258006349,
+        "mean_actual":0.2210561484,
+        "mean_predicted":0.2263768,
+        "bias":0.0053206492
     },
     {
         "model":"Random Forest",
         "interval":19,
         "time":"09:30",
-        "mae":0.1415768139,
-        "rmse":0.2453479177,
-        "mean_actual":0.2378816009,
-        "mean_predicted":0.2368604121,
-        "bias":-0.0010211846
+        "mae":0.1373044963,
+        "rmse":0.242287011,
+        "mean_actual":0.2277117819,
+        "mean_predicted":0.2282773906,
+        "bias":0.0005656085
     },
     {
         "model":"Random Forest",
         "interval":20,
         "time":"10:00",
-        "mae":0.14358617,
-        "rmse":0.2480171916,
-        "mean_actual":0.2379199117,
-        "mean_predicted":0.2389222314,
-        "bias":0.0010023245
+        "mae":0.1395811611,
+        "rmse":0.2454628251,
+        "mean_actual":0.22979182,
+        "mean_predicted":0.2302936952,
+        "bias":0.0005018528
     },
     {
         "model":"Random Forest",
         "interval":21,
         "time":"10:30",
-        "mae":0.1454158574,
-        "rmse":0.2519278966,
-        "mean_actual":0.2379882783,
-        "mean_predicted":0.2415924833,
-        "bias":0.0036041977
+        "mae":0.1398948866,
+        "rmse":0.2484551341,
+        "mean_actual":0.2288166285,
+        "mean_predicted":0.2318349167,
+        "bias":0.0030182986
     },
     {
         "model":"Random Forest",
         "interval":22,
         "time":"11:00",
-        "mae":0.1480866583,
-        "rmse":0.2561510845,
-        "mean_actual":0.2395948619,
-        "mean_predicted":0.2431181514,
-        "bias":0.0035232721
+        "mae":0.138189316,
+        "rmse":0.2356180065,
+        "mean_actual":0.2240642458,
+        "mean_predicted":0.2319596216,
+        "bias":0.0078953567
     },
     {
         "model":"Random Forest",
         "interval":23,
         "time":"11:30",
-        "mae":0.1492711562,
-        "rmse":0.255154721,
-        "mean_actual":0.2388361841,
-        "mean_predicted":0.2435959291,
-        "bias":0.0047597403
+        "mae":0.1411905066,
+        "rmse":0.2393839985,
+        "mean_actual":0.2242553234,
+        "mean_predicted":0.2345624344,
+        "bias":0.0103071062
     },
     {
         "model":"Random Forest",
         "interval":24,
         "time":"12:00",
-        "mae":0.1502532711,
-        "rmse":0.258203854,
-        "mean_actual":0.2427704185,
-        "mean_predicted":0.2441735928,
-        "bias":0.0014031879
+        "mae":0.141142384,
+        "rmse":0.2385985265,
+        "mean_actual":0.2276521623,
+        "mean_predicted":0.2343468582,
+        "bias":0.006694689
     },
     {
         "model":"Random Forest",
         "interval":25,
         "time":"12:30",
-        "mae":0.1490558302,
-        "rmse":0.2571161799,
-        "mean_actual":0.2428763211,
-        "mean_predicted":0.2427100155,
-        "bias":-0.0001662772
+        "mae":0.1448445653,
+        "rmse":0.2523565062,
+        "mean_actual":0.2345315218,
+        "mean_predicted":0.2338640981,
+        "bias":-0.0006674393
     },
     {
         "model":"Random Forest",
         "interval":26,
         "time":"13:00",
-        "mae":0.1479020528,
-        "rmse":0.2551638335,
-        "mean_actual":0.2421141267,
-        "mean_predicted":0.2398815794,
-        "bias":-0.0022325505
+        "mae":0.148012125,
+        "rmse":0.258885008,
+        "mean_actual":0.2398743778,
+        "mean_predicted":0.2333604209,
+        "bias":-0.0065139705
     },
     {
         "model":"Random Forest",
         "interval":27,
         "time":"13:30",
-        "mae":0.1454721412,
-        "rmse":0.2529642493,
-        "mean_actual":0.2412838638,
-        "mean_predicted":0.2375370079,
-        "bias":-0.0037468476
+        "mae":0.1411164457,
+        "rmse":0.2495388373,
+        "mean_actual":0.2333606929,
+        "mean_predicted":0.2316325783,
+        "bias":-0.0017281271
     },
     {
         "model":"Random Forest",
         "interval":28,
         "time":"14:00",
-        "mae":0.1424411995,
-        "rmse":0.2475023559,
-        "mean_actual":0.2359308898,
-        "mean_predicted":0.2366679331,
-        "bias":0.0007370366
+        "mae":0.1398505912,
+        "rmse":0.240497801,
+        "mean_actual":0.2286916524,
+        "mean_predicted":0.2323371973,
+        "bias":0.0036455388
     },
     {
         "model":"Random Forest",
         "interval":29,
         "time":"14:30",
-        "mae":0.1434160245,
-        "rmse":0.250385625,
-        "mean_actual":0.2387872487,
-        "mean_predicted":0.2386821335,
-        "bias":-0.000105099
+        "mae":0.1403966048,
+        "rmse":0.2448551282,
+        "mean_actual":0.2338943034,
+        "mean_predicted":0.2344504177,
+        "bias":0.0005561193
     },
     {
         "model":"Random Forest",
         "interval":30,
         "time":"15:00",
-        "mae":0.1460572745,
-        "rmse":0.2527580723,
-        "mean_actual":0.2472284883,
-        "mean_predicted":0.2450943418,
-        "bias":-0.002134147
+        "mae":0.1419244608,
+        "rmse":0.2412097834,
+        "mean_actual":0.2407028228,
+        "mean_predicted":0.2398437944,
+        "bias":-0.0008590079
     },
     {
         "model":"Random Forest",
         "interval":31,
         "time":"15:30",
-        "mae":0.1507771054,
-        "rmse":0.2641289443,
-        "mean_actual":0.2670496702,
-        "mean_predicted":0.2542399222,
-        "bias":-0.0128097593
+        "mae":0.1493670717,
+        "rmse":0.2585458008,
+        "mean_actual":0.2636362612,
+        "mean_predicted":0.2506833437,
+        "bias":-0.0129529217
     },
     {
         "model":"Random Forest",
         "interval":32,
         "time":"16:00",
-        "mae":0.1573905537,
-        "rmse":0.2706072765,
-        "mean_actual":0.297247529,
-        "mean_predicted":0.274191352,
-        "bias":-0.0230561774
+        "mae":0.1555673222,
+        "rmse":0.2701172664,
+        "mean_actual":0.297449857,
+        "mean_predicted":0.2713133549,
+        "bias":-0.0261364992
     },
     {
         "model":"Random Forest",
         "interval":33,
         "time":"16:30",
-        "mae":0.1657964101,
-        "rmse":0.2860869929,
-        "mean_actual":0.3260443509,
-        "mean_predicted":0.2934132704,
-        "bias":-0.0326311071
+        "mae":0.1649966137,
+        "rmse":0.2853161544,
+        "mean_actual":0.330005765,
+        "mean_predicted":0.2929012572,
+        "bias":-0.0371044769
     },
     {
         "model":"Random Forest",
         "interval":34,
         "time":"17:00",
-        "mae":0.1734552313,
-        "rmse":0.2982922923,
-        "mean_actual":0.3524726629,
-        "mean_predicted":0.3125751966,
-        "bias":-0.0398974633
+        "mae":0.1712279266,
+        "rmse":0.2923693639,
+        "mean_actual":0.3534503877,
+        "mean_predicted":0.310754413,
+        "bias":-0.0426959818
     },
     {
         "model":"Random Forest",
         "interval":35,
         "time":"17:30",
-        "mae":0.1731600247,
-        "rmse":0.2973551734,
-        "mean_actual":0.3619420826,
-        "mean_predicted":0.3298416261,
-        "bias":-0.0321004887
+        "mae":0.1723726215,
+        "rmse":0.2973220852,
+        "mean_actual":0.3603321612,
+        "mean_predicted":0.3280931821,
+        "bias":-0.0322389611
     },
     {
         "model":"Random Forest",
         "interval":36,
         "time":"18:00",
-        "mae":0.1710052815,
-        "rmse":0.2966373245,
-        "mean_actual":0.3701739311,
-        "mean_predicted":0.3424204001,
-        "bias":-0.0277535611
+        "mae":0.1676116172,
+        "rmse":0.2871718095,
+        "mean_actual":0.3683713377,
+        "mean_predicted":0.3385276686,
+        "bias":-0.0298436395
     },
     {
         "model":"Random Forest",
         "interval":37,
         "time":"18:30",
-        "mae":0.1733998422,
-        "rmse":0.3006600203,
-        "mean_actual":0.377787292,
-        "mean_predicted":0.3522061961,
-        "bias":-0.0255810745
+        "mae":0.1731498163,
+        "rmse":0.3008189865,
+        "mean_actual":0.3808615804,
+        "mean_predicted":0.3495965557,
+        "bias":-0.0312650694
     },
     {
         "model":"Random Forest",
         "interval":38,
         "time":"19:00",
-        "mae":0.1683078941,
-        "rmse":0.2864237424,
-        "mean_actual":0.3721209764,
-        "mean_predicted":0.3571691485,
-        "bias":-0.0149518498
+        "mae":0.1646778964,
+        "rmse":0.2778230471,
+        "mean_actual":0.3715215921,
+        "mean_predicted":0.3545599784,
+        "bias":-0.0169616055
     },
     {
         "model":"Random Forest",
         "interval":39,
         "time":"19:30",
-        "mae":0.1615655242,
-        "rmse":0.2774963767,
-        "mean_actual":0.3636338413,
-        "mean_predicted":0.353364315,
-        "bias":-0.0102695232
+        "mae":0.158772818,
+        "rmse":0.2685916882,
+        "mean_actual":0.3612329364,
+        "mean_predicted":0.3509051698,
+        "bias":-0.010327763
     },
     {
         "model":"Random Forest",
         "interval":40,
         "time":"20:00",
-        "mae":0.1540232315,
-        "rmse":0.2656583848,
-        "mean_actual":0.3525055349,
-        "mean_predicted":0.3477392366,
-        "bias":-0.0047662774
+        "mae":0.1532919776,
+        "rmse":0.261511788,
+        "mean_actual":0.3520850539,
+        "mean_predicted":0.343456485,
+        "bias":-0.0086285526
     },
     {
         "model":"Random Forest",
         "interval":41,
         "time":"20:30",
-        "mae":0.1415363999,
-        "rmse":0.2438880576,
-        "mean_actual":0.3356383741,
-        "mean_predicted":0.3373257921,
-        "bias":0.0016874131
+        "mae":0.1411483363,
+        "rmse":0.2426312692,
+        "mean_actual":0.3367646635,
+        "mean_predicted":0.3316195882,
+        "bias":-0.0051450988
     },
     {
         "model":"Random Forest",
         "interval":42,
         "time":"21:00",
-        "mae":0.1329320666,
-        "rmse":0.23136547,
-        "mean_actual":0.3235578537,
-        "mean_predicted":0.3249677842,
-        "bias":0.0014099179
+        "mae":0.1335143946,
+        "rmse":0.2287864266,
+        "mean_actual":0.3227242231,
+        "mean_predicted":0.3196175078,
+        "bias":-0.003106716
     },
     {
         "model":"Random Forest",
         "interval":43,
         "time":"21:30",
-        "mae":0.1243831179,
-        "rmse":0.223132732,
-        "mean_actual":0.309188664,
-        "mean_predicted":0.3032459607,
-        "bias":-0.0059426912
+        "mae":0.124706801,
+        "rmse":0.2217530558,
+        "mean_actual":0.3068681061,
+        "mean_predicted":0.2944069043,
+        "bias":-0.0124612121
     },
     {
         "model":"Random Forest",
         "interval":44,
         "time":"22:00",
-        "mae":0.1175128592,
-        "rmse":0.2123848594,
-        "mean_actual":0.2917833924,
-        "mean_predicted":0.2774827676,
-        "bias":-0.014300611
+        "mae":0.1167471363,
+        "rmse":0.2113191038,
+        "mean_actual":0.2879894078,
+        "mean_predicted":0.2651922905,
+        "bias":-0.0227971069
     },
     {
         "model":"Random Forest",
         "interval":45,
         "time":"22:30",
-        "mae":0.1109368625,
-        "rmse":0.2028685189,
-        "mean_actual":0.2647950649,
-        "mean_predicted":0.2460818908,
-        "bias":-0.0187131639
+        "mae":0.1103004796,
+        "rmse":0.1998594139,
+        "mean_actual":0.259945482,
+        "mean_predicted":0.2305760946,
+        "bias":-0.0293693775
     },
     {
         "model":"Random Forest",
         "interval":46,
         "time":"23:00",
-        "mae":0.1037079302,
-        "rmse":0.1912731775,
-        "mean_actual":0.2331356406,
-        "mean_predicted":0.2144274041,
-        "bias":-0.0187082467
+        "mae":0.1019284239,
+        "rmse":0.1910892273,
+        "mean_actual":0.2226761878,
+        "mean_predicted":0.1968226662,
+        "bias":-0.025853521
     },
     {
         "model":"Random Forest",
         "interval":47,
         "time":"23:30",
-        "mae":0.1001104119,
-        "rmse":0.2013841255,
-        "mean_actual":0.2274653316,
-        "mean_predicted":0.2116924797,
-        "bias":-0.0157728541
+        "mae":0.0922333402,
+        "rmse":0.1796962661,
+        "mean_actual":0.1874479055,
+        "mean_predicted":0.1691886167,
+        "bias":-0.0182592898
     },
     {
         "model":"CNN",
         "interval":0,
         "time":"00:00",
-        "mae":0.0597374849,
-        "rmse":0.1347041543,
-        "mean_actual":0.1942255944,
-        "mean_predicted":0.1791874617,
-        "bias":-0.0150381271
+        "mae":0.0531955473,
+        "rmse":0.1275478007,
+        "mean_actual":0.1548000723,
+        "mean_predicted":0.133072719,
+        "bias":-0.0217273533
     },
     {
         "model":"CNN",
         "interval":1,
         "time":"00:30",
-        "mae":0.0598986968,
-        "rmse":0.1411474972,
-        "mean_actual":0.1645751297,
-        "mean_predicted":0.150250569,
-        "bias":-0.014324544
+        "mae":0.049177397,
+        "rmse":0.1169081737,
+        "mean_actual":0.1319554299,
+        "mean_predicted":0.1156845391,
+        "bias":-0.0162708797
     },
     {
         "model":"CNN",
         "interval":2,
         "time":"01:00",
-        "mae":0.0545191355,
-        "rmse":0.1365587388,
-        "mean_actual":0.1439034939,
-        "mean_predicted":0.1319392771,
-        "bias":-0.0119642178
+        "mae":0.0442889482,
+        "rmse":0.1148433071,
+        "mean_actual":0.1189076081,
+        "mean_predicted":0.0996905342,
+        "bias":-0.0192170758
     },
     {
         "model":"CNN",
         "interval":3,
         "time":"01:30",
-        "mae":0.0479138717,
-        "rmse":0.1220013958,
-        "mean_actual":0.1288190484,
-        "mean_predicted":0.1179675162,
-        "bias":-0.010851535
+        "mae":0.0382534266,
+        "rmse":0.0981195522,
+        "mean_actual":0.1091349125,
+        "mean_predicted":0.0936240107,
+        "bias":-0.0155108962
     },
     {
         "model":"CNN",
         "interval":4,
         "time":"02:00",
-        "mae":0.0439681783,
-        "rmse":0.1174617063,
-        "mean_actual":0.1211541519,
-        "mean_predicted":0.1047766358,
-        "bias":-0.0163775217
+        "mae":0.0340658203,
+        "rmse":0.0841960291,
+        "mean_actual":0.1022340208,
+        "mean_predicted":0.0907695591,
+        "bias":-0.0114644524
     },
     {
         "model":"CNN",
         "interval":5,
         "time":"02:30",
-        "mae":0.040927235,
-        "rmse":0.1154117432,
-        "mean_actual":0.1162716895,
-        "mean_predicted":0.1009668186,
-        "bias":-0.01530487
+        "mae":0.0306616966,
+        "rmse":0.0750359295,
+        "mean_actual":0.0977777764,
+        "mean_predicted":0.08750467,
+        "bias":-0.0102731092
     },
     {
         "model":"CNN",
         "interval":6,
         "time":"03:00",
-        "mae":0.0409792848,
-        "rmse":0.1232541662,
-        "mean_actual":0.1158369258,
-        "mean_predicted":0.1004453227,
-        "bias":-0.015391591
+        "mae":0.0299232863,
+        "rmse":0.0732190859,
+        "mean_actual":0.0974375159,
+        "mean_predicted":0.0877723321,
+        "bias":-0.009665194
     },
     {
         "model":"CNN",
         "interval":7,
         "time":"03:30",
-        "mae":0.0381421559,
-        "rmse":0.1081567596,
-        "mean_actual":0.1114395335,
-        "mean_predicted":0.0995549113,
-        "bias":-0.011884626
+        "mae":0.0294493083,
+        "rmse":0.0730877201,
+        "mean_actual":0.0962706953,
+        "mean_predicted":0.0863659307,
+        "bias":-0.009904772
     },
     {
         "model":"CNN",
         "interval":8,
         "time":"04:00",
-        "mae":0.0393361561,
-        "rmse":0.1137421866,
-        "mean_actual":0.1120330468,
-        "mean_predicted":0.0977997109,
-        "bias":-0.0142333275
+        "mae":0.0292982552,
+        "rmse":0.0690135175,
+        "mean_actual":0.0962099954,
+        "mean_predicted":0.08902473,
+        "bias":-0.0071852691
     },
     {
         "model":"CNN",
         "interval":9,
         "time":"04:30",
-        "mae":0.0400602035,
-        "rmse":0.1067588502,
-        "mean_actual":0.1121481284,
-        "mean_predicted":0.0993445218,
-        "bias":-0.012803602
+        "mae":0.033614181,
+        "rmse":0.0986166506,
+        "mean_actual":0.1010940149,
+        "mean_predicted":0.0896713361,
+        "bias":-0.0114226816
     },
     {
         "model":"CNN",
         "interval":10,
         "time":"05:00",
-        "mae":0.0431630425,
-        "rmse":0.1077349652,
-        "mean_actual":0.1165613085,
-        "mean_predicted":0.1090490669,
-        "bias":-0.0075122369
+        "mae":0.0374713913,
+        "rmse":0.0986917716,
+        "mean_actual":0.1043303087,
+        "mean_predicted":0.0999101698,
+        "bias":-0.0044201352
     },
     {
         "model":"CNN",
         "interval":11,
         "time":"05:30",
-        "mae":0.0523731373,
-        "rmse":0.1377088459,
-        "mean_actual":0.1300097257,
-        "mean_predicted":0.1186508536,
-        "bias":-0.0113588739
+        "mae":0.0492981672,
+        "rmse":0.1304925431,
+        "mean_actual":0.1227495372,
+        "mean_predicted":0.114550367,
+        "bias":-0.0081991749
     },
     {
         "model":"CNN",
         "interval":12,
         "time":"06:00",
-        "mae":0.0646496862,
-        "rmse":0.1581791695,
-        "mean_actual":0.1535260379,
-        "mean_predicted":0.1300917268,
-        "bias":-0.0234343205
+        "mae":0.0662450641,
+        "rmse":0.1646615909,
+        "mean_actual":0.1570072472,
+        "mean_predicted":0.1380938143,
+        "bias":-0.018913433
     },
     {
         "model":"CNN",
         "interval":13,
         "time":"06:30",
-        "mae":0.0792490542,
-        "rmse":0.1736684183,
-        "mean_actual":0.1771700531,
-        "mean_predicted":0.1462828517,
-        "bias":-0.0308872126
+        "mae":0.0788222626,
+        "rmse":0.1728476077,
+        "mean_actual":0.1820787787,
+        "mean_predicted":0.1516838819,
+        "bias":-0.0303948876
     },
     {
         "model":"CNN",
         "interval":14,
         "time":"07:00",
-        "mae":0.0962426066,
-        "rmse":0.2000708961,
-        "mean_actual":0.2043695301,
-        "mean_predicted":0.1655158103,
-        "bias":-0.0388537124
+        "mae":0.0948307216,
+        "rmse":0.1913092134,
+        "mean_actual":0.2030296475,
+        "mean_predicted":0.1641058326,
+        "bias":-0.0389238186
     },
     {
         "model":"CNN",
         "interval":15,
         "time":"07:30",
-        "mae":0.1088544801,
-        "rmse":0.2233316484,
-        "mean_actual":0.2261441797,
-        "mean_predicted":0.180091843,
-        "bias":-0.0460523553
+        "mae":0.102539055,
+        "rmse":0.2144939175,
+        "mean_actual":0.2150533348,
+        "mean_predicted":0.1666268855,
+        "bias":-0.0484264456
     },
     {
         "model":"CNN",
         "interval":16,
         "time":"08:00",
-        "mae":0.1181851923,
-        "rmse":0.2431096548,
-        "mean_actual":0.238514185,
-        "mean_predicted":0.1773694754,
-        "bias":-0.0611447021
+        "mae":0.1139278114,
+        "rmse":0.2423205856,
+        "mean_actual":0.2267248631,
+        "mean_predicted":0.1684758961,
+        "bias":-0.0582489856
     },
     {
         "model":"CNN",
         "interval":17,
         "time":"08:30",
-        "mae":0.1188177168,
-        "rmse":0.2380153861,
-        "mean_actual":0.2353757322,
-        "mean_predicted":0.179197371,
-        "bias":-0.0561783612
+        "mae":0.1122212484,
+        "rmse":0.2340098397,
+        "mean_actual":0.2206790149,
+        "mean_predicted":0.168022871,
+        "bias":-0.0526561365
     },
     {
         "model":"CNN",
         "interval":18,
         "time":"09:00",
-        "mae":0.1213534847,
-        "rmse":0.241655604,
-        "mean_actual":0.2348132879,
-        "mean_predicted":0.1809717864,
-        "bias":-0.0538415089
+        "mae":0.1139276177,
+        "rmse":0.2348215221,
+        "mean_actual":0.2210561484,
+        "mean_predicted":0.164191395,
+        "bias":-0.0568647571
     },
     {
         "model":"CNN",
         "interval":19,
         "time":"09:30",
-        "mae":0.1275173724,
-        "rmse":0.2594828967,
-        "mean_actual":0.2378816009,
-        "mean_predicted":0.1739928424,
-        "bias":-0.0638887361
+        "mae":0.1218897998,
+        "rmse":0.2546930447,
+        "mean_actual":0.2277117819,
+        "mean_predicted":0.1643538177,
+        "bias":-0.0633579642
     },
     {
         "model":"CNN",
         "interval":20,
         "time":"10:00",
-        "mae":0.128322795,
-        "rmse":0.2590285579,
-        "mean_actual":0.2379199117,
-        "mean_predicted":0.1805055588,
-        "bias":-0.0574143343
+        "mae":0.1236255467,
+        "rmse":0.2592906482,
+        "mean_actual":0.22979182,
+        "mean_predicted":0.1639800966,
+        "bias":-0.0658117458
     },
     {
         "model":"CNN",
         "interval":21,
         "time":"10:30",
-        "mae":0.1287838519,
-        "rmse":0.2631396538,
-        "mean_actual":0.2379882783,
-        "mean_predicted":0.1769295186,
-        "bias":-0.0610587709
+        "mae":0.1225469708,
+        "rmse":0.2603668626,
+        "mean_actual":0.2288166285,
+        "mean_predicted":0.167763114,
+        "bias":-0.0610535145
     },
     {
         "model":"CNN",
         "interval":22,
         "time":"11:00",
-        "mae":0.1307394505,
-        "rmse":0.2677774314,
-        "mean_actual":0.2395948619,
-        "mean_predicted":0.1751146019,
-        "bias":-0.0644802749
+        "mae":0.1192777082,
+        "rmse":0.2435113732,
+        "mean_actual":0.2240642458,
+        "mean_predicted":0.1658544689,
+        "bias":-0.0582097881
     },
     {
         "model":"CNN",
         "interval":23,
         "time":"11:30",
-        "mae":0.1303032488,
-        "rmse":0.2660943541,
-        "mean_actual":0.2388361841,
-        "mean_predicted":0.172899127,
-        "bias":-0.0659370646
+        "mae":0.1204500496,
+        "rmse":0.2465752553,
+        "mean_actual":0.2242553234,
+        "mean_predicted":0.1674726307,
+        "bias":-0.0567826964
     },
     {
         "model":"CNN",
         "interval":24,
         "time":"12:00",
-        "mae":0.1332150549,
-        "rmse":0.2687281239,
-        "mean_actual":0.2427704185,
-        "mean_predicted":0.1790728718,
-        "bias":-0.0636975169
+        "mae":0.1219668239,
+        "rmse":0.247615597,
+        "mean_actual":0.2276521623,
+        "mean_predicted":0.167262733,
+        "bias":-0.0603894517
     },
     {
         "model":"CNN",
         "interval":25,
         "time":"12:30",
-        "mae":0.132952705,
-        "rmse":0.2685219207,
-        "mean_actual":0.2428763211,
-        "mean_predicted":0.178493917,
-        "bias":-0.0643823817
+        "mae":0.1280560195,
+        "rmse":0.2633734675,
+        "mean_actual":0.2345315218,
+        "mean_predicted":0.1715346277,
+        "bias":-0.0629968941
     },
     {
         "model":"CNN",
         "interval":26,
         "time":"13:00",
-        "mae":0.1330667138,
-        "rmse":0.2673868623,
-        "mean_actual":0.2421141267,
-        "mean_predicted":0.1746012717,
-        "bias":-0.0675128624
+        "mae":0.1333779395,
+        "rmse":0.2728398058,
+        "mean_actual":0.2398743778,
+        "mean_predicted":0.1650690138,
+        "bias":-0.0748053789
     },
     {
         "model":"CNN",
         "interval":27,
         "time":"13:30",
-        "mae":0.1314522773,
-        "rmse":0.2677410771,
-        "mean_actual":0.2412838638,
-        "mean_predicted":0.1676248759,
-        "bias":-0.0736589804
+        "mae":0.125937596,
+        "rmse":0.2612596299,
+        "mean_actual":0.2333606929,
+        "mean_predicted":0.1693628877,
+        "bias":-0.0639978275
     },
     {
         "model":"CNN",
         "interval":28,
         "time":"14:00",
-        "mae":0.1271943003,
-        "rmse":0.2593243946,
-        "mean_actual":0.2359308898,
-        "mean_predicted":0.1714270264,
-        "bias":-0.0645038858
+        "mae":0.1226514205,
+        "rmse":0.2506358584,
+        "mean_actual":0.2286916524,
+        "mean_predicted":0.1689710319,
+        "bias":-0.0597206205
     },
     {
         "model":"CNN",
         "interval":29,
         "time":"14:30",
-        "mae":0.1283113062,
-        "rmse":0.2599620363,
-        "mean_actual":0.2387872487,
-        "mean_predicted":0.1798951179,
-        "bias":-0.0588921271
+        "mae":0.1244734228,
+        "rmse":0.255267164,
+        "mean_actual":0.2338943034,
+        "mean_predicted":0.1715271473,
+        "bias":-0.0623671524
     },
     {
         "model":"CNN",
         "interval":30,
         "time":"15:00",
-        "mae":0.1317788512,
-        "rmse":0.2646618097,
-        "mean_actual":0.2472284883,
-        "mean_predicted":0.1829861999,
-        "bias":-0.0642422959
+        "mae":0.1268896461,
+        "rmse":0.2518391758,
+        "mean_actual":0.2407028228,
+        "mean_predicted":0.1788999736,
+        "bias":-0.0618028417
     },
     {
         "model":"CNN",
         "interval":31,
         "time":"15:30",
-        "mae":0.140166536,
-        "rmse":0.277233357,
-        "mean_actual":0.2670496702,
-        "mean_predicted":0.1946954876,
-        "bias":-0.0723541901
+        "mae":0.1386989951,
+        "rmse":0.2722505147,
+        "mean_actual":0.2636362612,
+        "mean_predicted":0.1874485761,
+        "bias":-0.0761877
     },
     {
         "model":"CNN",
         "interval":32,
         "time":"16:00",
-        "mae":0.1519249678,
-        "rmse":0.2871055862,
-        "mean_actual":0.297247529,
-        "mean_predicted":0.2111126781,
-        "bias":-0.0861348435
+        "mae":0.1515927315,
+        "rmse":0.2908095456,
+        "mean_actual":0.297449857,
+        "mean_predicted":0.2026009262,
+        "bias":-0.0948489308
     },
     {
         "model":"CNN",
         "interval":33,
         "time":"16:30",
-        "mae":0.1624385267,
-        "rmse":0.3019622678,
-        "mean_actual":0.3260443509,
-        "mean_predicted":0.2316404283,
-        "bias":-0.0944039524
+        "mae":0.1634803116,
+        "rmse":0.3064576593,
+        "mean_actual":0.330005765,
+        "mean_predicted":0.2258117795,
+        "bias":-0.104193978
     },
     {
         "model":"CNN",
         "interval":34,
         "time":"17:00",
-        "mae":0.1720339507,
-        "rmse":0.3169361904,
-        "mean_actual":0.3524726629,
-        "mean_predicted":0.2512308061,
-        "bias":-0.1012418419
+        "mae":0.1707475185,
+        "rmse":0.3116781634,
+        "mean_actual":0.3534503877,
+        "mean_predicted":0.2463768721,
+        "bias":-0.1070735082
     },
     {
         "model":"CNN",
         "interval":35,
         "time":"17:30",
-        "mae":0.1689845473,
-        "rmse":0.3121112313,
-        "mean_actual":0.3619420826,
-        "mean_predicted":0.2748012245,
-        "bias":-0.0871408954
+        "mae":0.1674790978,
+        "rmse":0.3104595685,
+        "mean_actual":0.3603321612,
+        "mean_predicted":0.2633656859,
+        "bias":-0.0969664603
     },
     {
         "model":"CNN",
         "interval":36,
         "time":"18:00",
-        "mae":0.1665366739,
-        "rmse":0.3097110753,
-        "mean_actual":0.3701739311,
-        "mean_predicted":0.28998667,
-        "bias":-0.0801872686
+        "mae":0.1644051522,
+        "rmse":0.3024065519,
+        "mean_actual":0.3683713377,
+        "mean_predicted":0.2785818577,
+        "bias":-0.0897894576
     },
     {
         "model":"CNN",
         "interval":37,
         "time":"18:30",
-        "mae":0.1679681689,
-        "rmse":0.312608557,
-        "mean_actual":0.377787292,
-        "mean_predicted":0.3040618598,
-        "bias":-0.0737254173
+        "mae":0.1684310734,
+        "rmse":0.318028354,
+        "mean_actual":0.3808615804,
+        "mean_predicted":0.295603931,
+        "bias":-0.085257709
     },
     {
         "model":"CNN",
         "interval":38,
         "time":"19:00",
-        "mae":0.1610116661,
-        "rmse":0.294835021,
-        "mean_actual":0.3721209764,
-        "mean_predicted":0.3163885772,
-        "bias":-0.0557323992
+        "mae":0.1571210176,
+        "rmse":0.2890582729,
+        "mean_actual":0.3715215921,
+        "mean_predicted":0.3019240201,
+        "bias":-0.0695975795
     },
     {
         "model":"CNN",
         "interval":39,
         "time":"19:30",
-        "mae":0.1542531401,
-        "rmse":0.2848391272,
-        "mean_actual":0.3636338413,
-        "mean_predicted":0.3180830181,
-        "bias":-0.0455507971
+        "mae":0.1494862437,
+        "rmse":0.2772536602,
+        "mean_actual":0.3612329364,
+        "mean_predicted":0.300725162,
+        "bias":-0.0605077483
     },
     {
         "model":"CNN",
         "interval":40,
         "time":"20:00",
-        "mae":0.1459973454,
-        "rmse":0.2726705695,
-        "mean_actual":0.3525055349,
-        "mean_predicted":0.3106113076,
-        "bias":-0.04189419
+        "mae":0.1441979706,
+        "rmse":0.2689498214,
+        "mean_actual":0.3520850539,
+        "mean_predicted":0.2963536978,
+        "bias":-0.0557313375
     },
     {
         "model":"CNN",
         "interval":41,
         "time":"20:30",
-        "mae":0.1333597451,
-        "rmse":0.2490359135,
-        "mean_actual":0.3356383741,
-        "mean_predicted":0.3026035726,
-        "bias":-0.0330347903
+        "mae":0.1336482763,
+        "rmse":0.2485763875,
+        "mean_actual":0.3367646635,
+        "mean_predicted":0.2887773514,
+        "bias":-0.0479873307
     },
     {
         "model":"CNN",
         "interval":42,
         "time":"21:00",
-        "mae":0.1249846816,
-        "rmse":0.2346400272,
-        "mean_actual":0.3235578537,
-        "mean_predicted":0.2949670851,
-        "bias":-0.0285907742
+        "mae":0.1249079779,
+        "rmse":0.2332434918,
+        "mean_actual":0.3227242231,
+        "mean_predicted":0.2811208069,
+        "bias":-0.0416034125
     },
     {
         "model":"CNN",
         "interval":43,
         "time":"21:30",
-        "mae":0.1211882532,
-        "rmse":0.2284933552,
-        "mean_actual":0.309188664,
-        "mean_predicted":0.2882055044,
-        "bias":-0.0209831223
+        "mae":0.1180037484,
+        "rmse":0.2277677312,
+        "mean_actual":0.3068681061,
+        "mean_predicted":0.2584627867,
+        "bias":-0.0484053493
     },
     {
         "model":"CNN",
         "interval":44,
         "time":"22:00",
-        "mae":0.1148214191,
-        "rmse":0.2171934384,
-        "mean_actual":0.2917833924,
-        "mean_predicted":0.2595848143,
-        "bias":-0.0321985744
+        "mae":0.1136570647,
+        "rmse":0.2191794217,
+        "mean_actual":0.2879894078,
+        "mean_predicted":0.2316837162,
+        "bias":-0.0563056618
     },
     {
         "model":"CNN",
         "interval":45,
         "time":"22:30",
-        "mae":0.1079154834,
-        "rmse":0.2066484727,
-        "mean_actual":0.2647950649,
-        "mean_predicted":0.2258113772,
-        "bias":-0.0389836803
+        "mae":0.1084476709,
+        "rmse":0.207541063,
+        "mean_actual":0.259945482,
+        "mean_predicted":0.2002006918,
+        "bias":-0.0597447939
     },
     {
         "model":"CNN",
         "interval":46,
         "time":"23:00",
-        "mae":0.1005739868,
-        "rmse":0.1973083846,
-        "mean_actual":0.2331356406,
-        "mean_predicted":0.1908294111,
-        "bias":-0.0423062332
+        "mae":0.0992810279,
+        "rmse":0.199232129,
+        "mean_actual":0.2226761878,
+        "mean_predicted":0.1644150913,
+        "bias":-0.0582610853
     },
     {
         "model":"CNN",
         "interval":47,
         "time":"23:30",
-        "mae":0.0942544341,
-        "rmse":0.20086031,
-        "mean_actual":0.2274653316,
-        "mean_predicted":0.1929593831,
-        "bias":-0.0345059484
+        "mae":0.0860636309,
+        "rmse":0.1859061427,
+        "mean_actual":0.1874479055,
+        "mean_predicted":0.1380136609,
+        "bias":-0.0494342484
     }
 ]

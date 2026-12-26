@@ -9,8 +9,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 INPUT_FILE = BASE_DIR / "data/processed/household_summary.csv"
 OUTPUT_FILE = BASE_DIR / "data/processed/selected_households.csv"
 
-DEFAULT_STANDARD_HOUSEHOLDS = 250
-DEFAULT_TOU_HOUSEHOLDS = 250
+DEFAULT_STANDARD_HOUSEHOLDS = 88
+DEFAULT_TOU_HOUSEHOLDS = 87
 DEFAULT_RANDOM_SEED = 42
 
 

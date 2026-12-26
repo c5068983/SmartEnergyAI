@@ -37,9 +37,11 @@ print("Validation input shape:", X_val.shape)
 
 # Initialise Random Forest
 model = RandomForestRegressor(
-    n_estimators=100,
-    max_depth=15,
-    min_samples_leaf=5,
+    n_estimators=50,
+    max_depth=10,
+    min_samples_leaf=8,
+    max_leaf_nodes=512,
+    max_features=0.7,
     random_state=42,
     n_jobs=2,
     verbose=1,

@@ -12,33 +12,33 @@
         "random_state": 42,
         "verbose": 1
     },
-    "training_samples": 6120000,
-    "validation_samples": 1295280,
+    "training_samples": 2142000,
+    "validation_samples": 454464,
     "number_of_features": 10,
-    "training_time_seconds": 26.306324790999497,
-    "validation_prediction_time_seconds": 1.5408412090000638,
+    "training_time_seconds": 7.975147459000027,
+    "validation_prediction_time_seconds": 0.5104712919999201,
     "validation_metrics": {
-        "accuracy": 0.6836931011055525,
-        "macro_precision": 0.6814001846915495,
-        "macro_recall": 0.6820430099552363,
-        "macro_f1": 0.6813970257109089,
-        "weighted_f1": 0.6828532388818427
+        "accuracy": 0.684051982115195,
+        "macro_precision": 0.682497271664495,
+        "macro_recall": 0.6833769270291205,
+        "macro_f1": 0.6825202752572777,
+        "weighted_f1": 0.6832007145043594
     },
     "validation_confusion_matrix": [
         [
-            340081,
-            80190,
-            20607
+            117110,
+            28045,
+            6681
         ],
         [
-            92939,
-            238323,
-            89487
+            33332,
+            84995,
+            31144
         ],
         [
-            34086,
-            92397,
-            307170
+            11727,
+            32658,
+            108772
         ]
     ]
 }
