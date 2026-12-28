@@ -102,3 +102,32 @@ University Azure policies and access restrictions prevented
 live managed inference and public application hosting.
 
 See docs/deployment-limitations.md for details.
+
+## Application User Guide
+
+1. Open http://localhost:8080 after starting Docker.
+2. Register an account or log in.
+3. Configure household preferences, electricity tariffs and budget settings.
+4. Select a household and an available historical date.
+5. Generate electricity consumption forecasts using CNN and Random Forest.
+6. Review consumption classification using Gradient Boosting.
+7. Open Recommendations to view tariff-aware appliance scheduling and estimated electricity costs.
+8. Expand the forward chaining inference trace to inspect activated rules and inferred facts.
+9. Use History and Analytics to review previous results.
+
+### Recommended Demonstration Scenario
+
+Select a Time-of-Use household and 14 November 2013
+to demonstrate tariff-aware recommendations and
+explainable forward chaining.
+
+## Source Code and Development History
+
+- Repository: https://github.com/c5068983/SmartEnergyAI
+- Contributors: https://github.com/c5068983/SmartEnergyAI/graphs/contributors
+- Commit history: https://github.com/c5068983/SmartEnergyAI/commits/main/
+- Version tags: https://github.com/c5068983/SmartEnergyAI/tags
+
+The final implementation uses 175 selected households.
+Earlier versions represent intermediate development stages.
+
