@@ -244,7 +244,7 @@ export default function DashboardLayout() {
             mt: 0.5,
           }}
         >
-          500 selected households
+          175 selected households
         </Typography>
 
       </Box>
