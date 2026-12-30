@@ -1,14 +1,27 @@
 import { useEffect, useState } from 'react'
 import {
-  Alert, Box, Button, Chip, CircularProgress, Dialog,
-  DialogActions, DialogContent, DialogTitle, MenuItem,
-  Paper, Stack, Table, TableBody, TableCell, TableContainer,
-  TableHead, TableRow, TextField, Typography,
+  Alert,
+  Box,
+  Button,
+  Chip,
+  CircularProgress,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  MenuItem,
+  Paper,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  TextField,
+  Typography,
 } from '@mui/material'
-import {
-  CartesianGrid, Legend, Line, LineChart,
-  ResponsiveContainer, Tooltip, XAxis, YAxis,
-} from 'recharts'
+import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { historyApi } from '../../api/history'
 import type { HistoryKind, HistoryEntry, HistoryList, HistoryDetail } from '../../api/history'
 import { getErrorMessage } from '../../api/client'
@@ -20,10 +33,7 @@ const PAGE_SIZE = 20
 const panelStyle = { p: 3, borderRadius: 3 }
 const rowStyle = { justifyContent: 'space-between', alignItems: 'center' }
 
-const columns = [
-  'Activity', 'Household', 'Forecast date',
-  'Model', 'Saved at', 'Actions',
-]
+const columns = ['Activity', 'Household', 'Forecast date', 'Model', 'Saved at', 'Actions']
 
 const activityTypes = [
   { value: '', label: 'All activities' },
@@ -40,8 +50,7 @@ function Loading() {
 }
 
 function ForecastHistoryResult({ result }: { result: HouseholdForecast }) {
-  const models = (['baseline', 'random_forest', 'cnn'] as const)
-    .filter((model) => Boolean(result.forecasts[model]))
+  const models = (['baseline', 'random_forest', 'cnn'] as const).filter((model) => Boolean(result.forecasts[model]))
 
   const chartData = Array.from({ length: 48 }, (_, interval) => {
     const hours = String(Math.floor(interval / 2)).padStart(2, '0')
@@ -75,15 +84,19 @@ function ForecastHistoryResult({ result }: { result: HouseholdForecast }) {
             <CartesianGrid strokeDasharray="3 3" vertical={false} />
             <XAxis dataKey="time" minTickGap={30} />
             <YAxis />
-            <Tooltip formatter={(value) =>
-              typeof value === 'number' ? `${value.toFixed(3)} kWh` : String(value ?? '')
-            } />
+            <Tooltip
+              formatter={(value) => (typeof value === 'number' ? `${value.toFixed(3)} kWh` : String(value ?? ''))}
+            />
             <Legend />
             {models.map((model) => (
               <Line
-                key={model} dataKey={model} name={MODEL_LABELS[model]}
-                stroke={MODEL_COLOURS[model]} strokeWidth={2.5}
-                type="linear" dot={false}
+                key={model}
+                dataKey={model}
+                name={MODEL_LABELS[model]}
+                stroke={MODEL_COLOURS[model]}
+                strokeWidth={2.5}
+                type="linear"
+                dot={false}
               />
             ))}
           </LineChart>
@@ -110,7 +123,8 @@ export default function HistoryPage() {
   useEffect(() => {
     const controller = new AbortController()
 
-    historyApi.getHistory(kind, PAGE_SIZE, offset, controller.signal)
+    historyApi
+      .getHistory(kind, PAGE_SIZE, offset, controller.signal)
       .then((result) => {
         if (!controller.signal.aborted) setList(result)
       })
@@ -126,7 +140,8 @@ export default function HistoryPage() {
     if (selectedId === null) return
     const controller = new AbortController()
 
-    historyApi.getDetail(selectedId, controller.signal)
+    historyApi
+      .getDetail(selectedId, controller.signal)
       .then((result) => {
         if (!controller.signal.aborted) setDetail(result)
       })
@@ -210,21 +225,24 @@ export default function HistoryPage() {
       <Paper sx={panelStyle}>
         <Stack spacing={2}>
           <TextField
-            select label="Activity type" value={kind}
-            disabled={deleting} sx={{ maxWidth: 320 }}
+            select
+            label="Activity type"
+            value={kind}
+            disabled={deleting}
+            sx={{ maxWidth: 320 }}
             onChange={(event) => changeFilter(event.target.value as HistoryKind | '')}
           >
             {activityTypes.map(({ value, label }) => (
-              <MenuItem key={value} value={value}>{label}</MenuItem>
+              <MenuItem key={value} value={value}>
+                {label}
+              </MenuItem>
             ))}
           </TextField>
 
           {!list && !error && <Loading />}
 
           {list?.total === 0 && (
-            <Alert severity="info">
-              No saved results yet. Save a forecast or recommendation to view it here.
-            </Alert>
+            <Alert severity="info">No saved results yet. Save a forecast or recommendation to view it here.</Alert>
           )}
 
           {list && list.history.length > 0 && (
@@ -241,7 +259,11 @@ export default function HistoryPage() {
                   {list.history.map((entry) => (
                     <TableRow key={entry.id} hover>
                       <TableCell>
-                        <Chip size="small" label={entry.kind} color={entry.kind === 'forecast' ? 'primary' : 'default'} />
+                        <Chip
+                          size="small"
+                          label={entry.kind}
+                          color={entry.kind === 'forecast' ? 'primary' : 'default'}
+                        />
                       </TableCell>
                       <TableCell>{entry.household_id}</TableCell>
                       <TableCell>{entry.forecast_date}</TableCell>
@@ -273,7 +295,10 @@ export default function HistoryPage() {
                 <Button disabled={offset === 0 || deleting} onClick={() => changePage(Math.max(0, offset - PAGE_SIZE))}>
                   Previous
                 </Button>
-                <Button disabled={offset + PAGE_SIZE >= list.total || deleting} onClick={() => changePage(offset + PAGE_SIZE)}>
+                <Button
+                  disabled={offset + PAGE_SIZE >= list.total || deleting}
+                  onClick={() => changePage(offset + PAGE_SIZE)}
+                >
                   Next
                 </Button>
               </Stack>
@@ -297,24 +322,29 @@ export default function HistoryPage() {
               {detail.household_id} · {detail.forecast_date} · {detail.dataset_split}
             </Typography>
 
-            {detail.kind === 'forecast'
-              ? <ForecastHistoryResult result={detail.result} />
-              : <RecommendationResult result={detail.result} />}
+            {detail.kind === 'forecast' ? (
+              <ForecastHistoryResult result={detail.result} />
+            ) : (
+              <RecommendationResult result={detail.result} />
+            )}
           </Stack>
         </Paper>
       )}
 
-      <Dialog open={deleteTarget !== null} onClose={() => {
-        if (!deleting) setDeleteTarget(null)
-      }}>
+      <Dialog
+        open={deleteTarget !== null}
+        onClose={() => {
+          if (!deleting) setDeleteTarget(null)
+        }}
+      >
         <DialogTitle>Delete saved result?</DialogTitle>
         <DialogContent>
-          <Typography>
-            This will permanently delete the selected history record from your account.
-          </Typography>
+          <Typography>This will permanently delete the selected history record from your account.</Typography>
         </DialogContent>
         <DialogActions>
-          <Button disabled={deleting} onClick={() => setDeleteTarget(null)}>Cancel</Button>
+          <Button disabled={deleting} onClick={() => setDeleteTarget(null)}>
+            Cancel
+          </Button>
           <Button disabled={deleting} color="error" variant="contained" onClick={confirmDelete}>
             {deleting ? 'Deleting...' : 'Delete'}
           </Button>

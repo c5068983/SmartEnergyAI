@@ -1,6 +1,17 @@
 import { useEffect, useState } from 'react'
 
-import { Alert, Box, Button, FormControlLabel, MenuItem, Paper, Stack, Switch, TextField, Typography } from '@mui/material'
+import {
+  Alert,
+  Box,
+  Button,
+  FormControlLabel,
+  MenuItem,
+  Paper,
+  Stack,
+  Switch,
+  TextField,
+  Typography,
+} from '@mui/material'
 
 import { usePreferences } from '../../context/preferencesContext'
 import { energyApi } from '../../api/energy'

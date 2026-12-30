@@ -13,12 +13,10 @@ ARTIFACTS_DIR = BUILD_DIR / "artifacts"
 
 SOURCE_FILES = [
 
-    "models/cnn/model.py",
     "models/cnn/predict_cnn.py",
 
     "models/regression/predict_regression.py",
 
-    "models/classification/prepare_classification.py",
     "models/classification/predict_classification.py",
 
 ]

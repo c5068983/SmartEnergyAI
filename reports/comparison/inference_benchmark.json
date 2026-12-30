@@ -3,33 +3,33 @@
         "model":"Random Forest",
         "device":"CPU",
         "requests":300,
-        "mean_latency_ms":12.7109299733,
-        "median_latency_ms":13.144771,
-        "p95_latency_ms":13.2967854497,
-        "min_latency_ms":10.6809590002,
-        "max_latency_ms":13.5202500001,
-        "estimated_requests_per_second":78.6724497813
+        "mean_latency_ms":12.7951723768,
+        "median_latency_ms":13.0603330035,
+        "p95_latency_ms":13.2566964523,
+        "min_latency_ms":10.5299159914,
+        "max_latency_ms":27.0540409983,
+        "estimated_requests_per_second":78.1544765907
     },
     {
         "model":"CNN",
         "device":"CPU",
         "requests":300,
-        "mean_latency_ms":0.06816515,
-        "median_latency_ms":0.0667500001,
-        "p95_latency_ms":0.0895419998,
-        "min_latency_ms":0.0514170001,
-        "max_latency_ms":0.1394999999,
-        "estimated_requests_per_second":14670.253058594
+        "mean_latency_ms":0.0624358332,
+        "median_latency_ms":0.0583329966,
+        "p95_latency_ms":0.0757520946,
+        "min_latency_ms":0.0489579979,
+        "max_latency_ms":0.2088330075,
+        "estimated_requests_per_second":16016.4435844572
     },
     {
         "model":"CNN",
         "device":"MPS",
         "requests":300,
-        "mean_latency_ms":0.4610137533,
-        "median_latency_ms":0.3991670001,
-        "p95_latency_ms":0.9888333,
-        "min_latency_ms":0.3097090002,
-        "max_latency_ms":1.2891659999,
-        "estimated_requests_per_second":2169.1326837975
+        "mean_latency_ms":0.4987274898,
+        "median_latency_ms":0.4334164987,
+        "p95_latency_ms":1.0327089549,
+        "min_latency_ms":0.3090839891,
+        "max_latency_ms":2.5589169963,
+        "estimated_requests_per_second":2005.1030280862
     }
 ]

@@ -111,7 +111,13 @@ export default function AppliancePage() {
               variant="contained"
               size="large"
               startIcon={<LocalLaundryServiceRoundedIcon />}
-              disabled={loading || selection.loading || Boolean(selection.error) || !selection.householdId || !selection.forecastDate}
+              disabled={
+                loading ||
+                selection.loading ||
+                Boolean(selection.error) ||
+                !selection.householdId ||
+                !selection.forecastDate
+              }
               onClick={() => void optimiseAppliance()}
             >
               {loading ? 'Optimising...' : 'Find cheapest schedule'}

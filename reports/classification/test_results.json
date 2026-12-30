@@ -162,7 +162,7 @@
             129644
         ]
     ],
-    "prediction_time_seconds": 1.4999978339999416,
+    "prediction_time_seconds": 1.6846780000050785,
     "training_time_seconds": 26.148499749999928,
     "python_version": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
     "scikit_learn_version": "1.9.1",

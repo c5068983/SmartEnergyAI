@@ -1,19 +1,35 @@
 import { useState } from 'react'
 import {
-  Alert, Box, Button, Chip, LinearProgress, MenuItem,
-  Paper, Stack, TextField, Tooltip as MuiTooltip, Typography,
+  Alert,
+  Box,
+  Button,
+  Chip,
+  LinearProgress,
+  MenuItem,
+  Paper,
+  Stack,
+  TextField,
+  Tooltip as MuiTooltip,
+  Typography,
 } from '@mui/material'
 import CategoryRoundedIcon from '@mui/icons-material/CategoryRounded'
 import {
-  Bar, BarChart, CartesianGrid, Cell, Legend, Line,
-  LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Legend,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
 } from 'recharts'
 import { energyApi } from '../../api/energy'
 import { getErrorMessage } from '../../api/client'
 import { CATEGORY_COLOURS } from '../../types/energy'
-import type {
-  ConsumptionCategory, HouseholdClassification, HouseholdForecast,
-} from '../../types/energy'
+import type { ConsumptionCategory, HouseholdClassification, HouseholdForecast } from '../../types/energy'
 
 type ChartType = 'timeline' | 'distribution' | 'probabilities'
 
@@ -31,22 +47,24 @@ function CategorySummary({ result }: { result: HouseholdClassification }) {
   return (
     <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, minmax(0, 1fr))' }, gap: 2 }}>
       {CATEGORIES.map((category) => (
-        <Box key={category} sx={{
-          p: 3, border: 1, borderColor: 'divider', borderRadius: 2,
-          borderTop: `4px solid ${CATEGORY_COLOURS[category]}`,
-        }}>
-          <Typography sx={{ color: CATEGORY_COLOURS[category], fontWeight: 700 }}>
-            {category}
-          </Typography>
+        <Box
+          key={category}
+          sx={{
+            p: 3,
+            border: 1,
+            borderColor: 'divider',
+            borderRadius: 2,
+            borderTop: `4px solid ${CATEGORY_COLOURS[category]}`,
+          }}
+        >
+          <Typography sx={{ color: CATEGORY_COLOURS[category], fontWeight: 700 }}>{category}</Typography>
           <Typography variant="h4" sx={{ mt: 1, fontWeight: 700 }}>
             {result.class_distribution[category]}
           </Typography>
           <Typography variant="body2" color="text.secondary">
             Half-hour intervals
           </Typography>
-          <Typography sx={{ mt: 1 }}>
-            {result.summary.class_distribution_percent[category].toFixed(2)}%
-          </Typography>
+          <Typography sx={{ mt: 1 }}>{result.summary.class_distribution_percent[category].toFixed(2)}%</Typography>
         </Box>
       ))}
     </Box>
@@ -82,24 +100,31 @@ function ClassificationThresholds({ result }: { result: HouseholdClassification 
 function CategoryTimeline({ result }: { result: HouseholdClassification }) {
   return (
     <Box>
-      <Box sx={{
-        display: 'grid',
-        gridTemplateColumns: {
-          xs: 'repeat(4, minmax(0, 1fr))',
-          sm: 'repeat(8, minmax(0, 1fr))',
-          lg: 'repeat(12, minmax(0, 1fr))',
-        },
-        gap: 1,
-      }}>
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: {
+            xs: 'repeat(4, minmax(0, 1fr))',
+            sm: 'repeat(8, minmax(0, 1fr))',
+            lg: 'repeat(12, minmax(0, 1fr))',
+          },
+          gap: 1,
+        }}
+      >
         {result.intervals.map((interval) => (
           <MuiTooltip
             key={interval.interval}
             title={`${interval.time} GMT — ${interval.category} — Predicted class probability: ${percentage(interval.confidence)}`}
           >
-            <Box sx={{
-              p: 1, borderRadius: 1, textAlign: 'center',
-              bgcolor: CATEGORY_COLOURS[interval.category], color: '#FFFFFF',
-            }}>
+            <Box
+              sx={{
+                p: 1,
+                borderRadius: 1,
+                textAlign: 'center',
+                bgcolor: CATEGORY_COLOURS[interval.category],
+                color: '#FFFFFF',
+              }}
+            >
               <Typography variant="caption">{interval.time}</Typography>
               <Typography variant="caption" sx={{ display: 'block', fontWeight: 700 }}>
                 {interval.category}
@@ -115,12 +140,7 @@ function CategoryTimeline({ result }: { result: HouseholdClassification }) {
   )
 }
 
-function ClassificationChart({
-  result, chartType,
-}: {
-  result: HouseholdClassification
-  chartType: ChartType
-}) {
+function ClassificationChart({ result, chartType }: { result: HouseholdClassification; chartType: ChartType }) {
   if (chartType === 'timeline') return <CategoryTimeline result={result} />
 
   const distributionData = CATEGORIES.map((category) => ({
@@ -156,15 +176,18 @@ function ClassificationChart({
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis dataKey="time" interval={5} tick={{ fontSize: 11 }} />
             <YAxis domain={[0, 100]} unit="%" />
-            <Tooltip formatter={(value) =>
-              typeof value === 'number' ? `${value.toFixed(2)}%` : String(value)
-            } />
+            <Tooltip formatter={(value) => (typeof value === 'number' ? `${value.toFixed(2)}%` : String(value))} />
             <Legend />
             {CATEGORIES.map((category) => (
               <Line
-                key={category} type="linear" dataKey={category}
-                name={`${category} probability`} stroke={CATEGORY_COLOURS[category]}
-                strokeWidth={2} dot={false} isAnimationActive={false}
+                key={category}
+                type="linear"
+                dataKey={category}
+                name={`${category} probability`}
+                stroke={CATEGORY_COLOURS[category]}
+                strokeWidth={2}
+                dot={false}
+                isAnimationActive={false}
               />
             ))}
           </LineChart>
@@ -207,8 +230,10 @@ export default function ClassificationPanel({ forecast }: { forecast: HouseholdF
 
         <Box>
           <Button
-            variant="contained" startIcon={<CategoryRoundedIcon />}
-            disabled={loading} onClick={() => void classifyConsumption()}
+            variant="contained"
+            startIcon={<CategoryRoundedIcon />}
+            disabled={loading}
+            onClick={() => void classifyConsumption()}
           >
             {loading ? 'Classifying...' : result ? 'Run classification again' : 'Classify consumption'}
           </Button>
@@ -229,24 +254,28 @@ export default function ClassificationPanel({ forecast }: { forecast: HouseholdF
             <ClassificationThresholds result={result} />
 
             <Box>
-              <Typography color="text.secondary">
-                Average predicted class probability
-              </Typography>
+              <Typography color="text.secondary">Average predicted class probability</Typography>
               <Typography variant="h5" sx={{ mt: 1, fontWeight: 700 }}>
                 {percentage(result.summary.average_predicted_class_probability)}
               </Typography>
               <Typography variant="caption" color="text.secondary">
-                This is the average probability assigned to the predicted categories, not measured classification accuracy.
+                This is the average probability assigned to the predicted categories, not measured classification
+                accuracy.
               </Typography>
             </Box>
 
             <TextField
-              select size="small" label="Classification visualisation"
-              value={chartType} sx={{ maxWidth: 350 }}
+              select
+              size="small"
+              label="Classification visualisation"
+              value={chartType}
+              sx={{ maxWidth: 350 }}
               onChange={(event) => setChartType(event.target.value as ChartType)}
             >
               {CHART_OPTIONS.map(({ value, label }) => (
-                <MenuItem key={value} value={value}>{label}</MenuItem>
+                <MenuItem key={value} value={value}>
+                  {label}
+                </MenuItem>
               ))}
             </TextField>
 

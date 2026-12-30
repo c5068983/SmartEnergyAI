@@ -182,8 +182,8 @@ export default function ApplianceResult({ result }: ApplianceResultProps) {
       </Paper>
 
       <Alert severity="info">
-        This is a cost-based scheduling suggestion only. Operate appliances according to manufacturer instructions and only during suitable,
-        safe hours. No appliance is controlled automatically.
+        This is a cost-based scheduling suggestion only. Operate appliances according to manufacturer instructions and
+        only during suitable, safe hours. No appliance is controlled automatically.
       </Alert>
     </Stack>
   )

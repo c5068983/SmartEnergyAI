@@ -258,7 +258,13 @@ export default function RecommendationPage() {
               variant="contained"
               size="large"
               startIcon={<TipsAndUpdatesRoundedIcon />}
-              disabled={loading || selection.loading || Boolean(selection.error) || !selection.householdId || !selection.forecastDate}
+              disabled={
+                loading ||
+                selection.loading ||
+                Boolean(selection.error) ||
+                !selection.householdId ||
+                !selection.forecastDate
+              }
               onClick={() => void generateRecommendations()}
             >
               {loading ? 'Generating recommendations...' : 'Generate recommendations'}

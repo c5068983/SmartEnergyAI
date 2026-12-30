@@ -190,7 +190,12 @@ export default function AuthPage({ mode = 'login' }: AuthPageProps) {
           <Typography variant="body2" sx={{ textAlign: 'center' }} color="text.secondary">
             {isRegister ? 'Already have an account? ' : 'New to SmartEnergyAI? '}
 
-            <Link component={RouterLink} to={isRegister ? '/login' : '/register'} underline="hover" sx={{ fontWeight: 600 }}>
+            <Link
+              component={RouterLink}
+              to={isRegister ? '/login' : '/register'}
+              underline="hover"
+              sx={{ fontWeight: 600 }}
+            >
               {isRegister ? 'Sign in' : 'Register'}
             </Link>
           </Typography>

@@ -1,13 +1,33 @@
 import { useEffect, useState } from 'react'
 import {
-  Alert, Box, CircularProgress, MenuItem, Paper, Stack,
-  Table, TableBody, TableCell, TableContainer, TableHead,
-  TableRow, TextField, Typography,
+  Alert,
+  Box,
+  CircularProgress,
+  MenuItem,
+  Paper,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  TextField,
+  Typography,
 } from '@mui/material'
 import {
-  Bar, BarChart, CartesianGrid, Cell, Legend, Line,
-  LineChart, ReferenceLine, ResponsiveContainer,
-  Tooltip, XAxis, YAxis,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Legend,
+  Line,
+  LineChart,
+  ReferenceLine,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
 } from 'recharts'
 import { analyticsApi } from '../../api/analytics'
 import type { AnalyticsCatalogue, AnalyticsReportDetail } from '../../api/analytics'
@@ -36,32 +56,24 @@ const scopeSettings: Record<string, { field: string; label: string }> = {
 const modelColour = (model: string) => colours[model] ?? '#64748B'
 const unique = (values: string[]) => [...new Set(values)]
 const isString = (value: unknown): value is string => typeof value === 'string'
-const isNumber = (value: unknown): value is number =>
-  typeof value === 'number' && Number.isFinite(value)
+const isNumber = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value)
 
-const formatValue = (value: number) =>
-  value.toLocaleString('en-GB', { maximumFractionDigits: 4 })
+const formatValue = (value: number) => value.toLocaleString('en-GB', { maximumFractionDigits: 4 })
 
 function asObject(value: unknown): Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
-    : {}
+  return typeof value === 'object' && value !== null && !Array.isArray(value) ? (value as Record<string, unknown>) : {}
 }
 
 // Convert different report formats into common model rows.
 function normaliseReport(reportId: string, report: unknown): ReportRow[] {
   if (reportId !== 'classification') {
-    return Array.isArray(report)
-      ? report.map(asObject).filter((row): row is ReportRow => isString(row.model))
-      : []
+    return Array.isArray(report) ? report.map(asObject).filter((row): row is ReportRow => isString(row.model)) : []
   }
 
   return Object.entries(asObject(asObject(report).models)).flatMap(([model, value]) => {
     const result = asObject(value)
     const categories = asObject(result.classification_report)
-    const rows: ReportRow[] = [
-      { ...asObject(result.metrics), model, scope: 'Overall' },
-    ]
+    const rows: ReportRow[] = [{ ...asObject(result.metrics), model, scope: 'Overall' }]
 
     for (const scope of ['LOW', 'MEDIUM', 'HIGH']) {
       const metrics = asObject(categories[scope])
@@ -84,10 +96,7 @@ function metricLabel(metric: string): string {
 
   return metric
     .replaceAll('_', ' ')
-    .replace(/\b\w+/g, (word) =>
-      abbreviations[word.toLowerCase()] ??
-      word.charAt(0).toUpperCase() + word.slice(1),
-    )
+    .replace(/\b\w+/g, (word) => abbreviations[word.toLowerCase()] ?? word.charAt(0).toUpperCase() + word.slice(1))
 }
 
 function metricUnit(reportId: string, metric: string): string {
@@ -120,10 +129,7 @@ type SelectProps = {
 // Shared dropdown for report, metric and model selection.
 function Selection({ label, value, options, onChange }: SelectProps) {
   return (
-    <TextField
-      select fullWidth label={label} value={value}
-      onChange={(event) => onChange(event.target.value)}
-    >
+    <TextField select fullWidth label={label} value={value} onChange={(event) => onChange(event.target.value)}>
       {options.map((option) => (
         <MenuItem key={option.value} value={option.value} disabled={option.disabled}>
           {option.label}
@@ -161,7 +167,8 @@ export default function AnalyticsPage() {
   useEffect(() => {
     const controller = new AbortController()
 
-    analyticsApi.getReports(controller.signal)
+    analyticsApi
+      .getReports(controller.signal)
       .then((result) => {
         if (controller.signal.aborted) return
         setCatalogue(result)
@@ -181,7 +188,8 @@ export default function AnalyticsPage() {
     if (!reportId) return
     const controller = new AbortController()
 
-    analyticsApi.getReport(reportId, controller.signal)
+    analyticsApi
+      .getReport(reportId, controller.signal)
       .then((result) => {
         if (!controller.signal.aborted) setDetail(result)
       })
@@ -209,31 +217,23 @@ export default function AnalyticsPage() {
   const scopeField = scopeSettings[reportId]?.field ?? ''
   const scopeLabel = scopeSettings[reportId]?.label ?? 'Tariff type'
 
-  const scopes = scopeField
-    ? unique(rows.map((row) => row[scopeField]).filter(isString))
-    : []
+  const scopes = scopeField ? unique(rows.map((row) => row[scopeField]).filter(isString)) : []
 
   const selectedScope = scopes.includes(scope) ? scope : (scopes[0] ?? '')
   const scopedRows = scopeField ? rows.filter((row) => row[scopeField] === selectedScope) : rows
   const models = unique(scopedRows.map((row) => row.model))
 
   const metrics = unique(
-    scopedRows.flatMap((row) =>
-      Object.keys(row).filter((key) => key !== 'interval' && isNumber(row[key])),
-    ),
+    scopedRows.flatMap((row) => Object.keys(row).filter((key) => key !== 'interval' && isNumber(row[key]))),
   )
 
   const selectedMetric = metrics.includes(metric) ? metric : (metrics[0] ?? '')
   const firstModel = models.includes(modelA) ? modelA : (models[0] ?? '')
-  const secondModel = models.includes(modelB) && modelB !== firstModel
-    ? modelB
-    : (models.find((model) => model !== firstModel) ?? '')
+  const secondModel =
+    models.includes(modelB) && modelB !== firstModel ? modelB : (models.find((model) => model !== firstModel) ?? '')
 
-  const selectedModels = mode === 'single'
-    ? [firstModel]
-    : mode === 'compare'
-      ? [firstModel, secondModel].filter(Boolean)
-      : models
+  const selectedModels =
+    mode === 'single' ? [firstModel] : mode === 'compare' ? [firstModel, secondModel].filter(Boolean) : models
 
   const visibleRows = scopedRows.filter((row) => selectedModels.includes(row.model))
   const unit = metricUnit(reportId, selectedMetric)
@@ -254,17 +254,13 @@ export default function AnalyticsPage() {
   const chartData: ChartPoint[] = []
 
   if (grouped) {
-    const groups = unique(
-      visibleRows.map((row) => row[groupField]).filter(isString),
-    ).sort()
+    const groups = unique(visibleRows.map((row) => row[groupField]).filter(isString)).sort()
 
     for (const group of groups) {
       const point: ChartPoint = { label: group }
 
       for (const item of series) {
-        const row = visibleRows.find(
-          (value) => value.model === item.model && value[groupField] === group,
-        )
+        const row = visibleRows.find((value) => value.model === item.model && value[groupField] === group)
         const value = row?.[selectedMetric]
         if (isNumber(value)) point[item.dataKey] = displayValue(reportId, selectedMetric, value)
       }
@@ -285,13 +281,11 @@ export default function AnalyticsPage() {
   const chartGrid = <CartesianGrid strokeDasharray="3 3" vertical={false} />
   const chartYAxis = <YAxis width={75} tickFormatter={formatValue} />
   const chartTooltip = (
-    <Tooltip formatter={(value) =>
-      typeof value === 'number' ? `${formatValue(value)} ${unit}` : String(value ?? '')
-    } />
+    <Tooltip
+      formatter={(value) => (typeof value === 'number' ? `${formatValue(value)} ${unit}` : String(value ?? ''))}
+    />
   )
-  const biasLine = selectedMetric.includes('bias')
-    ? <ReferenceLine y={0} stroke="#64748B" />
-    : null
+  const biasLine = selectedMetric.includes('bias') ? <ReferenceLine y={0} stroke="#64748B" /> : null
 
   return (
     <Stack spacing={3}>
@@ -397,8 +391,8 @@ export default function AnalyticsPage() {
 
           {isBenchmark && (
             <Alert severity="info" sx={{ mb: 3 }}>
-              These are local inference benchmark results recorded on the development machine,
-              not Azure endpoint response times. Missing model/device combinations were not benchmarked.
+              These are local inference benchmark results recorded on the development machine, not Azure endpoint
+              response times. Missing model/device combinations were not benchmarked.
             </Alert>
           )}
 
@@ -414,10 +408,14 @@ export default function AnalyticsPage() {
                   {biasLine}
                   {series.map((item) => (
                     <Line
-                      key={item.model} dataKey={item.dataKey}
-                      name={item.model} stroke={item.colour}
-                      strokeWidth={2.5} dot={false}
-                      type="linear" connectNulls={false}
+                      key={item.model}
+                      dataKey={item.dataKey}
+                      name={item.model}
+                      stroke={item.colour}
+                      strokeWidth={2.5}
+                      dot={false}
+                      type="linear"
+                      connectNulls={false}
                     />
                   ))}
                 </LineChart>
@@ -433,8 +431,10 @@ export default function AnalyticsPage() {
                       <Legend />
                       {series.map((item) => (
                         <Bar
-                          key={item.model} dataKey={item.dataKey}
-                          name={item.model} fill={item.colour}
+                          key={item.model}
+                          dataKey={item.dataKey}
+                          name={item.model}
+                          fill={item.colour}
                           radius={[4, 4, 0, 0]}
                         />
                       ))}
@@ -455,14 +455,18 @@ export default function AnalyticsPage() {
 
       {detail && visibleRows.length > 0 && (
         <Paper sx={panelStyle}>
-          <Typography variant="h6" sx={{ mb: 2 }}>Numerical results</Typography>
+          <Typography variant="h6" sx={{ mb: 2 }}>
+            Numerical results
+          </Typography>
           <TableContainer sx={{ maxHeight: 420 }}>
             <Table stickyHeader size="small">
               <TableHead>
                 <TableRow>
                   <TableCell>Model</TableCell>
                   {grouped && <TableCell>{isTimeline ? 'Time' : 'Device'}</TableCell>}
-                  <TableCell align="right">{metricTitle} ({unit})</TableCell>
+                  <TableCell align="right">
+                    {metricTitle} ({unit})
+                  </TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>

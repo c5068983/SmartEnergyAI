@@ -106,9 +106,13 @@ export default function HouseholdSelector({ selection, disabled = false, onChang
         </Alert>
       )}
 
-      {selection.households?.length === 0 && <Alert severity="info">No households are available in this dataset.</Alert>}
+      {selection.households?.length === 0 && (
+        <Alert severity="info">No households are available in this dataset.</Alert>
+      )}
 
-      {selection.dates?.length === 0 && <Alert severity="info">No forecast dates are available for this household.</Alert>}
+      {selection.dates?.length === 0 && (
+        <Alert severity="info">No forecast dates are available for this household.</Alert>
+      )}
     </Stack>
   )
 }

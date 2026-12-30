@@ -1,14 +1,21 @@
 import { useState } from 'react'
 import {
-  Alert, Box, Button, Checkbox, Chip, FormControlLabel,
-  LinearProgress, MenuItem, Paper, Stack, TextField, Typography,
+  Alert,
+  Box,
+  Button,
+  Checkbox,
+  Chip,
+  FormControlLabel,
+  LinearProgress,
+  MenuItem,
+  Paper,
+  Stack,
+  TextField,
+  Typography,
 } from '@mui/material'
 import InsightsRoundedIcon from '@mui/icons-material/InsightsRounded'
 import SaveRoundedIcon from '@mui/icons-material/SaveRounded'
-import {
-  CartesianGrid, Legend, Line, LineChart,
-  ResponsiveContainer, Tooltip, XAxis, YAxis,
-} from 'recharts'
+import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
 import { usePreferences } from '../../context/preferencesContext'
 import { useHouseholdSelection } from '../../hooks/useHouseholdSelection'
@@ -19,8 +26,11 @@ import { energyApi } from '../../api/energy'
 import { getErrorMessage } from '../../api/client'
 import { MODEL_LABELS, MODEL_COLOURS } from '../../types/energy'
 import type {
-  ActualConsumption, ForecastSelection, HouseholdForecast,
-  HouseholdHistory, ModelForecast,
+  ActualConsumption,
+  ForecastSelection,
+  HouseholdForecast,
+  HouseholdHistory,
+  ModelForecast,
 } from '../../types/energy'
 
 interface ForecastResult {
@@ -49,13 +59,7 @@ const summaryGrid = {
   gap: 2,
 }
 
-function ConsumptionSummary({
-  label, value, caption,
-}: {
-  label: string
-  value: number
-  caption?: string
-}) {
+function ConsumptionSummary({ label, value, caption }: { label: string; value: number; caption?: string }) {
   return (
     <Paper sx={panelStyle}>
       <Typography color="text.secondary">{label}</Typography>
@@ -71,18 +75,10 @@ function ConsumptionSummary({
   )
 }
 
-function ForecastSummary({
-  forecast, actual,
-}: {
-  forecast: ModelForecast
-  actual: ActualConsumption
-}) {
+function ForecastSummary({ forecast, actual }: { forecast: ModelForecast; actual: ActualConsumption }) {
   const { model, summary, predictions, intervals } = forecast
-  const mae = predictions.reduce(
-    (total, value, index) =>
-      total + Math.abs(value - actual.actual_consumption[index]),
-    0,
-  ) / 48
+  const mae =
+    predictions.reduce((total, value, index) => total + Math.abs(value - actual.actual_consumption[index]), 0) / 48
 
   return (
     <Paper sx={{ ...panelStyle, borderTop: `4px solid ${MODEL_COLOURS[model]}` }}>
@@ -108,12 +104,7 @@ function ForecastSummary({
   )
 }
 
-function ForecastChart({
-  result, forecasts,
-}: {
-  result: ForecastResult
-  forecasts: ModelForecast[]
-}) {
+function ForecastChart({ result, forecasts }: { result: ForecastResult; forecasts: ModelForecast[] }) {
   const [chartUnit, setChartUnit] = useState<ChartUnit>('kWh')
   const [showActual, setShowActual] = useState(true)
   const [showHistory, setShowHistory] = useState(false)
@@ -128,23 +119,24 @@ function ForecastChart({
       time: `${hour}:${minute}`,
       actual: result.actual.actual_consumption[index] * factor,
       history: result.history.history[index] * factor,
-      ...Object.fromEntries(
-        forecasts.map((forecast) => [
-          forecast.model,
-          forecast.predictions[index] * factor,
-        ]),
-      ),
+      ...Object.fromEntries(forecasts.map((forecast) => [forecast.model, forecast.predictions[index] * factor])),
     }
   })
 
   const referenceLines = [
     {
-      key: 'actual', name: 'Actual consumption',
-      colour: '#64748B', dash: '5 5', visible: showActual,
+      key: 'actual',
+      name: 'Actual consumption',
+      colour: '#64748B',
+      dash: '5 5',
+      visible: showActual,
     },
     {
-      key: 'history', name: 'Previous day',
-      colour: '#94A3B8', dash: '3 3', visible: showHistory,
+      key: 'history',
+      name: 'Previous day',
+      colour: '#94A3B8',
+      dash: '3 3',
+      visible: showHistory,
     },
   ]
 
@@ -154,7 +146,10 @@ function ForecastChart({
         <Typography variant="h6">24-hour consumption forecast</Typography>
         <Box sx={flexStyle}>
           <TextField
-            select size="small" label="Chart unit" value={chartUnit}
+            select
+            size="small"
+            label="Chart unit"
+            value={chartUnit}
             onChange={(event) => setChartUnit(event.target.value as ChartUnit)}
             sx={{ minWidth: 200 }}
           >
@@ -178,25 +173,36 @@ function ForecastChart({
               <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
               <XAxis dataKey="time" interval={5} tick={{ fontSize: 11 }} />
               <YAxis unit={` ${chartUnit}`} domain={[0, 'auto']} tick={{ fontSize: 11 }} />
-              <Tooltip formatter={(value) =>
-                typeof value === 'number' ? `${value.toFixed(4)} ${chartUnit}` : String(value)
-              } />
+              <Tooltip
+                formatter={(value) => (typeof value === 'number' ? `${value.toFixed(4)} ${chartUnit}` : String(value))}
+              />
               <Legend />
 
-              {referenceLines.filter((line) => line.visible).map((line) => (
-                <Line
-                  key={line.key} type="linear" dataKey={line.key}
-                  name={line.name} stroke={line.colour}
-                  strokeDasharray={line.dash} strokeWidth={2} dot={false}
-                />
-              ))}
+              {referenceLines
+                .filter((line) => line.visible)
+                .map((line) => (
+                  <Line
+                    key={line.key}
+                    type="linear"
+                    dataKey={line.key}
+                    name={line.name}
+                    stroke={line.colour}
+                    strokeDasharray={line.dash}
+                    strokeWidth={2}
+                    dot={false}
+                  />
+                ))}
 
               {forecasts.map((forecast) => (
                 <Line
-                  key={forecast.model} type="linear" dataKey={forecast.model}
+                  key={forecast.model}
+                  type="linear"
+                  dataKey={forecast.model}
                   name={MODEL_LABELS[forecast.model]}
                   stroke={MODEL_COLOURS[forecast.model]}
-                  strokeWidth={2.5} dot={false} isAnimationActive={false}
+                  strokeWidth={2.5}
+                  dot={false}
+                  isAnimationActive={false}
                 />
               ))}
             </LineChart>
@@ -243,7 +249,9 @@ export default function HouseholdPage() {
     try {
       const [forecast, history, actual] = await Promise.all([
         energyApi.getForecast(householdId, {
-          forecast_date: forecastDate, split, model,
+          forecast_date: forecastDate,
+          split,
+          model,
         }),
         energyApi.getHistory(householdId, forecastDate, split),
         energyApi.getActualConsumption(householdId, forecastDate, split),
@@ -278,8 +286,9 @@ export default function HouseholdPage() {
     }
   }
 
-  const forecasts = Object.values(result?.forecast.forecasts ?? {})
-    .filter((forecast): forecast is ModelForecast => forecast !== undefined)
+  const forecasts = Object.values(result?.forecast.forecasts ?? {}).filter(
+    (forecast): forecast is ModelForecast => forecast !== undefined,
+  )
 
   const forecastKey = result
     ? `${result.forecast.household_id}-${result.forecast.forecast_date}-${result.forecast.dataset_split}`
@@ -299,7 +308,10 @@ export default function HouseholdPage() {
           <HouseholdSelector selection={selection} disabled={busy} onChange={clearForecast} />
           <Box sx={flexStyle}>
             <TextField
-              select label="Forecasting model" value={model} disabled={busy}
+              select
+              label="Forecasting model"
+              value={model}
+              disabled={busy}
               onChange={(event) => {
                 clearForecast()
                 setModel(event.target.value as ForecastSelection)
@@ -307,13 +319,23 @@ export default function HouseholdPage() {
               sx={{ minWidth: 260, flexGrow: 1 }}
             >
               {Object.entries(MODEL_LABELS).map(([value, label]) => (
-                <MenuItem key={value} value={value}>{label}</MenuItem>
+                <MenuItem key={value} value={value}>
+                  {label}
+                </MenuItem>
               ))}
             </TextField>
 
             <Button
-              variant="contained" size="large" startIcon={<InsightsRoundedIcon />}
-              disabled={busy || selection.loading || Boolean(selection.error) || !selection.householdId || !selection.forecastDate}
+              variant="contained"
+              size="large"
+              startIcon={<InsightsRoundedIcon />}
+              disabled={
+                busy ||
+                selection.loading ||
+                Boolean(selection.error) ||
+                !selection.householdId ||
+                !selection.forecastDate
+              }
               onClick={() => void generateForecast()}
             >
               {loading ? 'Generating...' : 'Generate forecast'}
@@ -335,10 +357,7 @@ export default function HouseholdPage() {
           </Stack>
 
           <Box sx={summaryGrid}>
-            <ConsumptionSummary
-              label="Previous day consumption"
-              value={result.history.previous_day_consumption_kwh}
-            />
+            <ConsumptionSummary label="Previous day consumption" value={result.history.previous_day_consumption_kwh} />
             <ConsumptionSummary
               label="Actual forecast-day consumption"
               value={result.actual.actual_total_kwh}
@@ -346,13 +365,15 @@ export default function HouseholdPage() {
             />
           </Box>
 
-          <Box sx={{
-            ...summaryGrid,
-            gridTemplateColumns: {
-              xs: '1fr',
-              md: forecasts.length === 2 ? 'repeat(2, minmax(0, 1fr))' : '1fr',
-            },
-          }}>
+          <Box
+            sx={{
+              ...summaryGrid,
+              gridTemplateColumns: {
+                xs: '1fr',
+                md: forecasts.length === 2 ? 'repeat(2, minmax(0, 1fr))' : '1fr',
+              },
+            }}
+          >
             {forecasts.map((forecast) => (
               <ForecastSummary key={forecast.model} forecast={forecast} actual={result.actual} />
             ))}
@@ -362,15 +383,14 @@ export default function HouseholdPage() {
 
           <ClassificationPanel key={forecastKey} forecast={result.forecast} />
 
-          <CostPanel
-            key={`${forecastKey}-${result.forecast.selected_model}`}
-            forecast={result.forecast}
-          />
+          <CostPanel key={`${forecastKey}-${result.forecast.selected_model}`} forecast={result.forecast} />
 
           <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
             <Button
-              variant="outlined" startIcon={<SaveRoundedIcon />}
-              disabled={saving || saved} onClick={() => void saveForecast()}
+              variant="outlined"
+              startIcon={<SaveRoundedIcon />}
+              disabled={saving || saved}
+              onClick={() => void saveForecast()}
             >
               {saved ? 'Forecast saved' : saving ? 'Saving...' : 'Save forecast'}
             </Button>

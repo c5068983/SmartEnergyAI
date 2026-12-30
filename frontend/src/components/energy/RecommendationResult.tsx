@@ -1,4 +1,15 @@
-import { Accordion, AccordionDetails, AccordionSummary, Alert, AlertTitle, Box, Chip, Paper, Stack, Typography } from '@mui/material'
+import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
+  Alert,
+  AlertTitle,
+  Box,
+  Chip,
+  Paper,
+  Stack,
+  Typography,
+} from '@mui/material'
 
 import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded'
 
@@ -296,8 +307,8 @@ export default function RecommendationResult({ result }: RecommendationResultPro
       )}
 
       <Typography variant="caption" color="text.secondary">
-        Estimated electricity charges exclude standing charges. Potential appliance savings are separate estimates and are not deducted from
-        the predicted household bill.
+        Estimated electricity charges exclude standing charges. Potential appliance savings are separate estimates and
+        are not deducted from the predicted household bill.
       </Typography>
     </Stack>
   )

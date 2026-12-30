@@ -57,7 +57,13 @@ export default function AccountMenu() {
           {user.username}
         </Typography>
 
-        <Button size="small" color="inherit" startIcon={<LogoutRoundedIcon />} disabled={submitting} onClick={() => void handleLogout()}>
+        <Button
+          size="small"
+          color="inherit"
+          startIcon={<LogoutRoundedIcon />}
+          disabled={submitting}
+          onClick={() => void handleLogout()}
+        >
           Logout
         </Button>
       </Stack>
