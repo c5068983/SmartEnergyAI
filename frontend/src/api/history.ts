@@ -1,12 +1,6 @@
 import { apiRequest, requestJson } from './client'
 
-import type {
-  DatasetSplit,
-  ForecastSelection,
-  HouseholdForecast,
-  RecommendationResponse,
-} from '../types/energy'
-
+import type { DatasetSplit, ForecastSelection, HouseholdForecast, RecommendationResponse } from '../types/energy'
 
 export type HistoryKind = 'forecast' | 'recommendation'
 
@@ -39,16 +33,8 @@ export type HistoryDetail =
       result: RecommendationResponse
     })
 
-
 export const historyApi = {
-
-  getHistory(
-    kind: HistoryKind | '',
-    limit = 20,
-    offset = 0,
-    signal?: AbortSignal,
-  ) {
-
+  getHistory(kind: HistoryKind | '', limit = 20, offset = 0, signal?: AbortSignal) {
     const query = new URLSearchParams({
       limit: String(limit),
       offset: String(offset),
@@ -58,25 +44,14 @@ export const historyApi = {
       query.set('kind', kind)
     }
 
-    return apiRequest<HistoryList>(
-      `/api/energy/history/?${query.toString()}`,
-      { signal },
-    )
+    return apiRequest<HistoryList>(`/api/energy/history/?${query.toString()}`, { signal })
   },
 
   getDetail(id: number, signal?: AbortSignal) {
-
-    return apiRequest<HistoryDetail>(
-      `/api/energy/history/${id}/`,
-      { signal },
-    )
+    return apiRequest<HistoryDetail>(`/api/energy/history/${id}/`, { signal })
   },
 
   deleteEntry(id: number) {
-
-    return requestJson<unknown>(
-      `/api/energy/history/${id}/`,
-      { method: 'DELETE' },
-    )
+    return requestJson<unknown>(`/api/energy/history/${id}/`, { method: 'DELETE' })
   },
 }

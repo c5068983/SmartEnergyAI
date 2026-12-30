@@ -1,19 +1,11 @@
 import { useState } from 'react'
 
-import {
-  Alert,
-  Avatar,
-  Button,
-  Snackbar,
-  Stack,
-  Typography,
-} from '@mui/material'
+import { Alert, Avatar, Button, Snackbar, Stack, Typography } from '@mui/material'
 
 import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded'
 
 import { useAuth } from '../hooks/useAuth'
 import { getErrorMessage } from '../api/client'
-
 
 export default function AccountMenu() {
   const { user, logout } = useAuth()
@@ -40,11 +32,7 @@ export default function AccountMenu() {
 
   return (
     <>
-      <Stack
-        direction="row"
-        spacing={1.5}
-        sx={{ alignItems: 'center' }}
-      >
+      <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
         <Avatar
           sx={{
             width: 34,
@@ -69,27 +57,13 @@ export default function AccountMenu() {
           {user.username}
         </Typography>
 
-        <Button
-          size="small"
-          color="inherit"
-          startIcon={<LogoutRoundedIcon />}
-          disabled={submitting}
-          onClick={() => void handleLogout()}
-        >
+        <Button size="small" color="inherit" startIcon={<LogoutRoundedIcon />} disabled={submitting} onClick={() => void handleLogout()}>
           Logout
         </Button>
-
       </Stack>
 
-      <Snackbar
-        open={Boolean(error)}
-        autoHideDuration={6000}
-        onClose={() => setError('')}
-      >
-        <Alert
-          severity="error"
-          onClose={() => setError('')}
-        >
+      <Snackbar open={Boolean(error)} autoHideDuration={6000} onClose={() => setError('')}>
+        <Alert severity="error" onClose={() => setError('')}>
           {error}
         </Alert>
       </Snackbar>

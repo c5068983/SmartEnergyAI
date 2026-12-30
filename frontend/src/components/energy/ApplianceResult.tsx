@@ -1,24 +1,12 @@
-import {
-  Alert,
-  Box,
-  Chip,
-  Paper,
-  Stack,
-  Typography,
-} from '@mui/material'
+import { Alert, Box, Chip, Paper, Stack, Typography } from '@mui/material'
 
 import type { ApplianceOptimisation } from '../../types/energy'
-
 
 interface ApplianceResultProps {
   result: ApplianceOptimisation
 }
 
-
-export default function ApplianceResult({
-  result,
-}: ApplianceResultProps) {
-
+export default function ApplianceResult({ result }: ApplianceResultProps) {
   const schedules = [
     {
       label: 'Original schedule',
@@ -34,21 +22,13 @@ export default function ApplianceResult({
 
   return (
     <Stack spacing={3}>
-
       {/* Optimisation outcome */}
 
-      <Alert
-        severity={
-          result.feasible_alternative_schedule
-            ? 'success'
-            : 'info'
-        }
-      >
+      <Alert severity={result.feasible_alternative_schedule ? 'success' : 'info'}>
         {result.feasible_alternative_schedule
           ? 'A cheaper feasible operating schedule was identified.'
           : 'No cheaper alternative was found within the permitted operating hours.'}
       </Alert>
-
 
       {/* Appliance information */}
 
@@ -65,15 +45,8 @@ export default function ApplianceResult({
 
         <Chip label={`${result.duration_minutes} minutes`} />
 
-        <Chip
-          label={
-            result.tariff_type === 'Std'
-              ? 'Standard tariff'
-              : 'Time-of-Use tariff'
-          }
-        />
+        <Chip label={result.tariff_type === 'Std' ? 'Standard tariff' : 'Time-of-Use tariff'} />
       </Box>
-
 
       {/* Schedule and savings cards */}
 
@@ -87,8 +60,7 @@ export default function ApplianceResult({
           gap: 2,
         }}
       >
-
-        {schedules.map(item => (
+        {schedules.map((item) => (
           <Paper
             key={item.label}
             sx={{
@@ -96,9 +68,7 @@ export default function ApplianceResult({
               borderTop: `4px solid ${item.colour}`,
             }}
           >
-            <Typography color="text.secondary">
-              {item.label}
-            </Typography>
+            <Typography color="text.secondary">{item.label}</Typography>
 
             <Typography
               variant="h5"
@@ -112,14 +82,9 @@ export default function ApplianceResult({
               {item.schedule.end_time}
             </Typography>
 
-            <Typography sx={{ mt: 1 }}>
-              Estimated cost
-            </Typography>
+            <Typography sx={{ mt: 1 }}>Estimated cost</Typography>
 
-            <Typography
-              variant="h5"
-              sx={{ fontWeight: 600 }}
-            >
+            <Typography variant="h5" sx={{ fontWeight: 600 }}>
               £{item.schedule.cost_gbp.toFixed(4)}
             </Typography>
           </Paper>
@@ -131,9 +96,7 @@ export default function ApplianceResult({
             borderTop: '4px solid #087F5B',
           }}
         >
-          <Typography color="text.secondary">
-            Estimated saving per cycle
-          </Typography>
+          <Typography color="text.secondary">Estimated saving per cycle</Typography>
 
           <Typography
             variant="h4"
@@ -146,32 +109,19 @@ export default function ApplianceResult({
             £{result.potential_saving_gbp.toFixed(4)}
           </Typography>
 
-          <Typography sx={{ mt: 1 }}>
-            {result.potential_saving_percent.toFixed(2)}%
-            potential cost reduction
-          </Typography>
+          <Typography sx={{ mt: 1 }}>{result.potential_saving_percent.toFixed(2)}% potential cost reduction</Typography>
         </Paper>
-
       </Box>
-
 
       {/* Schedule comparison timeline */}
 
       <Paper sx={{ p: 3 }}>
-
         <Stack spacing={3}>
+          <Typography variant="h6">Operating schedule comparison</Typography>
 
-          <Typography variant="h6">
-            Operating schedule comparison
-          </Typography>
-
-          {schedules.map(item => (
+          {schedules.map((item) => (
             <Box key={item.label}>
-
-              <Typography
-                variant="body2"
-                sx={{ mb: 1 }}
-              >
+              <Typography variant="body2" sx={{ mb: 1 }}>
                 {item.label}: {item.schedule.start_time}
                 {' – '}
                 {item.schedule.end_time} GMT
@@ -191,19 +141,13 @@ export default function ApplianceResult({
                     position: 'absolute',
                     top: 0,
                     bottom: 0,
-                    left:
-                      `${item.schedule.start_interval / 48 * 100}%`,
-                    width:
-                      `${(
-                        item.schedule.end_interval -
-                        item.schedule.start_interval
-                      ) / 48 * 100}%`,
+                    left: `${(item.schedule.start_interval / 48) * 100}%`,
+                    width: `${((item.schedule.end_interval - item.schedule.start_interval) / 48) * 100}%`,
                     bgcolor: item.colour,
                     borderRadius: 1,
                   }}
                 />
               </Box>
-
             </Box>
           ))}
 
@@ -213,56 +157,34 @@ export default function ApplianceResult({
               justifyContent: 'space-between',
             }}
           >
-            {[
-              '00:00',
-              '06:00',
-              '12:00',
-              '18:00',
-              '24:00',
-            ].map(time => (
-              <Typography
-                key={time}
-                variant="caption"
-                color="text.secondary"
-              >
+            {['00:00', '06:00', '12:00', '18:00', '24:00'].map((time) => (
+              <Typography key={time} variant="caption" color="text.secondary">
                 {time}
               </Typography>
             ))}
           </Box>
 
           <Typography variant="body2">
-            Permitted hours:{' '}
-            {result.permitted_operating_hours.earliest_start}
+            Permitted hours: {result.permitted_operating_hours.earliest_start}
             {' – '}
             {result.permitted_operating_hours.latest_finish}
             {' GMT'}
           </Typography>
 
           <Typography variant="body2">
-            Feasible schedules evaluated:{' '}
-            <strong>
-              {result.evaluated_schedules}
-            </strong>
+            Feasible schedules evaluated: <strong>{result.evaluated_schedules}</strong>
           </Typography>
 
-          <Typography
-            variant="caption"
-            color="text.secondary"
-          >
+          <Typography variant="caption" color="text.secondary">
             Assumption: {result.assumption}
           </Typography>
-
         </Stack>
-
       </Paper>
 
       <Alert severity="info">
-        This is a cost-based scheduling suggestion only.
-        Operate appliances according to manufacturer
-        instructions and only during suitable, safe hours.
-        No appliance is controlled automatically.
+        This is a cost-based scheduling suggestion only. Operate appliances according to manufacturer instructions and only during suitable,
+        safe hours. No appliance is controlled automatically.
       </Alert>
-
     </Stack>
   )
 }

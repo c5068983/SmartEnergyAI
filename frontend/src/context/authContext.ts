@@ -1,10 +1,6 @@
 import { createContext } from 'react'
 
-import type {
-  User,
-  LoginCredentials,
-  RegistrationCredentials,
-} from '../api/auth'
+import type { User, LoginCredentials, RegistrationCredentials } from '../api/auth'
 
 export interface AuthContextValue {
   user: User | null
@@ -16,6 +12,4 @@ export interface AuthContextValue {
   retrySession: () => Promise<void>
 }
 
-export const AuthContext = createContext<
-  AuthContextValue | undefined
->(undefined)
+export const AuthContext = createContext<AuthContextValue | undefined>(undefined)

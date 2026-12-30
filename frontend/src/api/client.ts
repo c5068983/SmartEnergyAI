@@ -23,9 +23,7 @@ interface ApiEnvelope<T> {
 }
 
 export function getErrorMessage(error: unknown): string {
-  return error instanceof Error
-    ? error.message
-    : 'An unexpected error occurred.'
+  return error instanceof Error ? error.message : 'An unexpected error occurred.'
 }
 
 function extractMessage(data: unknown): string | undefined {
@@ -43,22 +41,14 @@ function extractMessage(data: unknown): string | undefined {
       if (message) return message
     }
 
-    return Object.values(record)
-      .map(extractMessage)
-      .filter(Boolean)
-      .join(' ')
+    return Object.values(record).map(extractMessage).filter(Boolean).join(' ')
   }
 
   return undefined
 }
 
-async function getCsrfToken(
-  signal?: AbortSignal
-): Promise<string> {
-  const result = await requestJson<{ csrf_token: string }>(
-    '/api/auth/csrf/',
-    { signal }
-  )
+async function getCsrfToken(signal?: AbortSignal): Promise<string> {
+  const result = await requestJson<{ csrf_token: string }>('/api/auth/csrf/', { signal })
 
   if (!result.csrf_token) {
     throw new Error('Could not obtain a CSRF token.')
@@ -67,10 +57,7 @@ async function getCsrfToken(
   return result.csrf_token
 }
 
-export async function requestJson<T>(
-  path: string,
-  options: RequestOptions = {}
-): Promise<T> {
+export async function requestJson<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const method = (options.method ?? 'GET').toUpperCase()
 
   const headers: Record<string, string> = {
@@ -89,42 +76,25 @@ export async function requestJson<T>(
     method,
     headers,
     credentials: 'same-origin',
-    body:
-      options.body === undefined
-        ? undefined
-        : JSON.stringify(options.body),
+    body: options.body === undefined ? undefined : JSON.stringify(options.body),
     signal: options.signal,
   })
 
   const payload: unknown = await response.json().catch(() => null)
 
   if (!response.ok) {
-    throw new ApiError(
-      extractMessage(payload) ||
-        `Request failed (${response.status}).`,
-      response.status,
-      payload
-    )
+    throw new ApiError(extractMessage(payload) || `Request failed (${response.status}).`, response.status, payload)
   }
 
   if (payload === null && response.status !== 204) {
-    throw new ApiError(
-      'The server returned an invalid response.',
-      response.status
-    )
+    throw new ApiError('The server returned an invalid response.', response.status)
   }
 
   return payload as T
 }
 
-export async function apiRequest<T>(
-  path: string,
-  options: RequestOptions = {}
-): Promise<T> {
-  const response = await requestJson<ApiEnvelope<T>>(
-    path,
-    options
-  )
+export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  const response = await requestJson<ApiEnvelope<T>>(path, options)
 
   if (response.status !== 'success' || !('data' in response)) {
     throw new Error('Unexpected API response format.')
@@ -133,12 +103,7 @@ export async function apiRequest<T>(
   return response.data
 }
 
-export function buildQuery(
-  parameters: Record<
-    string,
-    string | number | boolean | undefined | null
-  >
-): string {
+export function buildQuery(parameters: Record<string, string | number | boolean | undefined | null>): string {
   const query = new URLSearchParams()
 
   for (const [key, value] of Object.entries(parameters)) {

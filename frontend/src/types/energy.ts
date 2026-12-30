@@ -1,16 +1,8 @@
-export type DatasetSplit =
-  | 'train'
-  | 'validation'
-  | 'test'
+export type DatasetSplit = 'train' | 'validation' | 'test'
 
-export type ForecastModel =
-  | 'cnn'
-  | 'random_forest'
-  | 'baseline'
+export type ForecastModel = 'cnn' | 'random_forest' | 'baseline'
 
-export type ForecastSelection =
-  | ForecastModel
-  | 'both'
+export type ForecastSelection = ForecastModel | 'both'
 
 export const MODEL_LABELS: Record<ForecastSelection, string> = {
   cnn: 'CNN',
@@ -106,7 +98,6 @@ export interface ForecastParameters {
   model: ForecastSelection
 }
 
-
 // ==================================================
 // ELECTRICITY TARIFF TYPES
 // ==================================================
@@ -142,7 +133,6 @@ export interface TariffSchedule {
   intervals: TariffInterval[]
   summary: TariffSummary
 }
-
 
 // ==================================================
 // ELECTRICITY COST TYPES
@@ -194,26 +184,20 @@ export interface HouseholdCost {
   time_zone: string
   includes_standing_charge: boolean
   tariff_summary: TariffSummary
-  cost_estimates: Partial<
-    Record<ForecastModel, ModelCostEstimate>
-  >
+  cost_estimates: Partial<Record<ForecastModel, ModelCostEstimate>>
 }
 
 // ==================================================
 // CONSUMPTION CLASSIFICATION
 // ==================================================
 
-export type ConsumptionCategory =
-  | 'LOW'
-  | 'MEDIUM'
-  | 'HIGH'
+export type ConsumptionCategory = 'LOW' | 'MEDIUM' | 'HIGH'
 
-export const CATEGORY_COLOURS:
-  Record<ConsumptionCategory, string> = {
-    LOW: '#087F5B',
-    MEDIUM: '#D97706',
-    HIGH: '#DC2626',
-  }
+export const CATEGORY_COLOURS: Record<ConsumptionCategory, string> = {
+  LOW: '#087F5B',
+  MEDIUM: '#D97706',
+  HIGH: '#DC2626',
+}
 
 export interface ClassificationInterval {
   interval: number
@@ -234,10 +218,7 @@ export interface ClassificationSummary {
   medium_consumption_intervals: number
   high_consumption_intervals: number
 
-  class_distribution_percent: Record<
-    ConsumptionCategory,
-    number
-  >
+  class_distribution_percent: Record<ConsumptionCategory, number>
 
   average_predicted_class_probability: number
   dominant_category: ConsumptionCategory
@@ -282,8 +263,7 @@ export interface ApplianceParameters {
   latest_finish: number
 }
 
-export interface ApplianceDraft
-  extends Omit<ApplianceParameters, 'energy_kwh'> {
+export interface ApplianceDraft extends Omit<ApplianceParameters, 'energy_kwh'> {
   energy_kwh: string
 }
 

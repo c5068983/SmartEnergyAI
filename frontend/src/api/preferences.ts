@@ -1,10 +1,6 @@
 import { apiRequest } from './client'
 
-import type {
-  DatasetSplit,
-  ForecastModel,
-} from '../types/energy'
-
+import type { DatasetSplit, ForecastModel } from '../types/energy'
 
 export interface UserPreferences {
   preferred_model: ForecastModel
@@ -15,30 +11,17 @@ export interface UserPreferences {
   updated_at: string | null
 }
 
-export type PreferenceUpdate = Omit<
-  UserPreferences,
-  'updated_at'
->
-
+export type PreferenceUpdate = Omit<UserPreferences, 'updated_at'>
 
 export const preferencesApi = {
-
   getPreferences(signal?: AbortSignal) {
-
-    return apiRequest<UserPreferences>(
-      '/api/auth/preferences/',
-      { signal },
-    )
+    return apiRequest<UserPreferences>('/api/auth/preferences/', { signal })
   },
 
   updatePreferences(preferences: PreferenceUpdate) {
-
-    return apiRequest<UserPreferences>(
-      '/api/auth/preferences/',
-      {
-        method: 'PATCH',
-        body: preferences,
-      },
-    )
+    return apiRequest<UserPreferences>('/api/auth/preferences/', {
+      method: 'PATCH',
+      body: preferences,
+    })
   },
 }

@@ -4,42 +4,28 @@ import { energyApi } from '../api/energy'
 import { getErrorMessage } from '../api/client'
 import { usePreferences } from '../context/preferencesContext'
 
-import type {
-  DatasetSplit,
-  Household,
-} from '../types/energy'
-
+import type { DatasetSplit, Household } from '../types/energy'
 
 export function useHouseholdSelection() {
-
   const { preferences } = usePreferences()
 
   const preferredHousehold = preferences.preferred_household
 
-  const [split, setSplit] =
-    useState<DatasetSplit>(preferences.preferred_split)
+  const [split, setSplit] = useState<DatasetSplit>(preferences.preferred_split)
 
-  const [households, setHouseholds] =
-    useState<Household[] | null>(null)
+  const [households, setHouseholds] = useState<Household[] | null>(null)
 
-  const [householdId, setHouseholdId] =
-    useState('')
+  const [householdId, setHouseholdId] = useState('')
 
-  const [dates, setDates] =
-    useState<string[] | null>(null)
+  const [dates, setDates] = useState<string[] | null>(null)
 
-  const [forecastDate, setForecastDate] =
-    useState('')
+  const [forecastDate, setForecastDate] = useState('')
 
-  const [householdError, setHouseholdError] =
-    useState('')
+  const [householdError, setHouseholdError] = useState('')
 
-  const [dateError, setDateError] =
-    useState('')
+  const [dateError, setDateError] = useState('')
 
-  const [refreshKey, setRefreshKey] =
-    useState(0)
-
+  const [refreshKey, setRefreshKey] = useState(0)
 
   // Load available households
 
@@ -48,20 +34,14 @@ export function useHouseholdSelection() {
 
     energyApi
       .getHouseholds(split, controller.signal)
-      .then(result => {
+      .then((result) => {
         if (controller.signal.aborted) return
 
         setHouseholds(result.households)
 
-        const preferred = result.households.find(
-          item => item.household_id === preferredHousehold
-        )
+        const preferred = result.households.find((item) => item.household_id === preferredHousehold)
 
-        setHouseholdId(
-          preferred?.household_id ??
-          result.households[0]?.household_id ??
-          ''
-        )
+        setHouseholdId(preferred?.household_id ?? result.households[0]?.household_id ?? '')
         setHouseholdError('')
       })
       .catch((error: unknown) => {
@@ -71,8 +51,7 @@ export function useHouseholdSelection() {
       })
 
     return () => controller.abort()
-  }, [split, refreshKey,preferredHousehold])
-
+  }, [split, refreshKey, preferredHousehold])
 
   // Load dates for the selected household
 
@@ -82,19 +61,13 @@ export function useHouseholdSelection() {
     const controller = new AbortController()
 
     energyApi
-      .getAvailableDates(
-        householdId,
-        split,
-        controller.signal
-      )
-      .then(result => {
+      .getAvailableDates(householdId, split, controller.signal)
+      .then((result) => {
         if (controller.signal.aborted) return
 
         setDates(result.available_dates)
 
-        setForecastDate(
-          result.available_dates[0] ?? ''
-        )
+        setForecastDate(result.available_dates[0] ?? '')
 
         setDateError('')
       })
@@ -106,7 +79,6 @@ export function useHouseholdSelection() {
 
     return () => controller.abort()
   }, [householdId, split, refreshKey])
-
 
   function changeSplit(value: DatasetSplit) {
     if (value === split) return
@@ -120,7 +92,6 @@ export function useHouseholdSelection() {
     setSplit(value)
   }
 
-
   function changeHousehold(value: string) {
     if (value === householdId) return
 
@@ -130,7 +101,6 @@ export function useHouseholdSelection() {
     setHouseholdId(value)
   }
 
-
   function retry() {
     setHouseholds(null)
     setHouseholdId('')
@@ -138,17 +108,10 @@ export function useHouseholdSelection() {
     setForecastDate('')
     setHouseholdError('')
     setDateError('')
-    setRefreshKey(value => value + 1)
+    setRefreshKey((value) => value + 1)
   }
 
-
-  const loading =
-    (households === null && !householdError) ||
-    (
-      Boolean(householdId) &&
-      dates === null &&
-      !dateError
-    )
+  const loading = (households === null && !householdError) || (Boolean(householdId) && dates === null && !dateError)
 
   const error = householdError || dateError
 

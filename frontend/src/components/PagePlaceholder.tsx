@@ -1,36 +1,18 @@
-import {
-  Box,
-  Paper,
-  Typography,
-} from '@mui/material'
-
+import { Box, Paper, Typography } from '@mui/material'
 
 interface PagePlaceholderProps {
   title: string
   description: string
 }
 
-
-export default function PagePlaceholder({
-  title,
-  description,
-}: PagePlaceholderProps) {
-
+export default function PagePlaceholder({ title, description }: PagePlaceholderProps) {
   return (
-
     <Box>
-
-      <Typography
-        variant="h4"
-        sx={{ mb: 1 }}
-      >
+      <Typography variant="h4" sx={{ mb: 1 }}>
         {title}
       </Typography>
 
-      <Typography
-        color="text.secondary"
-        sx={{ mb: 3 }}
-      >
+      <Typography color="text.secondary" sx={{ mb: 3 }}>
         {description}
       </Typography>
 
@@ -44,14 +26,8 @@ export default function PagePlaceholder({
           textAlign: 'center',
         }}
       >
-
-        <Typography color="text.secondary">
-          This page will be connected in the next development modules.
-        </Typography>
-
+        <Typography color="text.secondary">This page will be connected in the next development modules.</Typography>
       </Paper>
-
     </Box>
-
   )
 }

@@ -20,16 +20,12 @@ export interface AnalyticsReportDetail {
 
 export const analyticsApi = {
   getReports(signal?: AbortSignal) {
-    return apiRequest<AnalyticsCatalogue>(
-      '/api/analytics/reports/',
-      { signal },
-    )
+    return apiRequest<AnalyticsCatalogue>('/api/analytics/reports/', { signal })
   },
 
   getReport(reportId: string, signal?: AbortSignal) {
-    return apiRequest<AnalyticsReportDetail>(
-      `/api/analytics/reports/${encodeURIComponent(reportId)}/`,
-      { signal },
-    )
+    return apiRequest<AnalyticsReportDetail>(`/api/analytics/reports/${encodeURIComponent(reportId)}/`, {
+      signal,
+    })
   },
 }

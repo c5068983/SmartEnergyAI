@@ -29,12 +29,7 @@ import HistoryRoundedIcon from '@mui/icons-material/HistoryRounded'
 import SettingsRoundedIcon from '@mui/icons-material/SettingsRounded'
 import MenuRoundedIcon from '@mui/icons-material/MenuRounded'
 
-import {
-  NavLink,
-  Outlet,
-  useLocation,
-} from 'react-router-dom'
-
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 
 // ==================================================
 // 1. DASHBOARD CONFIGURATION
@@ -75,7 +70,6 @@ const navigation = [
   },
 ]
 
-
 // ==================================================
 // 2. DASHBOARD LAYOUT
 // ==================================================
@@ -85,16 +79,11 @@ export default function DashboardLayout() {
 
   const theme = useTheme()
 
-  const desktop = useMediaQuery(
-    theme.breakpoints.up('md')
-  )
+  const desktop = useMediaQuery(theme.breakpoints.up('md'))
 
   const location = useLocation()
 
-  const currentPage = navigation.find(
-    item => item.path === location.pathname
-  )
-
+  const currentPage = navigation.find((item) => item.path === location.pathname)
 
   // ==================================================
   // 3. SIDEBAR
@@ -110,7 +99,6 @@ export default function DashboardLayout() {
         bgcolor: '#102331',
       }}
     >
-
       {/* Application branding */}
 
       <Stack
@@ -144,13 +132,9 @@ export default function DashboardLayout() {
         >
           SmartEnergyAI
         </Typography>
-
       </Stack>
 
-      <Divider
-        sx={{ borderColor: '#29404F' }}
-      />
-
+      <Divider sx={{ borderColor: '#29404F' }} />
 
       {/* Main navigation */}
 
@@ -161,11 +145,10 @@ export default function DashboardLayout() {
           flexGrow: 1,
         }}
       >
-        {navigation.map(item => {
+        {navigation.map((item) => {
           const Icon = item.icon
 
-          const selected =
-            location.pathname === item.path
+          const selected = location.pathname === item.path
 
           return (
             <ListItemButton
@@ -212,17 +195,14 @@ export default function DashboardLayout() {
                   },
                 }}
               />
-
             </ListItemButton>
           )
         })}
       </List>
 
-
       {/* Dataset information */}
 
       <Box sx={{ px: 3, py: 2.5 }}>
-
         <Divider
           sx={{
             mb: 2,
@@ -230,10 +210,7 @@ export default function DashboardLayout() {
           }}
         />
 
-        <Typography
-          variant="caption"
-          sx={{ color: '#9DB0BD' }}
-        >
+        <Typography variant="caption" sx={{ color: '#9DB0BD' }}>
           Historical energy dataset
         </Typography>
 
@@ -246,12 +223,9 @@ export default function DashboardLayout() {
         >
           175 selected households
         </Typography>
-
       </Box>
-
     </Box>
   )
-
 
   // ==================================================
   // 4. RESPONSIVE DASHBOARD
@@ -264,7 +238,6 @@ export default function DashboardLayout() {
         minHeight: '100vh',
       }}
     >
-
       {/* Responsive sidebar */}
 
       <Drawer
@@ -285,7 +258,6 @@ export default function DashboardLayout() {
         {sidebar}
       </Drawer>
 
-
       {/* Main page area */}
 
       <Box
@@ -295,7 +267,6 @@ export default function DashboardLayout() {
           minWidth: 0,
         }}
       >
-
         {/* Top navigation bar */}
 
         <AppBar
@@ -313,20 +284,13 @@ export default function DashboardLayout() {
               px: { xs: 2, md: 4 },
             }}
           >
-
             {!desktop && (
-              <IconButton
-                aria-label="Open navigation"
-                onClick={() => setMobileOpen(true)}
-              >
+              <IconButton aria-label="Open navigation" onClick={() => setMobileOpen(true)}>
                 <MenuRoundedIcon />
               </IconButton>
             )}
 
-            <Typography
-              variant="h6"
-              sx={{ flexGrow: 1 }}
-            >
+            <Typography variant="h6" sx={{ flexGrow: 1 }}>
               {currentPage?.label || 'SmartEnergyAI'}
             </Typography>
 
@@ -345,7 +309,6 @@ export default function DashboardLayout() {
           </Toolbar>
         </AppBar>
 
-
         {/* Current route content */}
 
         <Box
@@ -356,12 +319,10 @@ export default function DashboardLayout() {
           }}
         >
           <PreferencesProvider>
-              <Outlet />
-            </PreferencesProvider>
+            <Outlet />
+          </PreferencesProvider>
         </Box>
-
       </Box>
-
     </Box>
   )
 }

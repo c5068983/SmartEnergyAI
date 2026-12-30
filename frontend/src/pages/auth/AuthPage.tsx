@@ -1,26 +1,11 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 
-import {
-  Alert,
-  Avatar,
-  Box,
-  Button,
-  CircularProgress,
-  Link,
-  Paper,
-  Stack,
-  TextField,
-  Typography,
-} from '@mui/material'
+import { Alert, Avatar, Box, Button, CircularProgress, Link, Paper, Stack, TextField, Typography } from '@mui/material'
 
 import BoltRoundedIcon from '@mui/icons-material/BoltRounded'
 
-import {
-  Link as RouterLink,
-  Navigate,
-  useNavigate,
-} from 'react-router-dom'
+import { Link as RouterLink, Navigate, useNavigate } from 'react-router-dom'
 
 import { useAuth } from '../../hooks/useAuth'
 import { getErrorMessage } from '../../api/client'
@@ -29,9 +14,7 @@ interface AuthPageProps {
   mode?: 'login' | 'register'
 }
 
-export default function AuthPage({
-  mode = 'login',
-}: AuthPageProps) {
+export default function AuthPage({ mode = 'login' }: AuthPageProps) {
   const navigate = useNavigate()
 
   const { user, loading, login, register } = useAuth()
@@ -46,9 +29,7 @@ export default function AuthPage({
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
 
-  async function handleSubmit(
-    event: FormEvent<HTMLFormElement>
-  ) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
     setError('')
@@ -140,11 +121,7 @@ export default function AuthPage({
               SmartEnergyAI
             </Typography>
 
-            <Typography
-              variant="body2"
-              color="text.secondary"
-              sx={{ textAlign: 'center' }}
-            >
+            <Typography variant="body2" color="text.secondary" sx={{ textAlign: 'center' }}>
               Intelligent household energy management
             </Typography>
           </Stack>
@@ -153,23 +130,14 @@ export default function AuthPage({
             {isRegister ? 'Create your account' : 'Welcome back'}
           </Typography>
 
-          {error && (
-            <Alert severity="error">
-              {error}
-            </Alert>
-          )}
+          {error && <Alert severity="error">{error}</Alert>}
 
-          <Box
-            component="form"
-            onSubmit={handleSubmit}
-          >
+          <Box component="form" onSubmit={handleSubmit}>
             <Stack spacing={2}>
               <TextField
                 label="Username"
                 value={username}
-                onChange={(event) =>
-                  setUsername(event.target.value)
-                }
+                onChange={(event) => setUsername(event.target.value)}
                 autoComplete="username"
                 required
                 fullWidth
@@ -181,9 +149,7 @@ export default function AuthPage({
                   label="Email address"
                   type="email"
                   value={email}
-                  onChange={(event) =>
-                    setEmail(event.target.value)
-                  }
+                  onChange={(event) => setEmail(event.target.value)}
                   autoComplete="email"
                   required
                   fullWidth
@@ -195,14 +161,8 @@ export default function AuthPage({
                 label="Password"
                 type="password"
                 value={password}
-                onChange={(event) =>
-                  setPassword(event.target.value)
-                }
-                autoComplete={
-                  isRegister
-                    ? 'new-password'
-                    : 'current-password'
-                }
+                onChange={(event) => setPassword(event.target.value)}
+                autoComplete={isRegister ? 'new-password' : 'current-password'}
                 required
                 fullWidth
                 disabled={submitting}
@@ -213,9 +173,7 @@ export default function AuthPage({
                   label="Confirm password"
                   type="password"
                   value={confirmPassword}
-                  onChange={(event) =>
-                    setConfirmPassword(event.target.value)
-                  }
+                  onChange={(event) => setConfirmPassword(event.target.value)}
                   autoComplete="new-password"
                   required
                   fullWidth
@@ -223,37 +181,16 @@ export default function AuthPage({
                 />
               )}
 
-              <Button
-                type="submit"
-                variant="contained"
-                size="large"
-                fullWidth
-                disabled={submitting}
-              >
-                {submitting
-                  ? 'Please wait...'
-                  : isRegister
-                    ? 'Create account'
-                    : 'Sign in'}
+              <Button type="submit" variant="contained" size="large" fullWidth disabled={submitting}>
+                {submitting ? 'Please wait...' : isRegister ? 'Create account' : 'Sign in'}
               </Button>
             </Stack>
           </Box>
 
-          <Typography
-            variant="body2"
-            sx={{ textAlign: 'center' }}
-            color="text.secondary"
-          >
-            {isRegister
-              ? 'Already have an account? '
-              : 'New to SmartEnergyAI? '}
+          <Typography variant="body2" sx={{ textAlign: 'center' }} color="text.secondary">
+            {isRegister ? 'Already have an account? ' : 'New to SmartEnergyAI? '}
 
-            <Link
-              component={RouterLink}
-              to={isRegister ? '/login' : '/register'}
-              underline="hover"
-              sx={{ fontWeight: 600 }}
-            >
+            <Link component={RouterLink} to={isRegister ? '/login' : '/register'} underline="hover" sx={{ fontWeight: 600 }}>
               {isRegister ? 'Sign in' : 'Register'}
             </Link>
           </Typography>

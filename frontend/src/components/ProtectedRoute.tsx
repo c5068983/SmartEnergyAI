@@ -1,21 +1,10 @@
-import {
-  Alert,
-  Box,
-  Button,
-  CircularProgress,
-  Stack,
-} from '@mui/material'
+import { Alert, Box, Button, CircularProgress, Stack } from '@mui/material'
 
 import { Navigate, Outlet } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 
 export default function ProtectedRoute() {
-  const {
-    user,
-    loading,
-    sessionError,
-    retrySession,
-  } = useAuth()
+  const { user, loading, sessionError, retrySession } = useAuth()
 
   if (loading) {
     return (
@@ -42,14 +31,9 @@ export default function ProtectedRoute() {
         }}
       >
         <Stack spacing={2}>
-          <Alert severity="error">
-            {sessionError}
-          </Alert>
+          <Alert severity="error">{sessionError}</Alert>
 
-          <Button
-            variant="contained"
-            onClick={() => void retrySession()}
-          >
+          <Button variant="contained" onClick={() => void retrySession()}>
             Retry connection
           </Button>
         </Stack>

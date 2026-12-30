@@ -41,8 +41,7 @@ export const theme = createTheme({
   },
 
   typography: {
-    fontFamily:
-      'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
 
     h4: {
       fontSize: '1.75rem',

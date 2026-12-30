@@ -25,65 +25,40 @@ import { usePreferences } from '../../context/preferencesContext'
 import { energyApi } from '../../api/energy'
 import { getErrorMessage } from '../../api/client'
 
-import {
-  DEFAULT_APPLIANCE,
-  validateAppliance,
-} from '../../utils/appliance'
+import { DEFAULT_APPLIANCE, validateAppliance } from '../../utils/appliance'
 
 import { MODEL_LABELS } from '../../types/energy'
 
-import type {
-  ApplianceDraft,
-  ForecastModel,
-  RecommendationResponse,
-} from '../../types/energy'
+import type { ApplianceDraft, ForecastModel, RecommendationResponse } from '../../types/energy'
 
-
-const MODELS: ForecastModel[] = [
-  'cnn',
-  'random_forest',
-  'baseline',
-]
-
+const MODELS: ForecastModel[] = ['cnn', 'random_forest', 'baseline']
 
 export default function RecommendationPage() {
-
   // ==================================================
   // 1. COMPONENT STATE
   // ==================================================
   const selection = useHouseholdSelection()
-    const { preferences } = usePreferences()
-  const [model, setModel] =
-  useState<ForecastModel>(preferences.preferred_model)
+  const { preferences } = usePreferences()
+  const [model, setModel] = useState<ForecastModel>(preferences.preferred_model)
 
-const [budget, setBudget] = useState(
-  preferences.daily_budget === null
-    ? ''
-    : String(preferences.daily_budget)
-)
+  const [budget, setBudget] = useState(preferences.daily_budget === null ? '' : String(preferences.daily_budget))
 
-const [includeClassification, setIncludeClassification] =
-  useState(preferences.include_classification)
+  const [includeClassification, setIncludeClassification] = useState(preferences.include_classification)
 
-  const [flexibleAppliance, setFlexibleAppliance] =
-    useState(false)
+  const [flexibleAppliance, setFlexibleAppliance] = useState(false)
 
-  const [includeApplianceDetails, setIncludeApplianceDetails] =
-    useState(true)
+  const [includeApplianceDetails, setIncludeApplianceDetails] = useState(true)
 
-  const [appliance, setAppliance] =
-    useState<ApplianceDraft>({
-      ...DEFAULT_APPLIANCE,
-    })
+  const [appliance, setAppliance] = useState<ApplianceDraft>({
+    ...DEFAULT_APPLIANCE,
+  })
 
   const [saveHistory, setSaveHistory] = useState(false)
 
-  const [result, setResult] =
-    useState<RecommendationResponse | null>(null)
+  const [result, setResult] = useState<RecommendationResponse | null>(null)
 
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-
 
   // ==================================================
   // 2. GENERATE RECOMMENDATIONS
@@ -95,10 +70,7 @@ const [includeClassification, setIncludeClassification] =
   }
 
   async function generateRecommendations() {
-    if (
-      !selection.householdId ||
-      !selection.forecastDate
-    ) {
+    if (!selection.householdId || !selection.forecastDate) {
       return
     }
 
@@ -106,42 +78,24 @@ const [includeClassification, setIncludeClassification] =
     setLoading(true)
 
     try {
-      const dailyBudget =
-        budget.trim() === ''
-          ? null
-          : Number(budget)
+      const dailyBudget = budget.trim() === '' ? null : Number(budget)
 
-      if (
-        dailyBudget !== null &&
-        (
-          !Number.isFinite(dailyBudget) ||
-          dailyBudget < 0
-        )
-      ) {
-        throw new Error(
-          'Daily budget must be a finite, non-negative amount.'
-        )
+      if (dailyBudget !== null && (!Number.isFinite(dailyBudget) || dailyBudget < 0)) {
+        throw new Error('Daily budget must be a finite, non-negative amount.')
       }
 
-      const applianceParameters =
-        flexibleAppliance && includeApplianceDetails
-          ? validateAppliance(appliance)
-          : null
+      const applianceParameters = flexibleAppliance && includeApplianceDetails ? validateAppliance(appliance) : null
 
-      const response =
-        await energyApi.generateRecommendations(
-          selection.householdId,
-          {
-            forecast_date: selection.forecastDate,
-            split: selection.split,
-            model,
-            daily_budget: dailyBudget,
-            include_classification: includeClassification,
-            flexible_appliance_available: flexibleAppliance,
-            appliance: applianceParameters,
-            save_history: saveHistory,
-          }
-        )
+      const response = await energyApi.generateRecommendations(selection.householdId, {
+        forecast_date: selection.forecastDate,
+        split: selection.split,
+        model,
+        daily_budget: dailyBudget,
+        include_classification: includeClassification,
+        flexible_appliance_available: flexibleAppliance,
+        appliance: applianceParameters,
+        save_history: saveHistory,
+      })
 
       setResult(response)
     } catch (error) {
@@ -151,56 +105,35 @@ const [includeClassification, setIncludeClassification] =
     }
   }
 
-
   // ==================================================
   // 3. RECOMMENDATION INTERFACE
   // ==================================================
 
   return (
     <Stack spacing={3}>
-
       <Box>
-        <Typography variant="h4">
-          Intelligent Recommendations
-        </Typography>
+        <Typography variant="h4">Intelligent Recommendations</Typography>
 
-        <Typography
-          color="text.secondary"
-          sx={{ mt: 1 }}
-        >
-          Generate explainable energy advice using machine
-          learning forecasts and Forward Chaining.
+        <Typography color="text.secondary" sx={{ mt: 1 }}>
+          Generate explainable energy advice using machine learning forecasts and Forward Chaining.
         </Typography>
       </Box>
-
 
       {/* Select household and forecast date */}
 
       <Paper sx={{ p: 3 }}>
         <Stack spacing={3}>
+          <Typography variant="h6">Household selection</Typography>
 
-          <Typography variant="h6">
-            Household selection
-          </Typography>
-
-          <HouseholdSelector
-            selection={selection}
-            disabled={loading}
-            onChange={clearResult}
-          />
-
+          <HouseholdSelector selection={selection} disabled={loading} onChange={clearResult} />
         </Stack>
       </Paper>
-
 
       {/* Forecasting and reasoning preferences */}
 
       <Paper sx={{ p: 3 }}>
         <Stack spacing={3}>
-
-          <Typography variant="h6">
-            Energy management preferences
-          </Typography>
+          <Typography variant="h6">Energy management preferences</Typography>
 
           <Box
             sx={{
@@ -212,22 +145,19 @@ const [includeClassification, setIncludeClassification] =
               gap: 2,
             }}
           >
-
             <TextField
               select
               label="Forecasting model"
               value={model}
               disabled={loading}
-              onChange={event => {
+              onChange={(event) => {
                 clearResult()
 
-                setModel(
-                  event.target.value as ForecastModel
-                )
+                setModel(event.target.value as ForecastModel)
               }}
               fullWidth
             >
-              {MODELS.map(value => (
+              {MODELS.map((value) => (
                 <MenuItem key={value} value={value}>
                   {MODEL_LABELS[value]}
                 </MenuItem>
@@ -238,7 +168,7 @@ const [includeClassification, setIncludeClassification] =
               label="Daily electricity budget (£)"
               type="number"
               value={budget}
-              onChange={event => {
+              onChange={(event) => {
                 clearResult()
                 setBudget(event.target.value)
               }}
@@ -246,7 +176,6 @@ const [includeClassification, setIncludeClassification] =
               helperText="Optional — leave blank if no budget is required."
               fullWidth
             />
-
           </Box>
 
           <FormControlLabel
@@ -254,12 +183,10 @@ const [includeClassification, setIncludeClassification] =
               <Checkbox
                 checked={includeClassification}
                 disabled={loading}
-                onChange={event => {
+                onChange={(event) => {
                   clearResult()
 
-                  setIncludeClassification(
-                    event.target.checked
-                  )
+                  setIncludeClassification(event.target.checked)
                 }}
               />
             }
@@ -271,12 +198,10 @@ const [includeClassification, setIncludeClassification] =
               <Checkbox
                 checked={flexibleAppliance}
                 disabled={loading}
-                onChange={event => {
+                onChange={(event) => {
                   clearResult()
 
-                  setFlexibleAppliance(
-                    event.target.checked
-                  )
+                  setFlexibleAppliance(event.target.checked)
                 }}
               />
             }
@@ -285,18 +210,15 @@ const [includeClassification, setIncludeClassification] =
 
           {flexibleAppliance && (
             <Stack spacing={2}>
-
               <FormControlLabel
                 control={
                   <Checkbox
                     checked={includeApplianceDetails}
                     disabled={loading}
-                    onChange={event => {
+                    onChange={(event) => {
                       clearResult()
 
-                      setIncludeApplianceDetails(
-                        event.target.checked
-                      )
+                      setIncludeApplianceDetails(event.target.checked)
                     }}
                   />
                 }
@@ -307,13 +229,12 @@ const [includeClassification, setIncludeClassification] =
                 <ApplianceFields
                   value={appliance}
                   disabled={loading}
-                  onChange={value => {
+                  onChange={(value) => {
                     clearResult()
                     setAppliance(value)
                   }}
                 />
               )}
-
             </Stack>
           )}
 
@@ -322,12 +243,10 @@ const [includeClassification, setIncludeClassification] =
               <Checkbox
                 checked={saveHistory}
                 disabled={loading}
-                onChange={event => {
+                onChange={(event) => {
                   clearResult()
 
-                  setSaveHistory(
-                    event.target.checked
-                  )
+                  setSaveHistory(event.target.checked)
                 }}
               />
             }
@@ -335,50 +254,28 @@ const [includeClassification, setIncludeClassification] =
           />
 
           <Box>
-
             <Button
               variant="contained"
               size="large"
               startIcon={<TipsAndUpdatesRoundedIcon />}
-              disabled={
-                loading ||
-                selection.loading ||
-                Boolean(selection.error) ||
-                !selection.householdId ||
-                !selection.forecastDate
-              }
-              onClick={
-                () => void generateRecommendations()
-              }
+              disabled={loading || selection.loading || Boolean(selection.error) || !selection.householdId || !selection.forecastDate}
+              onClick={() => void generateRecommendations()}
             >
-              {loading
-                ? 'Generating recommendations...'
-                : 'Generate recommendations'}
+              {loading ? 'Generating recommendations...' : 'Generate recommendations'}
             </Button>
-
           </Box>
 
           {loading && <LinearProgress />}
-
         </Stack>
       </Paper>
 
-
       {/* Request errors */}
 
-      {error && (
-        <Alert severity="error">
-          {error}
-        </Alert>
-      )}
-
+      {error && <Alert severity="error">{error}</Alert>}
 
       {/* Explainable recommendation results */}
 
-      {result && (
-        <RecommendationResult result={result} />
-      )}
-
+      {result && <RecommendationResult result={result} />}
     </Stack>
   )
 }

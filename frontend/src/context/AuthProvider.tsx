@@ -1,26 +1,16 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 
-import {
-  authApi,
-  type User,
-  type LoginCredentials,
-  type RegistrationCredentials,
-} from '../api/auth'
+import { authApi, type User, type LoginCredentials, type RegistrationCredentials } from '../api/auth'
 
 import { getErrorMessage } from '../api/client'
 import { AuthContext } from './authContext'
 
-export default function AuthProvider({
-  children,
-}: {
-  children: ReactNode
-}) {
+export default function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
   const [loading, setLoading] = useState(true)
 
-  const [sessionError, setSessionError] =
-    useState<string | null>(null)
+  const [sessionError, setSessionError] = useState<string | null>(null)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -53,18 +43,14 @@ export default function AuthProvider({
     const currentUser = await authApi.currentUser()
 
     if (!currentUser) {
-      throw new Error(
-        'Unable to establish an authenticated session.'
-      )
+      throw new Error('Unable to establish an authenticated session.')
     }
 
     setUser(currentUser)
     setSessionError(null)
   }
 
-  async function register(
-    credentials: RegistrationCredentials
-  ) {
+  async function register(credentials: RegistrationCredentials) {
     await authApi.register(credentials)
   }
 

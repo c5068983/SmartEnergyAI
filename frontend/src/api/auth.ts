@@ -25,17 +25,11 @@ interface UserResponse {
 export const authApi = {
   async currentUser(signal?: AbortSignal): Promise<User | null> {
     try {
-      const response = await requestJson<UserResponse>(
-        '/api/auth/me/',
-        { signal }
-      )
+      const response = await requestJson<UserResponse>('/api/auth/me/', { signal })
 
       return response.user
     } catch (error) {
-      if (
-        error instanceof ApiError &&
-        [401, 403].includes(error.status)
-      ) {
+      if (error instanceof ApiError && [401, 403].includes(error.status)) {
         return null
       }
 
